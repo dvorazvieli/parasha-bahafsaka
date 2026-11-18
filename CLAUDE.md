@@ -12,10 +12,11 @@
 - לעדכן את "סטטוס" בלי שאבקש, בשורות קצרות.
 
 ## סטטוס
-- **נעשה:** about-business.txt, system-plan.md, tables-plan.md (טיוטות, נבנו בלי ראיון). פרויקט ב־Supabase (Europe), בארגון SmartZip, מזהה `ibcrcmuwebknmguengav`. טוקן ב־.env (90 יום, עד 16.2.2027), החיבור נבדק. המסד עוד ריק.
+- **נעשה:** about-business.txt, system-plan.md, tables-plan.md (טיוטות, נבנו בלי ראיון). פרויקט ב־Supabase (Europe), בארגון SmartZip, מזהה `ibcrcmuwebknmguengav`. טוקן ב־.env (90 יום, עד 16.2.2027), החיבור נבדק. במסד רק keep_alive.
+- **נעשה:** keep-my-data (PR 1): גיבוי ודופק כל לילה, הריצה הראשונה הצליחה. GITHUB_TOKEN ב־.env (90 יום) לעבודה מול GitHub, כי gh לא עובד במחשב הזה.
 - **לוגו:** 15 כיוונים מ־ChatGPT (`docs/logo-prompt.md`) אצל הלקוחה לבחירה. השם תלוי בלוגו: "פרשה בהפסקה" או "מסקרן".
 - **הגנה על התוכן:** הקרנה רק דרך האתר, אחרי כניסה עם גוגל, עם שם בית הספר בפינה. במייל רק קישור. הורדה רק כחריג.
 - **סיכון:** סינון בבתי הספר. צריך דומיין משלה ואישור מחברות הסינון.
 - **לברר עם הלקוחה:** `docs/client-questions.md` (בעיקר: איך מפעילים את המסכים, ואיזה סינון יש).
 - **נעשה:** ריפו פרטי github.com/dvorazvieli/parasha-bahafsaka (בחשבון האישי, כי Vercel בחינם לא מעלה ריפו פרטי של ארגון).
-- **הצעד הבא:** מה שנשאר לקורס מסומן ב־requirements.md (לקרוא אותו כששואלים מה נשאר). עכשיו: keep-my-data, README. אחרי הלוגו: brand/logo.png, סקיל brand, דף בית, screens-spec.html.
+- **הצעד הבא:** מה שנשאר לקורס מסומן ב־requirements.md (לקרוא אותו כששואלים מה נשאר). עכשיו: README. אחרי הלוגו: brand/logo.png, סקיל brand, דף בית, screens-spec.html.
