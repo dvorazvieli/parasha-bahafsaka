@@ -18,4 +18,4 @@
 - **סיכון:** סינון בבתי הספר. צריך דומיין משלה ואישור מחברות הסינון.
 - **לברר עם הלקוחה:** `docs/client-questions.md` (בעיקר: איך מפעילים את המסכים, ואיזה סינון יש).
 - **נעשה:** ריפו פרטי github.com/dvorazvieli/parasha-bahafsaka (בחשבון האישי, כי Vercel בחינם לא מעלה ריפו פרטי של ארגון).
-- **הצעד הבא:** אחרי הלוגו: brand/logo.png, סקיל brand, דף בית, screens-spec.html.
+- **הצעד הבא:** מה שנשאר לקורס מסומן ב־requirements.md (לקרוא אותו כששואלים מה נשאר). עכשיו: טוקן ב־.env ובדיקת חיבור, keep-my-data, README. אחרי הלוגו: brand/logo.png, סקיל brand, דף בית, screens-spec.html.
