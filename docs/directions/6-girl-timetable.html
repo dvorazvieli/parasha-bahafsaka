@@ -27,11 +27,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 body{display:grid;grid-template-columns:232px minmax(0,1fr)}
 .rail{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:30px;padding:22px 22px 26px;border-inline-end:1px solid var(--rule);background:var(--paper);z-index:5}
 .rail .logo img{height:76px;display:block}
-.rail nav ol{list-style:none;padding:0;margin:0 -22px;border-top:3px solid var(--navy)}
-.rail nav a{display:block;padding:13px 22px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;font-weight:600}
+.rail nav ol{list-style:none;padding:0;border-top:1px solid var(--rule)}
+.rail nav a{display:block;padding:12px 0 12px 4px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;font-weight:600;position:relative}
 .rail nav a:hover{color:var(--pink)}
-/* the section in view looks like the break cell in the timetable */
-.rail nav a[aria-current="true"]{background:var(--pink-soft);color:var(--pink);border-bottom-color:transparent}
+.rail nav a[aria-current="true"]{color:var(--pink)}
+.rail nav a[aria-current="true"]::before{content:"";position:absolute;inset-inline-start:-23px;top:8px;bottom:8px;width:4px;background:var(--pink);border-radius:0 2px 2px 0}
 .rail .week{margin-top:auto;font-size:.92rem;color:var(--muted);line-height:1.4}
 .rail .week b{display:block;font-family:var(--font-head);font-size:1.5rem;color:var(--navy);font-weight:600}
 .rail .login{align-self:flex-start}
