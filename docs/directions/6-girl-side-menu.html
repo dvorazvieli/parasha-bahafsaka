@@ -24,8 +24,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 
 /* SIDE RAIL: logo, the sections as a short list, this week's parasha at the bottom */
 body{display:grid;grid-template-columns:232px minmax(0,1fr)}
-.rail{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:30px;padding:22px 22px 26px;border-inline-end:1px solid var(--rule);background:var(--paper);z-index:5}
-.rail .logo img{height:76px;display:block}
+.rail{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:30px;padding:40px 22px 26px;border-inline-end:1px solid var(--rule);background:var(--paper);z-index:5}
 .rail nav ol{list-style:none;padding:0;margin:0 -22px;border-top:3px solid var(--navy)}
 .rail nav a{display:block;padding:13px 22px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;font-weight:600}
 .rail nav a:hover{color:var(--pink)}
@@ -39,6 +38,7 @@ body{display:grid;grid-template-columns:232px minmax(0,1fr)}
 .slide{min-height:100vh;min-height:100svh;display:grid;align-content:center}
 .slide > .wrap{width:100%}
 .intro{text-align:center;padding:40px 0 110px;background:var(--paper)}
+.intro .brand{display:block;height:clamp(120px,21vh,210px);width:auto;margin:0 auto 22px}
 .intro h1{font-size:clamp(2.5rem,5.4vw,4.3rem);font-weight:700}
 .intro h1 em{font-style:normal;color:var(--pink)}
 .intro p{font-size:1.2rem;color:var(--muted);margin:20px auto 30px;max-width:44ch}
@@ -137,7 +137,7 @@ footer a{color:#fff}
 @media (max-width:900px){
   body{display:block}
   .rail{position:static;height:auto;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;border-inline-end:0;border-bottom:1px solid var(--rule)}
-  .rail .logo img{height:56px}
+  .rail{justify-content:flex-end;padding-block:10px}
   .rail nav,.rail .week{display:none}
   .intro{padding:30px 0 100px;min-height:calc(100svh - 81px)}
   .stage{grid-template-columns:1fr;grid-template-rows:none;padding-top:110px;gap:6px}
@@ -159,7 +159,6 @@ footer a{color:#fff}
 </head>
 <body>
 <aside class="rail">
-  <a class="logo" href="#top"><img src="../../brand/logo-transparent.png" alt="פרשה בהפסקה, לראש הדף"></a>
   <nav aria-label="ראשי">
     <ol>
       <li><a href="#top">בהפסקה</a></li>
@@ -176,6 +175,7 @@ footer a{color:#fff}
 <main>
   <section class="sheet slide intro" id="top">
     <div class="wrap">
+    <img class="brand" src="../../brand/logo-transparent.png" alt="פרשה בהפסקה">
     <h1>פרשת השבוע,<br>על המסכים <em>בהפסקה</em></h1>
     <p>סרטון קצר על הפרשה מגיע בכל יום ראשון, ומוקרן על המסכים במסדרון. המזכירה פותחת קישור, וזהו.</p>
     <div class="actions">
