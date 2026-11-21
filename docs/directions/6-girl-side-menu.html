@@ -48,11 +48,19 @@ html{scroll-snap-type:y proximity}
 .cue .bell{width:34px;height:34px;transform-origin:50% 12%}
 .cue:hover{color:var(--pink)}
 
-/* the break: a sheet of plain pink paper, its top edge cut in waves, lying loose on the cream page (the shadow shows the gap) */
-.paper{position:absolute;inset:0 -100vmax;z-index:-1;filter:drop-shadow(0 0 1px #1b24401a) drop-shadow(0 -3px 9px #1b24402e)}
+/* the break: a sheet of plain pink paper, its top edge cut once by hand, lying loose on the cream page (the shadow shows the gap) */
+.content{container-type:inline-size}
+.paper{position:absolute;top:0;bottom:0;inset-inline:calc(50% - 50cqw);z-index:-1;filter:drop-shadow(0 0 1px #1b24401a) drop-shadow(0 -4px 10px #1b244033)}
 .paper::before{content:"";position:absolute;inset:0;background:#f8d5e1;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 36'%3E%3Cpath d='M0 18 Q30 0 60 18 T120 18 V36 H0Z'/%3E%3C/svg%3E") 0 0/120px 36px repeat-x,linear-gradient(#000,#000) 0 35px/100% calc(100% - 35px) no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 36'%3E%3Cpath d='M0 18 Q30 0 60 18 T120 18 V36 H0Z'/%3E%3C/svg%3E") 0 0/120px 36px repeat-x,linear-gradient(#000,#000) 0 35px/100% calc(100% - 35px) no-repeat}
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0%20100%20C90%2062%20190%2010%20246%208%20C274%207%20262%2062%20302%2062%20C390%2062%20560%20-8%20682%202%20C762%209%20800%2040%20850%2043%20C882%2045%20905%2053%20936%2049%20C966%2045%20986%2030%201000%2017%20L1000%20100%20Z'/%3E%3C/svg%3E") 0 0/100% 110px no-repeat,linear-gradient(#000,#000) 0 109px/100% calc(100% - 109px) no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0%20100%20C90%2062%20190%2010%20246%208%20C274%207%20262%2062%20302%2062%20C390%2062%20560%20-8%20682%202%20C762%209%20800%2040%20850%2043%20C882%2045%20905%2053%20936%2049%20C966%2045%20986%2030%201000%2017%20L1000%20100%20Z'/%3E%3C/svg%3E") 0 0/100% 110px no-repeat,linear-gradient(#000,#000) 0 109px/100% calc(100% - 109px) no-repeat}
+/* movement: the sheet slides up into place as you scroll to it */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .paper{animation:slide-in linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+    @keyframes slide-in{from{transform:translateY(90px)}to{transform:none}}
+  }
+}
 .break-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
 .break-head .bell{width:44px;height:44px;transform-origin:50% 12%}
 .break-head time{font-family:var(--font-head);font-weight:700;font-size:clamp(2.2rem,4.4vw,3.4rem);color:var(--pink);line-height:1;font-variant-numeric:tabular-nums}
