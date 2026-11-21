@@ -34,12 +34,12 @@ body{display:grid;grid-template-columns:232px minmax(0,1fr)}
 .rail .week{margin-top:auto;font-size:.92rem;color:var(--muted);line-height:1.4}
 .rail .week b{display:block;font-family:var(--font-head);font-size:1.5rem;color:var(--navy);font-weight:600}
 .rail .login{align-self:flex-start}
-.content{min-width:0;overflow-x:clip} /* keeps the pink band of the break inside the content column */
+.content{min-width:0}
 
 /* SLIDES: the first screen is calm (cream, the headline), the second is the break (pink, the screen) */
-html{scroll-snap-type:y proximity}
-.slide{min-height:100vh;min-height:100svh;scroll-snap-align:start;display:grid;align-content:center;position:relative;isolation:isolate}
-.intro{justify-items:center;text-align:center;padding:40px 0 110px}
+.slide{min-height:100vh;min-height:100svh;display:grid;align-content:center}
+.slide > .wrap{width:100%}
+.intro{text-align:center;padding:40px 0 110px;background:var(--paper)}
 .intro h1{font-size:clamp(2.5rem,5.4vw,4.3rem);font-weight:700}
 .intro h1 em{font-style:normal;color:var(--pink)}
 .intro p{font-size:1.2rem;color:var(--muted);margin:20px auto 30px;max-width:44ch}
@@ -48,19 +48,17 @@ html{scroll-snap-type:y proximity}
 .cue .bell{width:34px;height:34px;transform-origin:50% 12%}
 .cue:hover{color:var(--pink)}
 
-/* the break: a sheet of plain pink paper, its top edge cut once by hand, lying loose on the cream page (the shadow shows the gap) */
-.content{container-type:inline-size}
-.paper{position:absolute;top:0;bottom:0;inset-inline:calc(50% - 50cqw);z-index:-1;filter:drop-shadow(0 0 1px #1b24401a) drop-shadow(0 -4px 10px #1b244033)}
-.paper::before{content:"";position:absolute;inset:0;background:#f8d5e1;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0%20100%20C90%2062%20190%2010%20246%208%20C274%207%20262%2062%20302%2062%20C390%2062%20560%20-8%20682%202%20C762%209%20800%2040%20850%2043%20C882%2045%20905%2053%20936%2049%20C966%2045%20986%2030%201000%2017%20L1000%20100%20Z'/%3E%3C/svg%3E") 0 0/100% 110px no-repeat,linear-gradient(#000,#000) 0 109px/100% calc(100% - 109px) no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0%20100%20C90%2062%20190%2010%20246%208%20C274%207%20262%2062%20302%2062%20C390%2062%20560%20-8%20682%202%20C762%209%20800%2040%20850%2043%20C882%2045%20905%2053%20936%2049%20C966%2045%20986%2030%201000%2017%20L1000%20100%20Z'/%3E%3C/svg%3E") 0 0/100% 110px no-repeat,linear-gradient(#000,#000) 0 109px/100% calc(100% - 109px) no-repeat}
-/* movement: the sheet slides up into place as you scroll to it */
-@media (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:view()){
-    .paper{animation:slide-in linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
-    @keyframes slide-in{from{transform:translateY(90px)}to{transform:none}}
-  }
-}
+/* BRISTOL SHEETS: every part of the page is a sheet of colored card, its top edge cut by hand.
+   Each sheet sticks for a moment and the next one slides over it, with a crisp light edge and a soft shadow. */
+.sheet{position:sticky;top:var(--stick,0px);isolation:isolate}
+.paper{position:absolute;inset:0;z-index:-1;filter:drop-shadow(0 -1px 0 #ffffffa0) drop-shadow(0 -6px 14px #1b244038)}
+.paper::before{content:"";position:absolute;inset:0;background:var(--sheet);
+  -webkit-mask:var(--cut) 0 0/100% 110px no-repeat,linear-gradient(#000,#000) 0 109px/100% calc(100% - 109px) no-repeat;
+  mask:var(--cut) 0 0/100% 110px no-repeat,linear-gradient(#000,#000) 0 109px/100% calc(100% - 109px) no-repeat}
+.break{--sheet:#f8d5e1;--cut:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0%2074%20C110%2040%20196%208%20262%2010%20C304%2012%20288%2060%20344%2062%20C470%2066%20600%202%20732%206%20C850%2010%20930%2034%201000%2022%20L1000%20100%20L0%20100%20Z'/%3E%3C/svg%3E")}
+.steps-sec{--sheet:#dcebf8;--cut:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0%2026%20C150%2034%20290%2072%20450%2064%20C590%2057%20650%2012%20772%2010%20C870%209%20946%2034%201000%2060%20L1000%20100%20L0%20100%20Z'/%3E%3C/svg%3E")}
+.page{--sheet:var(--paper);--cut:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0%2060%20C190%2072%20360%2046%20520%2030%20C690%2013%20850%206%201000%2020%20L1000%20100%20L0%20100%20Z'/%3E%3C/svg%3E")}
+.contact{--sheet:var(--navy);--cut:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0%2022%20C120%2010%20250%2044%20372%2052%20C510%2061%20590%2026%20700%2022%20C830%2018%20910%2056%201000%2046%20L1000%20100%20L0%20100%20Z'/%3E%3C/svg%3E")}
 .break-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
 .break-head .bell{width:44px;height:44px;transform-origin:50% 12%}
 .break-head time{font-family:var(--font-head);font-weight:700;font-size:clamp(2.2rem,4.4vw,3.4rem);color:var(--pink);line-height:1;font-variant-numeric:tabular-nums}
@@ -93,7 +91,7 @@ html{scroll-snap-type:y proximity}
 .screen-wrap .girl{height:124px;top:-106px;inset-inline-start:10%}
 
 /* STEPS: ruled rows with Hebrew letters, not cards */
-.steps-sec{padding:20px 0 90px;position:relative}
+.steps-sec{padding:130px 0 90px}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
 .sec-h h2{font-size:clamp(1.7rem,3.2vw,2.4rem)}
 .sec-h p{color:var(--muted)}
@@ -105,7 +103,7 @@ html{scroll-snap-type:y proximity}
 .steps-sec .girl{height:128px;left:20px;bottom:1px}
 
 /* COMMENTARY: like a page of chumash, the quote in the middle, the reasons around it */
-.page{padding:0 0 100px}
+.page{padding:130px 0 100px}
 .page h2{font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:26px}
 .folio{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:0;border-top:1px solid var(--navy);border-bottom:1px solid var(--navy);padding:6px 0}
 .folio > *{padding:30px 28px}
@@ -116,27 +114,26 @@ html{scroll-snap-type:y proximity}
 .folio cite{display:block;margin-top:18px;font-style:normal;color:var(--muted);font-size:.95rem}
 
 /* CONTACT: one band, the form is a single line */
-.contact{background:var(--navy);color:#fff;padding:70px 0 76px;position:relative}
+.contact{color:#fff;padding:140px 0 0}
 .contact h2{color:#fff;font-size:clamp(1.7rem,3.2vw,2.4rem)}
 .contact .lead{opacity:.85;margin:6px 0 30px}
 .contact form{display:grid;grid-template-columns:1fr 1.3fr 1fr auto;gap:22px;align-items:end;max-width:900px}
 .contact label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
-.contact .wrap > div{min-width:0}
+.contact > .wrap > div{min-width:0}
 .contact input{width:100%;min-width:0;font:inherit;color:#fff;background:transparent;border:0;border-bottom:2px solid #ffffff88;padding:8px 2px;min-height:44px;border-radius:0}
 .contact input:focus{border-bottom-color:var(--gold)}
-.contact .wrap{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}
-.contact .girl{position:static;height:210px;margin-bottom:-76px}
+.contact > .wrap{display:grid;padding-bottom:0;grid-template-columns:1fr auto;gap:32px;align-items:end}
+.contact .girl{position:static;height:210px}
 
-footer{padding:24px 0;color:var(--muted)}
+footer{padding:22px 0;margin-top:0;border-top:1px solid #ffffff2a;color:#c9d3ee}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer a{color:var(--navy)}
+footer a{color:#fff}
 
 @media (max-width:900px){
   body{display:block}
   .rail{position:static;height:auto;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;border-inline-end:0;border-bottom:1px solid var(--rule)}
   .rail .logo img{height:56px}
   .rail nav,.rail .week{display:none}
-  html{scroll-snap-type:none}
   .intro{padding:30px 0 100px;min-height:calc(100svh - 81px)}
   .stage{grid-template-columns:1fr;grid-template-rows:none;padding-top:110px;gap:6px}
   .stage .screen-wrap,.note-name,.note-corner{grid-column:auto;grid-row:auto}
@@ -149,7 +146,7 @@ footer a{color:var(--navy)}
   .folio{grid-template-columns:1fr}
   .folio .text{border-inline:0;border-block:1px solid var(--rule);order:-1}
   .contact form{grid-template-columns:1fr}
-  .contact .wrap{grid-template-columns:1fr}
+  .contact > .wrap{grid-template-columns:1fr}
   .contact .girl{justify-self:end;height:170px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -171,9 +168,9 @@ footer a{color:var(--navy)}
 </aside>
 
 <div class="content">
-<div class="wrap">
-  <main>
-  <section class="slide intro" id="top">
+<main>
+  <section class="sheet slide intro" id="top">
+    <div class="wrap">
     <h1>פרשת השבוע,<br>על המסכים <em>בהפסקה</em></h1>
     <p>סרטון קצר על הפרשה מגיע בכל יום ראשון, ומוקרן על המסכים במסדרון. המזכירה פותחת קישור, וזהו.</p>
     <div class="actions">
@@ -181,10 +178,12 @@ footer a{color:var(--navy)}
       <a class="link" href="#how">מה צריך לעשות</a>
     </div>
     <a class="cue" href="#break"><svg class="bell" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5a2.5 2.5 0 0 1 2.5 2.5v1.2c5 1.2 8 5.4 8 10.8v6.5l3 3.5H6.5l3-3.5v-6.5c0-5.4 3-9.6 8-10.8V7.5A2.5 2.5 0 0 1 20 5z" fill="#f2a516"/><circle cx="20" cy="33" r="3.2" fill="#d98a06"/></svg>עוד רגע מצלצלים</a>
+    </div>
   </section>
 
-  <section class="slide break" id="break" aria-labelledby="break-h">
+  <section class="sheet slide break" id="break" aria-labelledby="break-h">
     <div class="paper" aria-hidden="true"></div>
+    <div class="wrap">
     <div class="break-head reveal"><svg class="bell" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5a2.5 2.5 0 0 1 2.5 2.5v1.2c5 1.2 8 5.4 8 10.8v6.5l3 3.5H6.5l3-3.5v-6.5c0-5.4 3-9.6 8-10.8V7.5A2.5 2.5 0 0 1 20 5z" fill="#f2a516"/><circle cx="20" cy="33" r="3.2" fill="#d98a06"/></svg><time>10:15</time><span id="break-h">הפסקה.</span></div>
     <p class="lead reveal r2">ככה זה נראה על המסך במסדרון.</p>
     <figure class="stage reveal r3" aria-label="דוגמה למסך במסדרון">
@@ -205,11 +204,12 @@ footer a{color:var(--navy)}
         <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M4 30 C 20 34, 42 26, 58 10"/><path d="M58 10 l-2 10 M58 10 l-10 2"/></svg>
       </p>
     </figure>
+    </div>
   </section>
-</div>
 
-<section class="steps-sec" id="how">
-  <div class="wrap" style="position:relative">
+  <section class="sheet steps-sec" id="how">
+    <div class="paper" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
     <div class="sec-h">
       <h2>מה צריך לעשות</h2>
       <p>כמעט כלום. ככה זה עובד:</p>
@@ -220,11 +220,12 @@ footer a{color:var(--navy)}
       <li><span class="n" aria-hidden="true">ג</span><h3>בהפסקה</h3><p>פותחות את הקישור על המסך. שם בית הספר מופיע בפינה, והתוכן נשאר שלכן.</p></li>
     </ol>
     <img class="girl" src="../../brand/girl/thinking.png" alt="">
-  </div>
-</section>
+    </div>
+  </section>
 
-<section class="page" id="gets" aria-labelledby="page-h">
-  <div class="wrap">
+  <section class="sheet page" id="gets" aria-labelledby="page-h">
+    <div class="paper" aria-hidden="true"></div>
+    <div class="wrap">
     <h2 id="page-h">מה בית הספר מקבל</h2>
     <div class="folio">
       <div class="gloss">
@@ -240,12 +241,12 @@ footer a{color:var(--navy)}
         <p><b>גם למועדים.</b> ראש חודש, חנוכה ופורים, כשיש.</p>
       </div>
     </div>
-  </div>
-</section>
-</main>
+    </div>
+  </section>
 
-<section class="contact" id="contact" aria-labelledby="contact-h">
-  <div class="wrap">
+  <section class="sheet contact" id="contact" aria-labelledby="contact-h">
+    <div class="paper" aria-hidden="true"></div>
+    <div class="wrap">
     <div>
     <h2 id="contact-h">רוצה לראות סרטון לדוגמה?</h2>
     <p class="lead">השאירי פרטים, ונחזור אלייך עם סרטון והצעה לבית הספר.</p>
@@ -257,23 +258,28 @@ footer a{color:var(--navy)}
     </form>
     </div>
     <img class="girl" src="../../brand/girl/late-note.png" alt="">
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
+    </div>
+    <footer>
+      <div class="wrap">
     <span>פרשה בהפסקה · תוכן בדוי לדוגמה</span>
     <a href="#">הצהרת נגישות</a>
-  </div>
-</footer>
+      </div>
+    </footer>
+  </section>
+</main>
 </div>
 <script>
-// mark the section in view in the side menu
 const brk=document.querySelector('.break');
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){brk.classList.add('in');o.disconnect()}}),{threshold:.35}).observe(brk);
+// each sheet sticks so that its bottom stays visible (tall sheets stick by their bottom edge)
+const sheets=[...document.querySelectorAll('.sheet')];
+function stick(){sheets.forEach(el=>el.style.setProperty('--stick',Math.min(0,innerHeight-el.offsetHeight)+'px'))}
+stick();addEventListener('resize',stick);addEventListener('load',stick);
+// mark the section in view in the side menu: the last sheet whose top passed the middle of the screen
 const links=[...document.querySelectorAll('.rail nav a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.setAttribute('aria-current',a.hash==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
-links.forEach(a=>{const t=document.querySelector(a.hash);if(t)io.observe(t)});
+const targets=links.map(a=>document.querySelector(a.hash));
+function mark(){let cur=0;targets.forEach((t,i)=>{if(t&&t.getBoundingClientRect().top<=innerHeight*.5)cur=i});links.forEach((a,i)=>a.setAttribute('aria-current',i===cur))}
+mark();addEventListener('scroll',mark,{passive:true});
 </script>
 </body>
 </html>
