@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כיוון 4: הילדה מלווה את האתר</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1f3a7a; --navy-dark:#142856; --pink:#c92a63; --pink-soft:#fde8ef; --gold:#f2a516; --sky:#e8f3fd;
+  --bg:#ffffff; --ink:#1b2440; --muted:#4a5577; --line:#e3e8f3;
+  --font-head:"Fredoka","Varela Round",sans-serif; --font-body:"Assistant",system-ui,sans-serif;
+  --girl:clamp(110px,14vw,170px);
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--font-body);color:var(--ink);background:var(--bg);line-height:1.65;font-size:1.05rem}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--font-head);line-height:1.2;color:var(--navy)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.girl{position:absolute;height:var(--girl);width:auto;pointer-events:none;filter:drop-shadow(0 6px 8px #1b244022)}
+
+header.site{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+header.site img{height:60px}
+header nav{display:flex;gap:22px;align-items:center}
+header nav a{color:var(--ink);text-decoration:none;font-weight:600}
+.btn{display:inline-block;font-family:var(--font-head);font-weight:600;border-radius:14px;padding:12px 26px;text-decoration:none;min-height:44px;border:0;font-size:1.05rem;cursor:pointer}
+.btn-pink{background:var(--pink);color:#fff}
+.btn-line{border:2px solid var(--navy);color:var(--navy);background:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:36px 0 80px}
+.hero h1{font-size:clamp(2rem,4.4vw,3.3rem)}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero p{font-size:1.2rem;color:var(--muted);margin:16px 0 28px;max-width:38ch}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;position:relative}
+.preview{position:relative;padding-top:calc(var(--girl) * .82)}
+.screen{aspect-ratio:16/9;border-radius:18px;background:linear-gradient(150deg,#ffd27a,#f28aa8 55%,#6f8fe6);display:grid;place-items:center;color:#fff;font-family:var(--font-head);font-size:clamp(2rem,5vw,3.4rem);text-shadow:0 3px 0 #0003;border:10px solid var(--navy-dark);border-bottom-width:22px;position:relative}
+.screen .corner{position:absolute;bottom:8px;inset-inline-start:12px;font-family:var(--font-body);font-size:.8rem;background:#0007;padding:1px 10px;border-radius:8px;text-shadow:none}
+.preview .stand{width:22%;height:16px;margin:0 auto;background:var(--navy-dark);border-radius:0 0 8px 8px}
+/* the girl sits on top of the screen, reading: the surprise detail */
+.preview .girl{height:calc(var(--girl) * .95);top:0;inset-inline-start:12%;z-index:2}
+
+/* how it works */
+section{padding:80px 0;position:relative;overflow-x:clip}
+.soft{background:var(--sky)}
+.sec-head{max-width:640px;margin-bottom:36px;position:relative}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem)}
+.sec-head p{color:var(--muted);margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--pink);color:#fff;font-family:var(--font-head);font-size:1.3rem;margin-bottom:12px}
+.step h3{font-size:1.25rem;margin-bottom:4px}
+.how .girl{bottom:0;inset-inline-end:-10px;height:calc(var(--girl) * 1.05)}
+
+/* benefits with principal quote */
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.benefits ul{list-style:none;padding:0;display:grid;gap:16px}
+.benefits li{display:flex;gap:12px;align-items:flex-start}
+.benefits li::before{content:"✓";flex:none;width:28px;height:28px;border-radius:50%;background:var(--pink-soft);color:var(--pink);display:grid;place-items:center;font-weight:700}
+.quote{background:var(--navy);color:#fff;border-radius:24px;padding:34px 34px 34px calc(var(--girl) * .7);position:relative}
+.quote blockquote{font-size:1.25rem;line-height:1.6}
+.quote cite{display:block;margin-top:14px;font-style:normal;opacity:.85}
+.quote .girl{left:-8px;bottom:0;height:calc(var(--girl) * 1.1)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:14px;position:relative}
+label{font-weight:600;display:grid;gap:4px}
+input,textarea{font:inherit;padding:10px 12px;border:1px solid #c3cbe0;border-radius:10px;min-height:44px}
+form .girl{top:calc(var(--girl) * -.62);left:22px;height:calc(var(--girl) * .9)}
+
+footer{background:var(--navy-dark);color:#dfe5f5;padding:30px 0;position:relative;overflow:hidden}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  header nav a:not(.btn){display:none}
+  .hero,.benefits,.contact{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .how .girl{display:none}
+  .quote{padding:28px 28px calc(var(--girl) * .9)}
+  .quote .girl{left:auto;inset-inline-end:16px;height:calc(var(--girl) * .9)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <img src="../../brand/logo-transparent.png" alt="פרשה בהפסקה">
+    <nav aria-label="ראשי">
+      <a href="#how">איך זה עובד</a>
+      <a href="#why">למה אנחנו</a>
+      <a href="#contact">צרי קשר</a>
+      <a class="btn btn-line" href="#">כניסה למערכת</a>
+    </nav>
+  </header>
+
+  <section class="hero" style="padding-top:36px">
+    <div>
+      <h1>פרשת השבוע,<br>על המסכים <em>בהפסקה</em></h1>
+      <p>בכל שבוע סרטון קצר וחווייתי על הפרשה, מוכן להקרנה במסדרונות ובכיתות. בלי הכנות ובלי קבצים: נכנסות ומקרינות.</p>
+      <div class="cta-row">
+        <a class="btn btn-pink" href="#contact">לתיאום שיחה</a>
+        <a class="btn btn-line" href="#how">איך זה עובד</a>
+      </div>
+    </div>
+    <div class="preview">
+      <img class="girl" src="../../brand/girl/reading.png" alt="">
+      <div class="screen" role="img" aria-label="דוגמה: הסרטון של פרשת ויצא על מסך במסדרון">ויצא<span class="corner">בית ספר בית יעקב (דוגמה)</span></div>
+      <div class="stand"></div>
+    </div>
+  </section>
+</div>
+
+<section class="soft how" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>איך זה עובד?</h2>
+      <p>שלושה צעדים, ואת לא צריכה לזכור כלום.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>מצטרפות</h3><p>בית הספר מקבל מנוי, והנציגה נכנסת עם חשבון גוגל.</p></div>
+      <div class="step"><h3>מקבלות מייל</h3><p>ביום ראשון בבוקר מגיע קישור לתוכן של השבוע.</p></div>
+      <div class="step"><h3>מקרינות בהפסקה</h3><p>לחיצה אחת, ושם בית הספר מופיע בפינה.</p></div>
+    </div>
+    <img class="girl" src="../../brand/girl/thinking.png" alt="">
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap benefits">
+    <div>
+      <div class="sec-head"><h2>למה מנהלות בוחרות בנו</h2></div>
+      <ul>
+        <li><span><b>תוכן מקורי בכל שבוע</b>, מותאם לבנות ולרוח בית הספר.</span></li>
+        <li><span><b>מגיע מוכן</b>: אף אחת לא מחפשת, מורידה או ממירה קבצים.</span></li>
+        <li><span><b>מוגן</b>: התוכן מוקרן רק מהאתר, עם שם בית הספר שלכן.</span></li>
+        <li><span><b>גם לראש חודש ולמועדים</b>, כשיש.</span></li>
+      </ul>
+    </div>
+    <figure class="quote">
+      <img class="girl" src="../../brand/girl/cheering.png" alt="">
+      <blockquote>"התלמידות מחכות להפסקה של יום ראשון. מאז שהתחלנו, הפרשה מדוברת במסדרונות כל השבוע."</blockquote>
+      <cite>מנהלת בית ספר לבנות (המלצה בדויה)</cite>
+    </figure>
+  </div>
+</section>
+
+<section class="soft" id="contact">
+  <div class="wrap contact">
+    <div class="sec-head">
+      <h2>רוצה לראות את זה אצלך?</h2>
+      <p>השאירי פרטים, ונחזור אלייך עם סרטון לדוגמה והצעה לבית הספר.</p>
+    </div>
+    <form onsubmit="event.preventDefault();this.querySelector('button').textContent='תודה! נחזור אלייך'">
+      <img class="girl" src="../../brand/girl/shy.png" alt="">
+      <label>שם מלא<input name="name" autocomplete="name"></label>
+      <label>בית הספר<input name="school"></label>
+      <label>טלפון<input name="phone" type="tel" autocomplete="tel" dir="ltr"></label>
+      <button class="btn btn-pink" type="submit">שלחי</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>פרשה בהפסקה · תוכן בדוי לדוגמה</span>
+    <a href="#" style="color:#fff">הצהרת נגישות</a>
+  </div>
+</footer>
+</body>
+</html>

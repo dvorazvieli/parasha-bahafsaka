@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כיוון 2: ילדה מלווה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Hebrew:wght@400;600;800&family=Assistant:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#24407f; --pink:#c92a63; --pink-soft:#ffe1ec; --sky-soft:#e3f1ff; --gold-soft:#fff0c9; --gold:#e89c0c;
+  --bg:#fdfbff; --ink:#1f2544; --muted:#4d5577;
+  --font-head:"Playpen Sans Hebrew","Fredoka",sans-serif; --font-body:"Assistant",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--font-body);color:var(--ink);background:var(--bg);line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--font-head);line-height:1.2}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header.site{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+header.site img{height:64px}
+.btn{display:inline-block;font-family:var(--font-head);font-weight:600;border-radius:16px;padding:12px 24px;text-decoration:none;min-height:44px}
+.btn-pink{background:var(--pink);color:#fff;box-shadow:0 4px 0 #8f1d47}
+.btn-line{border:2px solid var(--navy);color:var(--navy)}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;padding:30px 0 0}
+.hero h1{font-size:clamp(2rem,4.6vw,3.4rem);color:var(--navy)}
+.hero h1 span{color:var(--pink)}
+.hero p{font-size:1.15rem;color:var(--muted);margin:16px 0 26px;max-width:36ch}
+.hero .text{padding-bottom:60px}
+.girl-zone{position:relative;display:flex;justify-content:center}
+.girl-zone svg{width:min(330px,80%);height:auto;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.bubble{position:absolute;top:8%;inset-inline-start:0;background:#fff;border:2px solid var(--navy);border-radius:22px;padding:12px 16px;font-family:var(--font-head);max-width:200px;box-shadow:4px 4px 0 var(--navy)}
+.bubble::after{content:"";position:absolute;bottom:-12px;inset-inline-end:30px;border:10px solid transparent;border-top-color:var(--navy)}
+
+/* each section: the girl "says" the heading */
+.sec{padding:70px 0}
+.sec:nth-of-type(odd){background:var(--sky-soft)}
+.says{display:flex;gap:14px;align-items:center;margin-bottom:26px}
+.says .face{width:64px;height:64px;flex:none}
+.says h2{background:#fff;border:2px solid var(--navy);border-radius:20px;padding:10px 20px;font-size:clamp(1.4rem,3vw,2rem);color:var(--navy);position:relative}
+.says h2::before{content:"";position:absolute;inset-inline-start:-11px;top:50%;translate:0 -50%;border:9px solid transparent;border-inline-end-color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border-radius:24px;padding:24px}
+.card:nth-child(1){background:var(--pink-soft)}.card:nth-child(2){background:var(--gold-soft)}.card:nth-child(3){background:#e6f6ea}
+.card h3{color:var(--navy);margin-bottom:6px}
+.week{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.screen{aspect-ratio:16/9;border-radius:20px;background:linear-gradient(160deg,#ffd27a,#f28aa8);display:grid;place-items:center;color:#fff;font-family:var(--font-head);font-size:2.2rem;text-shadow:0 2px 0 #0003;border:6px solid #fff;box-shadow:0 10px 30px #24407f22}
+footer{background:var(--navy);color:#fff;text-align:center;padding:28px}
+@media (max-width:820px){.hero,.week{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.hero .text{padding-bottom:0}.bubble{position:static;margin:0 auto 10px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="girl" viewBox="0 0 200 300">
+      <!-- braid -->
+      <path d="M128 70c18 20 14 50 6 80" stroke="#5a3a22" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <circle cx="133" cy="155" r="7" fill="#c92a63"/>
+      <!-- skirt & blouse (modest: long sleeves, long skirt) -->
+      <path d="M62 170h76l18 110H44z" fill="#24407f"/>
+      <rect x="66" y="108" width="68" height="70" rx="22" fill="#ffffff" stroke="#c7d3ec" stroke-width="2"/>
+      <path d="M70 120c-20 10-26 36-22 58" stroke="#fff" stroke-width="18" stroke-linecap="round" fill="none"/>
+      <path d="M130 120c22 6 34 -10 40 -32" stroke="#fff" stroke-width="18" stroke-linecap="round" fill="none"/>
+      <circle cx="172" cy="82" r="9" fill="#f6c9a8"/>
+      <circle cx="48" cy="182" r="9" fill="#f6c9a8"/>
+      <path d="M92 108l8 10 8-10" fill="none" stroke="#c92a63" stroke-width="3"/>
+      <!-- head -->
+      <circle cx="100" cy="64" r="38" fill="#f6c9a8"/>
+      <path d="M62 62c0-28 18-42 38-42s40 14 40 40c-14-4-30-14-38-26-8 14-24 24-40 28z" fill="#5a3a22"/>
+      <path d="M68 40c12-10 50-12 66 2" stroke="#c92a63" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <circle cx="86" cy="68" r="4" fill="#1f2544"/><circle cx="114" cy="68" r="4" fill="#1f2544"/>
+      <circle cx="78" cy="80" r="6" fill="#f59cb0" opacity=".6"/><circle cx="122" cy="80" r="6" fill="#f59cb0" opacity=".6"/>
+      <path d="M90 84q10 9 20 0" stroke="#1f2544" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- shoes -->
+      <ellipse cx="80" cy="288" rx="14" ry="7" fill="#1f2544"/><ellipse cx="120" cy="288" rx="14" ry="7" fill="#1f2544"/>
+    </symbol>
+    <symbol id="face" viewBox="56 18 88 88">
+      <circle cx="100" cy="64" r="38" fill="#f6c9a8"/>
+      <path d="M62 62c0-28 18-42 38-42s40 14 40 40c-14-4-30-14-38-26-8 14-24 24-40 28z" fill="#5a3a22"/>
+      <path d="M68 40c12-10 50-12 66 2" stroke="#c92a63" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <circle cx="86" cy="68" r="4" fill="#1f2544"/><circle cx="114" cy="68" r="4" fill="#1f2544"/>
+      <path d="M90 84q10 9 20 0" stroke="#1f2544" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="site">
+    <img src="../../brand/logo-transparent.png" alt="פרשה בהפסקה">
+    <a class="btn btn-line" href="#">כניסה למערכת</a>
+  </header>
+  <section class="hero">
+    <div class="text">
+      <h1>נעים מאוד, אני <span>חני</span>.<br>ואני מחכה להפסקה.</h1>
+      <p>כי בכל שבוע מחכה לי על המסך סרטון חדש על פרשת השבוע. ככה התלמידות שלכן פוגשות את הפרשה, בשמחה.</p>
+      <a class="btn btn-pink" href="#">אני רוצה את זה בבית הספר שלי</a>
+    </div>
+    <div class="girl-zone">
+      <div class="bubble">השבוע: פרשת ויצא! ראיתן את הסולם?</div>
+      <svg viewBox="0 0 200 300" role="img" aria-label="חני, הדמות של פרשה בהפסקה, מנופפת לשלום"><use href="#girl"/></svg>
+    </div>
+  </section>
+</div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="says"><svg class="face" aria-hidden="true"><use href="#face"/></svg><h2>למה כולן אוהבות את זה?</h2></div>
+    <div class="cards">
+      <div class="card"><h3>קצר ושמח</h3><p>שלוש דקות, בדיוק בגודל של הפסקה.</p></div>
+      <div class="card"><h3>מוכן מראש</h3><p>מחכה כבר ביום ראשון בבוקר.</p></div>
+      <div class="card"><h3>עם השם שלכן</h3><p>שם בית הספר מופיע בפינה.</p></div>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap week">
+    <div>
+      <div class="says"><svg class="face" aria-hidden="true"><use href="#face"/></svg><h2>תציצו במה שיש השבוע</h2></div>
+      <p>יעקב יוצא לחרן, וחולם חלום מיוחד.</p>
+    </div>
+    <div class="screen" role="img" aria-label="תמונת דוגמה מהסרטון של פרשת ויצא">ויצא</div>
+  </div>
+</section>
+<footer>פרשה בהפסקה · תוכן בדוי לדוגמה</footer>
+</body>
+</html>
