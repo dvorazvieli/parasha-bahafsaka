@@ -48,12 +48,11 @@ html{scroll-snap-type:y proximity}
 .cue .bell{width:34px;height:34px;transform-origin:50% 12%}
 .cue:hover{color:var(--pink)}
 
-/* the break: pink, a few dots like confetti, the time, and the screen */
-.break{padding:60px 0 70px}
-.break::before{content:"";position:absolute;inset:0 -100vmax;z-index:-1;background:
-  radial-gradient(circle,#f2a51640 0 3px,transparent 4px) 0 0/90px 90px,
-  radial-gradient(circle,#1f3a7a1f 0 2px,transparent 3px) 45px 45px/90px 90px,
-  var(--pink-soft)}
+/* the break: a sheet of plain pink paper, its top edge cut in waves, lying loose on the cream page (the shadow shows the gap) */
+.paper{position:absolute;inset:0 -100vmax;z-index:-1;filter:drop-shadow(0 0 1px #1b24401a) drop-shadow(0 -3px 9px #1b24402e)}
+.paper::before{content:"";position:absolute;inset:0;background:#f8d5e1;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 36'%3E%3Cpath d='M0 18 Q30 0 60 18 T120 18 V36 H0Z'/%3E%3C/svg%3E") 0 0/120px 36px repeat-x,linear-gradient(#000,#000) 0 35px/100% calc(100% - 35px) no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 36'%3E%3Cpath d='M0 18 Q30 0 60 18 T120 18 V36 H0Z'/%3E%3C/svg%3E") 0 0/120px 36px repeat-x,linear-gradient(#000,#000) 0 35px/100% calc(100% - 35px) no-repeat}
 .break-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
 .break-head .bell{width:44px;height:44px;transform-origin:50% 12%}
 .break-head time{font-family:var(--font-head);font-weight:700;font-size:clamp(2.2rem,4.4vw,3.4rem);color:var(--pink);line-height:1;font-variant-numeric:tabular-nums}
@@ -177,6 +176,7 @@ footer a{color:var(--navy)}
   </section>
 
   <section class="slide break" id="break" aria-labelledby="break-h">
+    <div class="paper" aria-hidden="true"></div>
     <div class="break-head reveal"><svg class="bell" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5a2.5 2.5 0 0 1 2.5 2.5v1.2c5 1.2 8 5.4 8 10.8v6.5l3 3.5H6.5l3-3.5v-6.5c0-5.4 3-9.6 8-10.8V7.5A2.5 2.5 0 0 1 20 5z" fill="#f2a516"/><circle cx="20" cy="33" r="3.2" fill="#d98a06"/></svg><time>10:15</time><span id="break-h">הפסקה.</span></div>
     <p class="lead reveal r2">ככה זה נראה על המסך במסדרון.</p>
     <figure class="stage reveal r3" aria-label="דוגמה למסך במסדרון">
