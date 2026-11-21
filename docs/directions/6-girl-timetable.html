@@ -13,7 +13,8 @@
   --font-head:"Fredoka","Varela Round",sans-serif; --font-body:"Assistant",system-ui,sans-serif; --font-rashi:"Noto Rashi Hebrew",serif;
 }
 *{box-sizing:border-box;margin:0}
-html{overflow-x:clip}
+html{overflow-x:clip;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{font-family:var(--font-body);color:var(--ink);background:var(--paper);line-height:1.65;font-size:1.06rem}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
 h1,h2,h3{font-family:var(--font-head);line-height:1.2;color:var(--navy);font-weight:600}
@@ -22,11 +23,21 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .btn{display:inline-flex;align-items:center;font-family:var(--font-body);font-weight:700;padding:12px 28px;min-height:48px;border:0;border-radius:3px;background:var(--pink);color:#fff;text-decoration:none;font-size:1.05rem;cursor:pointer}
 .link{color:var(--navy);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:5px}
 
-/* header: plain text, a hairline under it */
-header.site{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--rule)}
-header.site img{height:58px}
-header nav{display:flex;gap:26px;align-items:center}
-header nav a{color:var(--ink);text-decoration:none;font-weight:600}
+/* SIDE RAIL: logo, the sections as a short list, this week's parasha at the bottom */
+body{display:grid;grid-template-columns:232px minmax(0,1fr)}
+.rail{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:30px;padding:22px 22px 26px;border-inline-end:1px solid var(--rule);background:var(--paper);z-index:5}
+.rail .logo img{height:76px;display:block}
+.rail nav ol{list-style:none;padding:0;border-top:1px solid var(--rule)}
+.rail nav a{display:flex;gap:12px;align-items:baseline;padding:12px 0 12px 4px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;font-weight:600;position:relative}
+.rail nav a span{font-family:var(--font-head);color:#8a91a8;width:1.1em;flex:none}
+.rail nav a:hover{color:var(--pink)}
+.rail nav a[aria-current="true"]{color:var(--pink)}
+.rail nav a[aria-current="true"] span{color:var(--pink)}
+.rail nav a[aria-current="true"]::before{content:"";position:absolute;inset-inline-start:-23px;top:8px;bottom:8px;width:4px;background:var(--pink);border-radius:0 2px 2px 0}
+.rail .week{margin-top:auto;font-size:.92rem;color:var(--muted);line-height:1.4}
+.rail .week b{display:block;font-family:var(--font-head);font-size:1.5rem;color:var(--navy);font-weight:600}
+.rail .login{align-self:flex-start}
+.content{min-width:0}
 
 /* HERO: headline and text side by side on top, the school day underneath */
 .hero{padding:56px 0 72px}
@@ -79,7 +90,8 @@ header nav a{color:var(--ink);text-decoration:none;font-weight:600}
 .contact .lead{opacity:.85;margin:6px 0 30px}
 .contact form{display:grid;grid-template-columns:1fr 1.3fr 1fr auto;gap:22px;align-items:end;max-width:900px}
 .contact label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
-.contact input{font:inherit;color:#fff;background:transparent;border:0;border-bottom:2px solid #ffffff88;padding:8px 2px;min-height:44px;border-radius:0}
+.contact .wrap > div{min-width:0}
+.contact input{width:100%;min-width:0;font:inherit;color:#fff;background:transparent;border:0;border-bottom:2px solid #ffffff88;padding:8px 2px;min-height:44px;border-radius:0}
 .contact input:focus{border-bottom-color:var(--gold)}
 .contact .wrap{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}
 .contact .girl{position:static;height:210px;margin-bottom:-76px}
@@ -89,7 +101,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--navy)}
 
 @media (max-width:900px){
-  header nav a:not(.link){display:none}
+  body{display:block}
+  .rail{position:static;height:auto;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;border-inline-end:0;border-bottom:1px solid var(--rule)}
+  .rail .logo img{height:56px}
+  .rail nav,.rail .week{display:none}
   .hero{padding-top:34px}
   .hero-top{grid-template-columns:1fr;gap:14px}
   .day{grid-template-columns:1fr}
@@ -111,18 +126,24 @@ footer a{color:var(--navy)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="site">
-    <img src="../../brand/logo-transparent.png" alt="פרשה בהפסקה">
-    <nav aria-label="ראשי">
-      <a href="#how">מה צריך לעשות</a>
-      <a href="#contact">צרי קשר</a>
-      <a class="link" href="#">כניסה למערכת</a>
-    </nav>
-  </header>
+<aside class="rail">
+  <a class="logo" href="#top"><img src="../../brand/logo-transparent.png" alt="פרשה בהפסקה, לראש הדף"></a>
+  <nav aria-label="ראשי">
+    <ol>
+      <li><a href="#top"><span aria-hidden="true">א</span>בהפסקה</a></li>
+      <li><a href="#how"><span aria-hidden="true">ב</span>מה צריך לעשות</a></li>
+      <li><a href="#gets"><span aria-hidden="true">ג</span>מה בית הספר מקבל</a></li>
+      <li><a href="#contact"><span aria-hidden="true">ד</span>צרי קשר</a></li>
+    </ol>
+  </nav>
+  <p class="week">השבוע על המסכים<b>פרשת ויצא</b></p>
+  <a class="link login" href="#">כניסה למערכת</a>
+</aside>
 
+<div class="content">
+<div class="wrap">
   <main>
-  <section class="hero">
+  <section class="hero" id="top">
     <div class="hero-top">
       <h1>פרשת השבוע,<br>על המסכים <em>בהפסקה</em></h1>
       <div>
@@ -172,7 +193,7 @@ footer a{color:var(--navy)}
   </div>
 </section>
 
-<section class="page" aria-labelledby="page-h">
+<section class="page" id="gets" aria-labelledby="page-h">
   <div class="wrap">
     <h2 id="page-h">מה בית הספר מקבל</h2>
     <div class="folio">
@@ -215,5 +236,12 @@ footer a{color:var(--navy)}
     <a href="#">הצהרת נגישות</a>
   </div>
 </footer>
+</div>
+<script>
+// mark the section in view in the side menu
+const links=[...document.querySelectorAll('.rail nav a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.setAttribute('aria-current',a.hash==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const t=document.querySelector(a.hash);if(t)io.observe(t)});
+</script>
 </body>
 </html>
