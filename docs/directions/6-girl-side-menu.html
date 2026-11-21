@@ -50,7 +50,13 @@ body{display:grid;grid-template-columns:232px minmax(0,1fr)}
 
 /* BRISTOL SHEETS: every part of the page is a sheet of colored card, its top edge cut by hand.
    Each sheet sticks for a moment and the next one slides over it, with a crisp light edge and a soft shadow. */
-.sheet{position:sticky;top:var(--stick,0px);isolation:isolate}
+.sheet{position:sticky;top:var(--stick,0px);isolation:isolate;min-height:100vh;min-height:100svh;display:grid;align-content:center}
+.sheet > .wrap{width:100%} /* every sheet fills the screen, so the sheet under it never shows below */
+/* a cut sheet is taller by the height of its cut, and sticks with the cut just above the screen:
+   while it slides in you see the cut over the sheet below; once it lands, only its own color shows */
+.sheet:has(> .paper){min-height:calc(100vh + 110px);min-height:calc(100svh + 110px)}
+.contact{grid-template-rows:1fr auto;align-content:stretch}
+.contact > .wrap{align-self:center}
 .paper{position:absolute;inset:0;z-index:-1;filter:drop-shadow(0 -1px 0 #ffffffa0) drop-shadow(0 -6px 14px #1b244038)}
 .paper::before{content:"";position:absolute;inset:0;background:var(--sheet);
   -webkit-mask:var(--cut) 0 0/100% 110px no-repeat,linear-gradient(#000,#000) 0 109px/100% calc(100% - 109px) no-repeat;
