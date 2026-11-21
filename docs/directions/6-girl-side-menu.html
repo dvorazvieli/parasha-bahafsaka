@@ -13,8 +13,7 @@
   --font-head:"Fredoka","Varela Round",sans-serif; --font-body:"Assistant",system-ui,sans-serif; --font-rashi:"Noto Rashi Hebrew",serif;
 }
 *{box-sizing:border-box;margin:0}
-html{overflow-x:clip;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{overflow-x:clip}
 body{font-family:var(--font-body);color:var(--ink);background:var(--paper);line-height:1.65;font-size:1.06rem}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
 h1,h2,h3{font-family:var(--font-head);line-height:1.2;color:var(--navy);font-weight:600}
@@ -281,11 +280,22 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){brk.classLi
 const sheets=[...document.querySelectorAll('.sheet')];
 function stick(){sheets.forEach(el=>el.style.setProperty('--stick',Math.min(0,innerHeight-el.offsetHeight)+'px'))}
 stick();addEventListener('resize',stick);addEventListener('load',stick);
-// mark the section in view in the side menu: the last sheet whose top passed the middle of the screen
+// where each sheet starts in the page. Sticky sheets report where they are stuck, not where they belong,
+// so the position is counted from the heights of the sheets before it.
+function homeOf(el){let y=document.querySelector('main').getBoundingClientRect().top+scrollY;
+  for(const sh of sheets){if(sh===el)break;y+=sh.offsetHeight}
+  return y+(el.querySelector(':scope > .paper')?110:0)} // a cut sheet "lands" 110px later, with its cut above the screen
+// links inside the page go to the place where the sheet has landed
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.hash.length<2)return;
+  const el=document.querySelector(a.hash);const sheet=el&&el.closest('.sheet');if(!sheet)return;
+  e.preventDefault();scrollTo({top:homeOf(sheet),behavior:calm.matches?'auto':'smooth'});history.replaceState(null,'',a.hash)});
+if(location.hash){const el=document.querySelector(location.hash);if(el&&el.closest('.sheet'))addEventListener('load',()=>scrollTo(0,homeOf(el.closest('.sheet'))))}
+// mark the section in view in the side menu: the last one whose place passed the middle of the screen
 const links=[...document.querySelectorAll('.rail nav a')];
-const targets=links.map(a=>document.querySelector(a.hash));
-function mark(){let cur=0;targets.forEach((t,i)=>{if(t&&t.getBoundingClientRect().top<=innerHeight*.5)cur=i});links.forEach((a,i)=>a.setAttribute('aria-current',i===cur))}
-mark();addEventListener('scroll',mark,{passive:true});
+const targets=links.map(a=>document.querySelector(a.hash).closest('.sheet'));
+function mark(){let cur=0;targets.forEach((t,i)=>{if(homeOf(t)-110<=scrollY+innerHeight*.5)cur=i});links.forEach((a,i)=>a.setAttribute('aria-current',i===cur))}
+mark();addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);
 </script>
 </body>
 </html>
