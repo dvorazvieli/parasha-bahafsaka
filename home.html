@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פרשה בהפסקה: פרשת השבוע על המסכים בהפסקה</title>
+<meta name="description" content="סרטון או תמונה על פרשת השבוע, שבתי ספר לבנות מקרינים על המסכים בהפסקה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* lacquer: deep, glossy fuchsia like the logo, and deep glossy navy */
+  --fuchsia:#e3117a; --fuchsia-hi:#ff7ab8; --fuchsia-lo:#9e0650;
+  --navy:#0b1d66; --navy-hi:#1d3fb0; --navy-lo:#050d38;
+  --wall:#070c22; --floor:#0a1130; --gold:#ffb81c;
+  --head:"Fredoka","Varela Round",sans-serif; --body:"Assistant",system-ui,sans-serif;
+  --floor-h:clamp(110px,17vh,170px);
+}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip}
+body{font-family:var(--body);background:var(--wall);color:#fff;line-height:1.6}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+img{display:block}
+
+/* THE ROOM: a dark wall, a floor, and the screen as the only light */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;
+  padding:clamp(26px,4.5vh,56px) clamp(16px,4vw,60px) calc(var(--floor-h) - 10px);
+  background:radial-gradient(55% 50% at 50% 42%,#14318f40,transparent 70%),linear-gradient(#0a1230,var(--wall) 75%)}
+.floor{position:absolute;inset-inline:0;bottom:0;height:calc(var(--floor-h) - 34px);pointer-events:none;
+  background:
+    radial-gradient(42% 70% at 50% 0%,#2f5bff2e,transparent 70%),
+    linear-gradient(#0d1638,#060a1c);
+  border-top:1px solid #ffffff10}
+
+.stage{--gh:clamp(150px,25vh,250px);position:relative;width:min(1080px,100%,calc(100vw - 400px));z-index:1}
+.tv{position:relative}
+
+/* the bezel: thin glossy black, a slightly deeper chin with buttons, like a real panel */
+.bezel{position:relative;border-radius:20px;padding:12px 12px 30px;
+  background:linear-gradient(170deg,#2a2f3d 0%,#0d0f17 18%,#07080d 70%,#151924 100%);
+  box-shadow:inset 0 1px 0 #ffffff30,inset 0 0 0 1px #ffffff0a,0 2px 0 #000,0 40px 90px -20px #000e,0 0 120px #2a5bff26}
+.chin{position:absolute;inset-inline:0;bottom:0;height:30px;display:flex;align-items:center;justify-content:center;padding:0 22px}
+.chin .brand{font-family:var(--head);font-size:.7rem;letter-spacing:.08em;color:#6b7187;text-shadow:0 1px 0 #000}
+.keys{position:absolute;inset-inline-end:40px;display:flex;align-items:center;gap:9px}
+.keys span{width:16px;height:16px;border-radius:50%;background:linear-gradient(#1c202b,#0b0d13);box-shadow:inset 0 1px 0 #ffffff1c,0 1px 0 #000;display:grid;place-items:center;color:#7c8297;font-size:10px;line-height:1}
+.led{position:absolute;inset-inline-end:22px;width:6px;height:6px;border-radius:50%;background:#5fe0ff;box-shadow:0 0 8px #5fe0ff,0 0 2px #fff}
+
+/* the glass: deep glossy navy, a vignette, and a reflection cut across it */
+.glass{position:relative;aspect-ratio:16/9;max-height:calc(100svh - var(--floor-h) - 110px);width:100%;border-radius:8px;overflow:hidden;isolation:isolate;
+  display:grid;grid-template-rows:auto 1fr auto;padding:clamp(14px,2.2vw,28px) clamp(16px,2.6vw,34px);
+  background:
+    radial-gradient(120% 90% at 50% 45%,transparent 55%,#02061ccc 100%),
+    linear-gradient(160deg,var(--navy-hi) 0%,var(--navy) 42%,var(--navy-lo) 100%);
+  box-shadow:inset 0 0 0 1px #000}
+/* slow, deep-blue light moving behind everything: the screen is alive, but stays blue */
+.glass .light{position:absolute;inset:-25%;z-index:-2;background:radial-gradient(30% 34% at 30% 40%,#3d6dff55,transparent 70%),radial-gradient(28% 30% at 72% 68%,#2140c455,transparent 70%);filter:blur(20px);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(6%,-4%) rotate(10deg)}}
+/* fixed reflection, like light from a window falling on glossy glass */
+.glass::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+  background:linear-gradient(118deg,#ffffff24 0%,#ffffff0f 26%,transparent 26.2%),linear-gradient(180deg,#ffffff0d,transparent 30%)}
+/* a glare that sweeps across now and then */
+.glass::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
+  background:linear-gradient(110deg,transparent 40%,#ffffff22 48%,#ffffff06 52%,transparent 60%);background-size:260% 100%;background-position:130% 0;animation:glare 8s ease-in-out infinite}
+@keyframes glare{0%,60%{background-position:130% 0}90%,100%{background-position:-70% 0}}
+
+/* player bar */
+.bar{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;font-size:.92rem;position:relative;z-index:6}
+.week{line-height:1.2}
+.week small{display:block;opacity:.7;font-size:.85rem}
+.week b{font-family:var(--head);font-weight:600;font-size:clamp(1.2rem,1.9vw,1.6rem)}
+.bar nav{display:flex;gap:4px;background:#ffffff12;border:1px solid #ffffff1c;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:40px;padding:5px}
+.bar nav a{text-decoration:none;padding:6px 14px;border-radius:30px;font-weight:600;white-space:nowrap}
+.bar nav a:hover{background:#ffffff1c}
+.bar nav a.in{background:#fff;color:var(--navy)}
+
+/* centre */
+.mid{align-self:center;text-align:center;position:relative;z-index:6}
+.logo-wrap{position:relative;width:max-content;margin:0 auto clamp(6px,1.4vh,14px)}
+.logo-wrap img{height:clamp(100px,18vh,190px);width:auto}
+/* wide screens: the logo rises into the empty middle of the top bar, so the button keeps its distance from the progress line */
+@media (min-width:1300px){.logo-wrap{margin-top:calc(-1 * clamp(30px,8vh,80px))}}
+h1{font-family:var(--head);font-weight:700;font-size:clamp(1.9rem,4.3vw,3.8rem);line-height:1.1;text-shadow:0 3px 18px #020a3088}
+/* lacquer letters: a highlight on top, deep fuchsia below */
+h1 em{position:relative;font-style:normal;background:linear-gradient(180deg,var(--fuchsia-hi) 0%,#ff3d96 30%,var(--fuchsia) 52%,var(--fuchsia-lo) 78%,#c80c68 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #4a0026) drop-shadow(0 6px 14px #e3117a55)}
+/* the lacquer shine, like the play button: a white reflection on the top of the letters, set in from the edges */
+h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gradient(180deg,#ffffff00 34%,#fffffff0 42%,#ffffffa0 52%,#ffffff00 62%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:url(#lacquer)}
+.play{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(12px,2.6vh,26px);text-decoration:none;font-weight:700;font-size:1.08rem}
+/* lacquer button: glossy dome with a white highlight */
+.play i{position:relative;width:62px;height:62px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 120%,#ff4fa0 0%,transparent 45%),radial-gradient(circle at 50% 35%,#f0207f 0%,var(--fuchsia) 45%,var(--fuchsia-lo) 100%);
+  box-shadow:0 10px 26px #e3117a70,0 2px 0 #5a0030,inset 0 -3px 6px #6a0036}
+.play i::before{content:"";position:absolute;top:6px;left:14px;right:14px;height:22px;border-radius:50%;background:linear-gradient(#ffffffcc,#ffffff00)}
+.play i b{width:0;height:0;border-style:solid;border-width:11px 18px 11px 0;border-color:transparent #fff transparent transparent;margin-inline-end:4px;position:relative}
+.play i::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #e3117a99;animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.4);opacity:0}}
+.sub{display:block;font-weight:400;opacity:.7;font-size:.9rem}
+
+.foot{display:flex;align-items:center;gap:14px;font-size:.82rem;font-variant-numeric:tabular-nums;position:relative;z-index:6}
+.prog{flex:1;height:5px;border-radius:3px;background:#ffffff26;position:relative;overflow:hidden}
+.prog::after{content:"";position:absolute;inset-block:0;right:0;width:38%;border-radius:3px;background:linear-gradient(180deg,var(--fuchsia-hi),var(--fuchsia) 60%,var(--fuchsia-lo));animation:play 40s linear infinite}
+@keyframes play{from{width:0}to{width:100%}}
+.school{background:#00000066;border:1px solid #ffffff1c;padding:2px 10px;border-radius:7px;white-space:nowrap}
+.login{opacity:.85;text-decoration:none;border-bottom:1px solid #ffffff66;white-space:nowrap}
+
+/* the girl sits on the floor in front of the screen, lit blue from it, with a real contact shadow */
+.girl-spot{position:absolute;z-index:7;right:calc(-1 * min(200px,15vw));bottom:calc(-1 * var(--floor-h) + 48px);height:var(--gh);pointer-events:none}
+.girl-spot img{height:100%;width:auto;position:relative;filter:drop-shadow(-8px -2px 16px #3b6cff38) drop-shadow(0 4px 4px #0008)}
+.girl-spot::before{content:"";position:absolute;left:0;right:-2%;bottom:-7%;height:18%;border-radius:50%;background:radial-gradient(closest-side,#000,#000a 50%,transparent);filter:blur(4px)}
+
+.girl-spot.left{right:auto;left:calc(-1 * min(190px,14vw));height:calc(var(--gh) * 1.6)}
+.girl-spot.left img{transform:scaleX(-1);filter:drop-shadow(8px -2px 16px #3b6cff38) drop-shadow(0 4px 4px #0008)}
+.girl-spot.left::before{left:8%;right:8%;bottom:-3%;height:9%}
+.cue{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;font-size:.82rem;opacity:.6;text-decoration:none}
+
+@media (max-width:860px){
+  .stage{width:100%}
+  :root{--floor-h:120px}
+  .glass{aspect-ratio:auto;min-height:66svh;max-height:none}
+  .bar{flex-direction:column;align-items:stretch}
+  .bar nav{display:none}
+  .week{display:flex;justify-content:space-between;align-items:baseline}
+  .foot .t,.foot .login{display:none}
+  .keys span:nth-child(n+3){display:none}
+  .chin .brand{display:none}
+  .girl-spot{height:150px;right:-6px;bottom:-60px}
+  .girl-spot.left{display:none}
+}
+/* ===== BELOW THE SCREEN: the same dark room, quiet, lines instead of boxes ===== */
+.wrap{width:min(1080px,100% - 2*clamp(18px,5vw,60px));margin-inline:auto}
+.sec{position:relative;padding:clamp(64px,10vh,110px) 0}
+.sec + .sec{border-top:1px solid #ffffff12}
+.kicker{font-size:.9rem;font-weight:600;color:var(--fuchsia-hi)}
+h2{font-family:var(--head);font-weight:600;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.15;margin:.2em 0 .5em}
+.lead{max-width:56ch;color:#c9d1f0;font-size:1.08rem}
+
+/* how it arrives: one school week on a line, the days as Hebrew letters */
+.week-line{list-style:none;padding:0;position:relative;display:grid;grid-template-columns:repeat(6,1fr);margin-top:clamp(36px,6vh,60px)}
+.week-line::before{content:"";position:absolute;top:21px;inset-inline:0;height:2px;background:linear-gradient(90deg,#ffffff10,#ffffff38 20%,#ffffff38 80%,#ffffff10)}
+.day{position:relative;padding-inline-end:clamp(10px,2vw,26px)}
+.day .d{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-family:var(--head);font-weight:600;font-size:1.15rem;background:var(--wall);border:2px solid #ffffff38;color:#c9d1f0;position:relative;z-index:1}
+.day.on .d{border:0;color:#fff;background:radial-gradient(circle at 50% 120%,#ff4fa0 0%,transparent 45%),radial-gradient(circle at 50% 35%,#f0207f 0%,var(--fuchsia) 45%,var(--fuchsia-lo) 100%);box-shadow:0 6px 16px #e3117a55,0 2px 0 #5a0030}
+.day.on .d::before{content:"";position:absolute;top:4px;left:10px;right:10px;height:15px;border-radius:50%;background:linear-gradient(#ffffffb8,#ffffff00)}
+.day time{display:block;margin-top:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.day p{color:#c9d1f0;font-size:.98rem;max-width:26ch}
+.day.span{grid-column:span 4}
+.day.span::after{content:"";position:absolute;top:21px;inset-inline-start:44px;inset-inline-end:clamp(10px,2vw,26px);height:2px;background:linear-gradient(270deg,var(--fuchsia-lo),var(--fuchsia))}
+.ticks{position:absolute;top:10px;inset-inline:0;display:grid;grid-template-columns:repeat(4,1fr);pointer-events:none}
+.ticks i{grid-row:1;justify-self:start;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--head);font-size:.78rem;color:#ffd1e6;background:var(--wall);border:2px solid var(--fuchsia);position:relative;z-index:1;margin-inline-start:10px}
+.ticks i:nth-child(1){grid-column:2}.ticks i:nth-child(2){grid-column:3}.ticks i:nth-child(3){grid-column:4}
+.note{margin-top:clamp(30px,5vh,48px);color:#8e97bd;font-size:.95rem}
+
+/* what you get: three small screens with real parashot, and the facts as lines */
+.gets{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(30px,5vw,70px);align-items:start;margin-top:clamp(28px,5vh,44px)}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,18px)}
+.mini{margin:0;border-radius:10px;padding:5px 5px 13px;background:linear-gradient(170deg,#2a2f3d 0%,#0d0f17 18%,#07080d 70%,#151924 100%);box-shadow:inset 0 1px 0 #ffffff26,0 18px 40px -16px #000e,0 0 40px #2a5bff1c;position:relative}
+.mini::after{content:"";position:absolute;bottom:5px;inset-inline-end:9px;width:4px;height:4px;border-radius:50%;background:#5fe0ff;box-shadow:0 0 5px #5fe0ff}
+.mini .scr{aspect-ratio:9/12;border-radius:5px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;
+  background:radial-gradient(120% 90% at 50% 40%,transparent 50%,#02061ccc 100%),linear-gradient(160deg,var(--navy-hi),var(--navy) 45%,var(--navy-lo))}
+.mini .scr::before{content:"";position:absolute;inset:0;background:linear-gradient(118deg,#ffffff1f 0%,#ffffff0a 30%,transparent 30.2%)}
+.mini .art{position:absolute;inset:14% 12% auto;height:42%}
+.mini .art svg{width:100%;height:100%}
+.mini small{font-size:.75rem;color:#aeb8e4;position:relative}
+.mini b{font-family:var(--head);font-weight:600;font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.15;position:relative}
+.cap{margin-top:10px;font-size:.85rem;color:#8e97bd;text-align:center}
+.facts{list-style:none;padding:0}
+.facts li{padding:16px 0;border-top:1px solid #ffffff1c}
+.facts li:last-child{border-bottom:1px solid #ffffff1c}
+.facts b{display:block;font-family:var(--head);font-weight:600;font-size:1.15rem}
+.facts span{color:#c9d1f0}
+.doll{position:absolute;pointer-events:none;filter:drop-shadow(0 4px 4px #0008) drop-shadow(0 0 22px #3b6cff26)}
+.doll.book{height:clamp(220px,24vw,320px);inset-inline-start:calc(-1 * clamp(130px,14vw,210px));bottom:0}
+
+/* where it started: one honest line, no quote card */
+.story{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,40px);align-items:start}
+.story svg{width:clamp(44px,5vw,60px);height:auto}
+.story p{font-family:var(--head);font-weight:500;font-size:clamp(1.25rem,2.3vw,1.8rem);line-height:1.4;max-width:34ch}
+.story p em{font-style:normal;color:var(--fuchsia-hi)}
+.story .who{display:block;margin-top:14px;font-family:var(--body);font-size:1rem;color:#8e97bd;font-weight:400}
+
+/* contact: fields on lines, a lacquer button, the cheering girl beside */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,6vw,80px);align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.f{display:flex;flex-direction:column}
+.f.full{grid-column:1/-1}
+label{font-size:.9rem;color:#c9d1f0;margin-top:12px}
+label i{font-style:normal;color:#8e97bd}
+input,textarea{font:inherit;color:#fff;background:transparent;border:0;border-bottom:2px solid #ffffff38;padding:8px 2px;border-radius:0}
+textarea{resize:vertical;min-height:84px}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--fuchsia-hi);background:#ffffff08}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-bottom-color:var(--fuchsia-hi)}
+.send{grid-column:1/-1;justify-self:start;margin-top:22px;position:relative;font:inherit;font-weight:700;font-size:1.05rem;color:#fff;border:0;cursor:pointer;padding:13px 34px;border-radius:40px;
+  background:radial-gradient(120% 140% at 50% 130%,#ff4fa0 0%,transparent 45%),linear-gradient(180deg,#f0207f 0%,var(--fuchsia) 50%,var(--fuchsia-lo) 100%);
+  box-shadow:0 10px 24px #e3117a60,0 2px 0 #5a0030,inset 0 -3px 6px #6a0036}
+.send::before{content:"";position:absolute;top:4px;left:16px;right:16px;height:45%;border-radius:40px;background:linear-gradient(#ffffffb0,#ffffff00);pointer-events:none}
+.send:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.thanks{grid-column:1/-1;margin-top:16px;padding-top:14px;border-top:1px solid var(--fuchsia);font-weight:600}
+.small{font-size:.85rem;color:#8e97bd;margin-top:14px;grid-column:1/-1}
+.doll.cheer{height:clamp(220px,24vw,300px);inset-inline-end:calc(-1 * clamp(120px,13vw,200px));bottom:0}
+
+/* footer */
+.site-foot{border-top:1px solid #ffffff12;padding:28px 0 36px;color:#8e97bd;font-size:.9rem}
+.site-foot .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.site-foot img{height:54px;width:auto}
+.site-foot .sp{flex:1}
+.site-foot a{color:#c9d1f0}
+
+@media (max-width:1400px){.doll{display:none}}
+@media (max-width:860px){
+  .week-line{grid-template-columns:1fr;gap:26px}
+  .week-line::before{top:0;bottom:0;width:2px;height:auto;inset-inline-start:21px;inset-inline-end:auto;background:#ffffff26}
+  .day,.day.span{grid-column:auto;display:grid;grid-template-columns:44px 1fr;column-gap:18px;padding:0}
+  .day.span::after,.ticks{display:none}
+  .day .d{grid-row:span 2}
+  .day time{margin-top:0}
+  .gets,.contact{grid-template-columns:1fr}
+  form{grid-template-columns:1fr}
+}
+@media (max-width:480px){.minis{gap:8px}.mini .scr{padding:8px}.mini b{font-size:.9rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lacquer"><feMorphology operator="erode" radius="2"/><feGaussianBlur stdDeviation=".7"/></filter></svg>
+<section class="hero" id="top">
+  <div class="floor" aria-hidden="true"></div>
+  <div class="stage">
+    <div class="tv" id="tv">
+      <div class="bezel">
+        <div class="glass">
+          <div class="light" aria-hidden="true"></div>
+          <div class="bar">
+            <p class="week"><small>השבוע על המסכים</small><b>פרשת ויצא</b></p>
+            <nav aria-label="ראשי">
+              <a class="in" href="#top">בהפסקה</a>
+              <a href="#how">איך זה מגיע</a>
+              <a href="#gets">מה מקבלים</a>
+              <a href="#contact">צרי קשר</a>
+            </nav>
+          </div>
+          <div class="mid">
+            <div class="logo-wrap"><img src="brand/logo-transparent.png?v=3" alt="פרשה בהפסקה"></div>
+            <h1>פרשת השבוע,<br>על המסכים <em data-t="בהפסקה">בהפסקה</em></h1>
+            <a class="play" href="#gets"><i aria-hidden="true"><b></b></i><span>לצפייה בסרטון לדוגמה<span class="sub">שלוש דקות, פרשת ויצא</span></span></a>
+          </div>
+          <div class="foot">
+            <span class="t">1:12</span><span class="prog" aria-hidden="true"></span><span class="t">3:05</span>
+            <span class="school">בית ספר בית יעקב (דוגמה)</span>
+            <a class="login" href="#login">כניסה למערכת</a>
+          </div>
+        </div>
+        <div class="chin" aria-hidden="true">
+          <span class="keys"><span>⏻</span><span>+</span><span>−</span><span>≡</span></span>
+          <span class="brand">פרשה בהפסקה</span>
+          <span class="led"></span>
+        </div>
+      </div>
+    </div>
+    <div class="girl-spot"><img id="girl" src="brand/girl/reading.png?v=2" alt=""></div>
+    <div class="girl-spot left"><img src="brand/girl/proud.png?v=2" alt=""></div>
+  </div>
+  <a class="cue" href="#how">גללי למטה</a>
+</section>
+
+<main>
+<section class="sec" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <p class="kicker">איך זה מגיע</p>
+    <h2 id="how-h">שבוע אחד בבית הספר</h2>
+    <p class="lead">המערכת יודעת לבד מה פרשת השבוע. אף אחת לא צריכה לזכור, לחפש או להעביר קבצים.</p>
+    <ol class="week-line">
+      <li class="day on"><span class="d" aria-label="יום ראשון">א׳</span><time>07:30</time><p>מגיע מייל עם קישור לפרשה של השבוע.</p></li>
+      <li class="day on span"><span class="d" aria-label="יום שני">ב׳</span><span class="ticks" aria-hidden="true"><i>ג׳</i><i>ד׳</i><i>ה׳</i></span><time>בכל הפסקה, עד יום חמישי</time><p>הנציגה נכנסת עם גוגל ולוחצת "הקרנה". הסרטון חוזר לבד עד הצלצול, עם שם בית הספר בפינה.</p></li>
+      <li class="day"><span class="d" aria-label="יום שישי">ו׳</span><time>ערב שבת</time><p>בשבוע הבא כבר מחכה הפרשה הבאה.</p></li>
+    </ol>
+    <p class="note">התוכן מוקרן רק מהאתר. במייל יש קישור ולא קובץ, כך שהוא לא עובר הלאה.</p>
+  </div>
+</section>
+
+<section class="sec" id="gets" aria-labelledby="gets-h">
+  <div class="wrap" style="position:relative">
+    <img class="doll book" src="brand/girl/holding-book.png" alt="">
+    <p class="kicker">מה מקבלים</p>
+    <h2 id="gets-h">פרשה בכל שבוע, מוכנה להקרנה</h2>
+    <div class="gets">
+      <div>
+        <div class="minis">
+          <figure class="mini"><div class="scr"><div class="art"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M50 4l18 12v14H32V16z" fill="#c98a3a"/><path d="M38 30h24v26H38z" fill="#9aa7c9"/><g stroke="#ffb81c" stroke-width="2.4" stroke-linecap="round"><path d="M14 56L34 8"/><path d="M86 56L66 8"/><path d="M20 42h14M18 28h12M80 42H66M82 28H70"/></g></svg></div><small>סרטון, 3 דקות</small><b>פרשת ויצא</b></div></figure>
+          <figure class="mini"><div class="scr"><div class="art"><svg viewBox="0 0 100 60" aria-hidden="true"><ellipse cx="50" cy="46" rx="30" ry="8" fill="#0a1a5c"/><path d="M22 30h56v14a28 8 0 0 1-56 0z" fill="#9aa7c9"/><ellipse cx="50" cy="30" rx="28" ry="7" fill="#2f63ff"/><ellipse cx="50" cy="29" rx="18" ry="3.5" fill="#8fb4ff" opacity=".7"/><path d="M28 30V10M72 30V10M24 10h52" stroke="#c98a3a" stroke-width="4" stroke-linecap="round"/></svg></div><small>תמונה</small><b>פרשת ויצא</b></div></figure>
+          <figure class="mini"><div class="scr"><div class="art"><svg viewBox="0 0 100 60" aria-hidden="true"><g fill="#ffb81c"><path d="M50 6l4 9 10 1-8 6 3 10-9-5-9 5 3-10-8-6 10-1z"/><circle cx="20" cy="20" r="3"/><circle cx="82" cy="16" r="3.5"/><circle cx="74" cy="40" r="2.5"/><circle cx="28" cy="44" r="2.5"/></g><path d="M30 56c6-10 34-10 40 0" stroke="#ff7ab8" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><small>סרטון, 2 דקות</small><b>פרשת וישלח</b></div></figure>
+        </div>
+        <p class="cap">דוגמאות. כך זה נראה על המסך במסדרון.</p>
+      </div>
+      <ul class="facts">
+        <li><b>כל פרשות השנה</b><span>סרטון קצר או תמונה לכל פרשה, מוכנים מראש.</span></li>
+        <li><b>מתאים להפסקה</b><span>שתיים עד ארבע דקות, וחוזר על עצמו בלי שמישהי תעמוד ליד.</span></li>
+        <li><b>שם בית הספר על המסך</b><span>כל הקרנה מסומנת בשם בית הספר שלכן.</span></li>
+        <li><b>הכנה של מורה למולטימדיה</b><span>שמלמדת בסמינר ובבית ספר יסודי, ויודעת מה תופס תלמידות.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-label="איך זה התחיל">
+  <div class="wrap story">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6a3 3 0 0 1 3 3v1.5c6 1.4 10 6.6 10 13V32l4 5H7l4-5v-8.5c0-6.4 4-11.6 10-13V9a3 3 0 0 1 3-3z" fill="#ffb81c"/><path d="M18 14c-3 2-4 5-4 9" stroke="#fff3c4" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="24" cy="41" r="4" fill="#c98a3a"/></svg>
+    <p>זה התחיל בשנה שעברה, בבית ספר אחד. התלמידות <em>חיכו להפסקה</em>, והמנהלת ביקשה עוד.<span class="who">עכשיו זה מגיע גם לבתי ספר נוספים.</span></p>
+  </div>
+</section>
+
+<section class="sec" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact" style="position:relative">
+    <img class="doll cheer" src="brand/girl/cheering.png" alt="">
+    <div>
+      <p class="kicker">צרי קשר</p>
+      <h2 id="contact-h">רוצה את זה גם אצלכן?</h2>
+      <p class="lead">השאירי פרטים, ונחזור אלייך עם דוגמה מלאה ופרטים על מנוי לבית הספר.</p>
+    </div>
+    <form id="lead" novalidate>
+      <div class="f"><label for="f-name">שם</label><input id="f-name" name="fullname" autocomplete="name" required></div>
+      <div class="f"><label for="f-school">בית הספר</label><input id="f-school" name="school" autocomplete="organization" required></div>
+      <div class="f"><label for="f-phone">טלפון</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></div>
+      <div class="f"><label for="f-email">מייל <i>(לא חובה)</i></label><input id="f-email" name="email" type="email" autocomplete="email" dir="ltr"></div>
+      <div class="f full"><label for="f-msg">משהו שחשוב שנדע <i>(לא חובה)</i></label><textarea id="f-msg" name="msg"></textarea></div>
+      <button class="send" type="submit">שליחה</button>
+      <p class="thanks" id="thanks" role="status" hidden></p>
+      <p class="small">גרסת קורס: הפנייה עוד לא נשמרת.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <img src="brand/logo-transparent.png?v=3" alt="פרשה בהפסקה">
+    <span>פרשת השבוע, על המסכים בהפסקה.</span>
+    <span class="sp"></span>
+    <a href="#login">כניסה למערכת</a>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+<script>
+// demo form: checks the required fields and thanks her. Nothing is saved yet.
+const form=document.getElementById('lead'),thanks=document.getElementById('thanks');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const req=[...form.querySelectorAll('[required]')];
+  req.forEach(i=>i.removeAttribute('aria-invalid'));
+  const missing=req.filter(i=>!i.value.trim());
+  thanks.hidden=false;
+  if(missing.length){
+    missing.forEach(i=>i.setAttribute('aria-invalid','true'));
+    thanks.textContent='חסר: '+missing.map(i=>form.querySelector('label[for="'+i.id+'"]').textContent).join(', ')+'.';
+    missing[0].focus();return;
+  }
+  thanks.textContent='תודה, '+form.fullname.value.trim()+'! נחזור אלייך בקרוב.';
+  form.reset();
+});
+</script>
+
+
+</body>
+</html>

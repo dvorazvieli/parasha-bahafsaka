@@ -19,9 +19,11 @@
 - מסד נתונים ב־Supabase, מחובר.
 - גיבוי לילי ודופק שלא נותן למסד להירדם: [keep-my-data.yml](.github/workflows/keep-my-data.yml). הגיבויים נשמרים 30 יום, בלשונית Actions.
 
+- דף הבית: [home.html](home.html). נפתח בדפדפן בלחיצה כפולה. הטופס עוד לא שומר.
+- סקיל המותג: [brand-parasha-bahafsaka](.claude/skills/brand-parasha-bahafsaka/SKILL.md) (צבעים, גופנים, לוגו, הבובות).
+
 ## מה בדרך
-- סקיל מותג (צבעים וגופן מהלוגו, `brand/logo.png`).
-- דף הבית, ואפיון המסכים (`screens-spec.html`). כשהאפיון יהיה מוכן, פותחים אותו בדפדפן בלחיצה כפולה.
+- אפיון המסכים (`screens-spec.html`). כשהאפיון יהיה מוכן, פותחים אותו בדפדפן בלחיצה כפולה.
 - המערכת עצמה: React עם Vite ו־TypeScript, ‏Supabase, ועלייה לאוויר ב־Vercel.
 
 ## הערות
