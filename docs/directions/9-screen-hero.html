@@ -81,8 +81,16 @@ img{display:block}
 /* wide screens: the logo rises into the empty middle of the top bar, so the button keeps its distance from the progress line */
 @media (min-width:1300px){.logo-wrap{margin-top:calc(-1 * clamp(30px,8vh,80px))}}
 h1{font-family:var(--head);font-weight:700;font-size:clamp(1.9rem,4.3vw,3.8rem);line-height:1.1;text-shadow:0 3px 18px #020a3088}
-/* lacquer letters: a highlight on top, deep fuchsia below */
-h1 em{font-style:normal;background:linear-gradient(180deg,var(--fuchsia-hi) 0%,#ff3d96 30%,var(--fuchsia) 52%,var(--fuchsia-lo) 78%,#c80c68 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #4a0026) drop-shadow(0 6px 14px #e3117a55)}
+/* lacquer letters: a bright wet highlight on top, a hard gloss edge, deep fuchsia below, and a glint that sweeps across now and then */
+h1 em{font-style:normal;
+  background:
+    linear-gradient(110deg,transparent 42%,#ffffffd0 49%,#ffffff40 52%,transparent 58%),
+    linear-gradient(180deg,#ffe6f2 0%,#ffa3cd 16%,#ff5aa8 38%,#ff2f8e 47%,var(--fuchsia) 50%,#c80c68 76%,var(--fuchsia-lo) 100%);
+  background-size:260% 100%,100% 100%;background-position:130% 0,0 0;background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
+  filter:drop-shadow(0 2px 0 #4a0026) drop-shadow(0 0 10px #ff6fb066) drop-shadow(0 6px 14px #e3117a66);
+  animation:glint 6s ease-in-out infinite}
+@keyframes glint{0%,55%{background-position:130% 0,0 0}85%,100%{background-position:-60% 0,0 0}}
 .play{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(12px,2.6vh,26px);text-decoration:none;font-weight:700;font-size:1.08rem}
 /* lacquer button: glossy dome with a white highlight */
 .play i{position:relative;width:62px;height:62px;border-radius:50%;flex:none;display:grid;place-items:center;
