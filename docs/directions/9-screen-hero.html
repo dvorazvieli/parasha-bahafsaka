@@ -33,7 +33,7 @@ img{display:block}
     linear-gradient(#0d1638,#060a1c);
   border-top:1px solid #ffffff10}
 
-.stage{position:relative;width:min(1080px,100%);z-index:1;perspective:1800px}
+.stage{position:relative;width:min(1080px,100%,calc(100vw - 400px));z-index:1;perspective:1800px}
 .tv{position:relative;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 
 /* the bezel: thin glossy black, a slightly deeper chin with buttons, like a real panel */
@@ -101,13 +101,17 @@ h1 em{font-style:normal;background:linear-gradient(180deg,var(--fuchsia-hi) 0%,#
 .login{opacity:.85;text-decoration:none;border-bottom:1px solid #ffffff66;white-space:nowrap}
 
 /* the girl sits on the floor in front of the screen, lit blue from it, with a real contact shadow */
-.girl-spot{position:absolute;z-index:7;right:-4%;bottom:calc(-1 * var(--floor-h) + 48px);height:clamp(170px,29vh,290px);pointer-events:none}
+.girl-spot{position:absolute;z-index:7;right:calc(-1 * min(200px,15vw));bottom:calc(-1 * var(--floor-h) + 48px);height:clamp(170px,29vh,290px);pointer-events:none}
 .girl-spot img{height:100%;width:auto;position:relative;filter:drop-shadow(-8px -2px 16px #3b6cff38) drop-shadow(0 4px 4px #0008)}
 .girl-spot::before{content:"";position:absolute;left:0;right:-2%;bottom:-7%;height:18%;border-radius:50%;background:radial-gradient(closest-side,#000,#000a 50%,transparent);filter:blur(4px)}
 
+.girl-spot.left{right:auto;left:calc(-1 * min(190px,14vw));height:clamp(220px,37vh,370px)}
+.girl-spot.left img{transform:scaleX(-1);filter:drop-shadow(8px -2px 16px #3b6cff38) drop-shadow(0 4px 4px #0008)}
+.girl-spot.left::before{left:8%;right:8%;bottom:-3%;height:9%}
 .cue{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;font-size:.82rem;opacity:.6;text-decoration:none}
 
 @media (max-width:860px){
+  .stage{width:100%}
   :root{--floor-h:120px}
   .glass{aspect-ratio:auto;min-height:66svh;max-height:none}
   .bar{flex-direction:column;align-items:stretch}
@@ -117,6 +121,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,var(--fuchsia-hi) 0%,#
   .keys span:nth-child(n+3){display:none}
   .chin .brand{display:none}
   .girl-spot{height:150px;right:-6px;bottom:-60px}
+  .girl-spot.left{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -157,13 +162,12 @@ h1 em{font-style:normal;background:linear-gradient(180deg,var(--fuchsia-hi) 0%,#
       </div>
     </div>
     <div class="girl-spot"><img id="girl" src="../../brand/girl/reading.png" alt=""></div>
+    <div class="girl-spot left"><img src="../../brand/girl/proud.png" alt=""></div>
   </div>
   <a class="cue" href="#how">גללי למטה</a>
 </section>
 
 <script>
-// ?girl=proud swaps in the standing girl, to compare
-if(new URLSearchParams(location.search).get('girl')==='proud'){const s=document.querySelector('.girl-spot');s.querySelector('img').src='../../brand/girl/proud.png';s.style.height='clamp(230px,40vh,390px)'}
 // a gentle tilt toward the pointer: the screen feels like a real object in the room
 const tv=document.getElementById('tv');
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
