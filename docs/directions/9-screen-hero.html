@@ -13,7 +13,6 @@
   --navy:#0b1d66; --navy-hi:#1d3fb0; --navy-lo:#050d38;
   --wall:#070c22; --floor:#0a1130; --gold:#ffb81c;
   --head:"Fredoka","Varela Round",sans-serif; --body:"Assistant",system-ui,sans-serif;
-  --rx:0deg; --ry:0deg;
   --floor-h:clamp(110px,17vh,170px);
 }
 *{box-sizing:border-box;margin:0}
@@ -33,8 +32,8 @@ img{display:block}
     linear-gradient(#0d1638,#060a1c);
   border-top:1px solid #ffffff10}
 
-.stage{--gh:clamp(150px,25vh,250px);position:relative;width:min(1080px,100%,calc(100vw - 400px));z-index:1;perspective:1800px}
-.tv{position:relative;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.stage{--gh:clamp(150px,25vh,250px);position:relative;width:min(1080px,100%,calc(100vw - 400px));z-index:1}
+.tv{position:relative}
 
 /* the bezel: thin glossy black, a slightly deeper chin with buttons, like a real panel */
 .bezel{position:relative;border-radius:20px;padding:12px 12px 30px;
@@ -171,19 +170,6 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
   <a class="cue" href="#how">גללי למטה</a>
 </section>
 
-<script>
-// a gentle tilt toward the pointer: the screen feels like a real object in the room
-const tv=document.getElementById('tv');
-const calm=matchMedia('(prefers-reduced-motion: reduce)');
-const fine=matchMedia('(hover: hover) and (pointer: fine)');
-const hero=document.querySelector('.hero');
-hero.addEventListener('pointermove',e=>{
-  if(calm.matches||!fine.matches)return;
-  const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
-  tv.style.setProperty('--ry',(x*4).toFixed(2)+'deg');
-  tv.style.setProperty('--rx',(-y*3).toFixed(2)+'deg');
-});
-hero.addEventListener('pointerleave',()=>{tv.style.setProperty('--ry','0deg');tv.style.setProperty('--rx','0deg')});
-</script>
+
 </body>
 </html>
