@@ -78,6 +78,8 @@ img{display:block}
 .mid{align-self:center;text-align:center;position:relative;z-index:6}
 .logo-wrap{position:relative;width:max-content;margin:0 auto clamp(6px,1.4vh,14px)}
 .logo-wrap img{height:clamp(100px,18vh,190px);width:auto}
+/* wide screens: the logo rises into the empty middle of the top bar, so the button keeps its distance from the progress line */
+@media (min-width:1300px){.logo-wrap{margin-top:calc(-1 * clamp(30px,8vh,80px))}}
 h1{font-family:var(--head);font-weight:700;font-size:clamp(1.9rem,4.3vw,3.8rem);line-height:1.1;text-shadow:0 3px 18px #020a3088}
 /* lacquer letters: a highlight on top, deep fuchsia below */
 h1 em{font-style:normal;background:linear-gradient(180deg,var(--fuchsia-hi) 0%,#ff3d96 30%,var(--fuchsia) 52%,var(--fuchsia-lo) 78%,#c80c68 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #4a0026) drop-shadow(0 6px 14px #e3117a55)}
