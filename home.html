@@ -126,98 +126,78 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
   .girl-spot{height:150px;right:-6px;bottom:-60px}
   .girl-spot.left{display:none}
 }
-/* ===== BELOW THE SCREEN: white and dark sections take turns, like slides ===== */
-.wrap{width:min(1080px,100% - 2*clamp(18px,5vw,60px));margin-inline:auto}
-.sec{position:relative;padding:clamp(64px,10vh,110px) 0}
-.light{background:#fff;color:#0d1a52}
-.light + .light{border-top:1px solid #e6ecf7}
-.dark{color:#fff;background:radial-gradient(70% 90% at 80% 0%,#1d3fb055,transparent 60%),linear-gradient(160deg,var(--navy) 0%,#081650 55%,var(--navy-lo) 100%)}
-.kicker{font-size:.95rem;font-weight:700;color:var(--fuchsia)}
-.dark .kicker{color:var(--fuchsia-hi)}
-h2{font-family:var(--head);font-weight:700;font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.15;margin:.15em 0 .45em}
-.light h2{color:var(--navy)}
-.lead{max-width:52ch;font-size:1.1rem;color:#4a5680}
-.dark .lead{color:#c9d1f0}
+/* ===== BELOW THE SCREEN: the shape of direction 4, in the dark of the screen =====
+   glass cards with a thin light edge, lacquer badges, and the girls lit blue like in the hero */
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.sec{padding:clamp(70px,11vh,110px) 0;position:relative;overflow-x:clip}
+.soft{background:radial-gradient(60% 80% at 85% 0%,#1d3fb033,transparent 70%),linear-gradient(180deg,#0b1544,#091238)}
+.plain{background:var(--wall)}
+.sec + .sec{border-top:1px solid #ffffff0f}
+.sec-head{max-width:640px;margin-bottom:36px;position:relative}
+.sec-head h2{font-family:var(--head);font-weight:700;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.2}
+.sec-head p{color:#b9c3ea;margin-top:8px;font-size:1.08rem}
 
-/* a section with a doll beside its content: the doll stands in the layout, never stuck on top */
-.with-doll{display:grid;grid-template-columns:1fr auto;gap:clamp(20px,4vw,56px);align-items:end}
-.with-doll.doll-first{grid-template-columns:auto 1fr}
-.doll.sm{height:clamp(200px,22vw,280px)}
-.doll{display:block;width:auto;height:clamp(240px,30vw,360px);filter:drop-shadow(0 10px 14px #0d1a5226)}
-.dark .doll{filter:drop-shadow(0 10px 16px #0008) drop-shadow(0 0 26px #3b6cff2e)}
-.doll-wait{display:grid;place-items:center;text-align:center;width:clamp(150px,16vw,200px);height:clamp(240px,30vw,360px);border:2px dashed #ffffff40;border-radius:100px 100px 18px 18px;color:#aeb8e4;font-size:.85rem;padding:16px}
-.light .doll-wait{border-color:#c9d3ea;color:#6b77a0}
+/* glass card: dark, slightly see-through, a thin light line on its top edge */
+.glass-card{position:relative;border-radius:20px;background:linear-gradient(180deg,#ffffff0d,#ffffff05);border:1px solid #ffffff17;box-shadow:0 24px 50px -24px #000c,inset 0 1px 0 #ffffff1f;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.glass-card::before{content:"";position:absolute;top:-1px;inset-inline:22%;height:1px;background:linear-gradient(90deg,transparent,#8fb4ffaa,transparent)}
 
-/* 2. what the girls see: real-looking stills from the weekly content */
-.stills{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:auto auto;gap:clamp(12px,1.8vw,22px);margin-top:clamp(26px,4vh,40px)}
-.still{margin:0}
-.still:first-child{grid-row:span 2}
-.still .pic{border-radius:14px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 18px 40px -18px #0d1a5266,0 0 0 1px #0d1a520f}
-.still:first-child .pic{aspect-ratio:auto;height:calc(100% - 34px)}
-.still svg{display:block;width:100%;height:100%}
-.still figcaption{margin-top:8px;font-size:.92rem;color:#4a5680}
-.still figcaption b{color:var(--navy);font-weight:700}
+/* lacquer badge, the same gloss as the play button */
+.lq{position:relative;display:grid;place-items:center;border-radius:50%;color:#fff;font-family:var(--head);font-weight:700;
+  background:radial-gradient(circle at 50% 120%,#ff4fa0 0%,transparent 45%),radial-gradient(circle at 50% 35%,#f0207f 0%,var(--fuchsia) 45%,var(--fuchsia-lo) 100%);
+  box-shadow:0 6px 16px #e3117a55,0 2px 0 #5a0030}
+.lq::before{content:"";position:absolute;top:8%;left:22%;right:22%;height:38%;border-radius:50%;background:linear-gradient(#ffffffb8,#ffffff00)}
 
-/* 3. how it works: three pale-blue cards on white, letters instead of numbers */
-.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.8vw,22px);margin-top:clamp(26px,4vh,40px)}
-.steps li{background:#eef4fd;border-radius:18px;padding:clamp(20px,2.4vw,30px)}
-.badge{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-family:var(--head);font-weight:700;font-size:1.25rem;color:#fff;margin-bottom:16px;
-  background:radial-gradient(circle at 50% 120%,#ff4fa0 0%,transparent 45%),radial-gradient(circle at 50% 35%,#f0207f 0%,var(--fuchsia) 45%,var(--fuchsia-lo) 100%);box-shadow:0 6px 14px #e3117a40,0 2px 0 #5a0030}
-.badge::before{content:"";position:absolute;top:4px;left:11px;right:11px;height:16px;border-radius:50%;background:linear-gradient(#ffffffb8,#ffffff00)}
-.steps h3{font-family:var(--head);font-weight:700;font-size:1.3rem;color:var(--navy);margin-bottom:4px}
-.steps p{color:#3d4a75}
+.doll{position:absolute;width:auto;pointer-events:none;filter:drop-shadow(0 6px 8px #0009) drop-shadow(0 0 22px #3b6cff33)}
 
-/* 4. what the school gains: four lines on the dark */
-.gains{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,56px);margin-top:clamp(22px,3.5vh,34px)}
-.gains li{padding:18px 0;border-top:1px solid #ffffff22}
-.gains b{display:block;font-family:var(--head);font-weight:600;font-size:1.2rem}
-.gains span{color:#c9d1f0}
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s;position:relative;z-index:1}
+.step{padding:26px}
+.step .lq{width:44px;height:44px;font-size:1.3rem;margin-bottom:14px}
+.step h3{font-family:var(--head);font-weight:600;font-size:1.25rem;margin-bottom:4px}
+.step p{color:#c4cdee}
+.how .doll{bottom:0;inset-inline-end:-10px;height:clamp(150px,15vw,190px)}
 
-/* 5. who makes it */
-.maker p.big{font-family:var(--head);font-weight:500;font-size:clamp(1.3rem,2.4vw,1.85rem);line-height:1.45;color:var(--navy);max-width:32ch}
-.maker p.big em{font-style:normal;color:var(--fuchsia)}
-.maker .lead{margin-top:16px}
+/* why: the list, and the quote on glossy screen-glass */
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.benefits ul{list-style:none;padding:0;display:grid;gap:16px}
+.benefits li{display:flex;gap:12px;align-items:flex-start;color:#c4cdee}
+.benefits li b{color:#fff}
+.benefits li .lq{flex:none;width:28px;height:28px;font-size:.85rem;margin-top:2px}
+.quote{margin:0;border-radius:24px;padding:34px 34px 34px clamp(140px,15vw,190px);position:relative;overflow:visible;
+  background:radial-gradient(120% 90% at 50% 45%,transparent 55%,#02061ccc 100%),linear-gradient(160deg,var(--navy-hi) 0%,var(--navy) 42%,var(--navy-lo) 100%);
+  box-shadow:inset 0 0 0 1px #ffffff1a,0 30px 60px -24px #000d,0 0 80px #2a5bff22}
+.quote::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,#ffffff1c 0%,#ffffff08 30%,transparent 30.2%)}
+.quote blockquote{font-size:1.25rem;line-height:1.6;margin:0;position:relative;z-index:1}
+.quote cite{display:block;margin-top:14px;font-style:normal;opacity:.75;position:relative;z-index:1}
+.quote .doll{left:-8px;bottom:0;height:clamp(170px,18vw,215px);z-index:2}
 
-/* 6. contact: fields on lines, a lacquer button */
-.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(26px,5vw,64px);align-items:start}
-form{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
-.f{display:flex;flex-direction:column}
-.f.full{grid-column:1/-1}
-label{font-size:.9rem;color:#c9d1f0;margin-top:12px}
-label i{font-style:normal;color:#8e97bd}
-input,textarea{font:inherit;color:#fff;background:transparent;border:0;border-bottom:2px solid #ffffff40;padding:8px 2px;border-radius:0}
-textarea{resize:vertical;min-height:84px}
-input:focus,textarea:focus{outline:none;border-bottom-color:var(--fuchsia-hi);background:#ffffff0a}
-input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-input[aria-invalid="true"],textarea[aria-invalid="true"]{border-bottom-color:var(--fuchsia-hi)}
-.send{grid-column:1/-1;justify-self:start;margin-top:22px;position:relative;font:inherit;font-weight:700;font-size:1.05rem;color:#fff;border:0;cursor:pointer;padding:13px 36px;border-radius:40px;
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+form{padding:28px;display:grid;gap:14px}
+label{font-weight:600;display:grid;gap:6px;color:#dbe2fa}
+input{font:inherit;color:#fff;padding:10px 14px;min-height:46px;border-radius:12px;border:1px solid #ffffff26;background:#050b26b3;transition:border-color .2s,box-shadow .2s}
+input:focus{outline:none;border-color:var(--fuchsia-hi);box-shadow:0 0 0 3px #e3117a33}
+input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input[aria-invalid="true"]{border-color:var(--fuchsia-hi)}
+.send{justify-self:start;margin-top:6px;position:relative;font-family:var(--head);font-weight:600;font-size:1.08rem;color:#fff;border:0;cursor:pointer;padding:12px 34px;min-height:46px;border-radius:40px;
   background:radial-gradient(120% 140% at 50% 130%,#ff4fa0 0%,transparent 45%),linear-gradient(180deg,#f0207f 0%,var(--fuchsia) 50%,var(--fuchsia-lo) 100%);
   box-shadow:0 10px 24px #e3117a60,0 2px 0 #5a0030,inset 0 -3px 6px #6a0036}
 .send::before{content:"";position:absolute;top:4px;left:16px;right:16px;height:45%;border-radius:40px;background:linear-gradient(#ffffffb0,#ffffff00);pointer-events:none}
 .send:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-.thanks{grid-column:1/-1;margin-top:16px;padding-top:14px;border-top:1px solid var(--fuchsia-hi);font-weight:600}
-.small{font-size:.85rem;color:#8e97bd;margin-top:14px;grid-column:1/-1}
+.thanks{font-weight:600;color:#ffd1e6}
+.small{font-size:.85rem;color:#8e97bd}
 
 /* footer */
-.site-foot{background:var(--wall);border-top:1px solid #ffffff12;padding:28px 0 36px;color:#8e97bd;font-size:.9rem}
-.site-foot .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.site-foot img{height:54px;width:auto}
-.site-foot .sp{flex:1}
-.site-foot a{color:#c9d1f0}
+.site-foot{background:#050a1c;color:#b9c3ea;padding:30px 0;border-top:1px solid #ffffff12}
+.site-foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.site-foot a{color:#fff}
 
 @media (max-width:860px){
-  .stills{grid-template-columns:1fr}
-  .still:first-child{grid-row:auto}
-  .still:first-child .pic{aspect-ratio:16/9;height:auto}
+  .benefits,.contact{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
-  .gains{grid-template-columns:1fr}
-  .contact-grid,form{grid-template-columns:1fr}
-  .doll,.doll-wait{height:200px}
-  .doll-wait{width:130px}
-}
-@media (max-width:560px){
-  .with-doll,.with-doll.doll-first{grid-template-columns:1fr}
-  .with-doll > .doll,.with-doll > .doll-wait{justify-self:center;order:2}
+  .how .doll{display:none}
+  .quote{padding:28px 28px clamp(150px,40vw,190px)}
+  .quote .doll{left:auto;inset-inline-end:16px;height:clamp(140px,38vw,180px)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -235,15 +215,15 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-bottom-color:var
             <p class="week"><small>השבוע על המסכים</small><b>פרשת ויצא</b></p>
             <nav aria-label="ראשי">
               <a class="in" href="#top">בהפסקה</a>
-              <a href="#gets">מה רואות</a>
               <a href="#how">איך זה עובד</a>
+              <a href="#why">למה אנחנו</a>
               <a href="#contact">צרי קשר</a>
             </nav>
           </div>
           <div class="mid">
             <div class="logo-wrap"><img src="brand/logo-transparent.png?v=3" alt="פרשה בהפסקה"></div>
             <h1>פרשת השבוע,<br>על המסכים <em data-t="בהפסקה">בהפסקה</em></h1>
-            <a class="play" href="#gets"><i aria-hidden="true"><b></b></i><span>לצפייה בסרטון לדוגמה<span class="sub">שלוש דקות, פרשת ויצא</span></span></a>
+            <a class="play" href="#"><i aria-hidden="true"><b></b></i><span>לצפייה בסרטון לדוגמה<span class="sub">שלוש דקות, פרשת ויצא</span></span></a>
           </div>
           <div class="foot">
             <span class="t">1:12</span><span class="prog" aria-hidden="true"></span><span class="t">3:05</span>
@@ -261,116 +241,55 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-bottom-color:var
     <div class="girl-spot"><img id="girl" src="brand/girl/reading.png?v=2" alt=""></div>
     <div class="girl-spot left"><img src="brand/girl/proud.png?v=2" alt=""></div>
   </div>
-  <a class="cue" href="#gets">גללי למטה</a>
+  <a class="cue" href="#how">גללי למטה</a>
 </section>
 
 <main>
-<section class="sec light" id="gets" aria-labelledby="gets-h">
+<section class="sec soft how" id="how" aria-labelledby="how-h">
   <div class="wrap">
-    <div class="with-doll">
-      <div>
-        <p class="kicker">מה התלמידות רואות</p>
-        <h2 id="gets-h">הפרשה, כמו שעוד לא ראו אותה</h2>
-        <p class="lead">בכל שבוע סרטון קצר או תמונה על הפרשה: צבעוני, שמח, ותופס את העין במסדרון. התלמידות עוצרות להסתכל, ומדברות על זה כל השבוע.</p>
-      </div>
-      <img class="doll sm" src="brand/girl/cheering.png" alt="">
-    </div>
-    <div class="stills">
-      <figure class="still">
-        <div class="pic"><svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMid slice" role="img" aria-label="איור: סולם יעקב בלילה, עם כוכבים">
-          <defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1d66"/><stop offset="1" stop-color="#3f2a8c"/></linearGradient><radialGradient id="glow1" cx=".5" cy="0" r=".7"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>
-          <rect width="160" height="110" fill="url(#sky1)"/><rect width="160" height="70" fill="url(#glow1)"/>
-          <g fill="#fff"><circle cx="18" cy="16" r="1.2"/><circle cx="34" cy="34" r=".9"/><circle cx="130" cy="20" r="1.3"/><circle cx="146" cy="44" r=".9"/><circle cx="112" cy="40" r=".8"/><circle cx="24" cy="58" r=".8"/></g>
-          <g stroke="#ffb81c" stroke-width="2.2" stroke-linecap="round"><path d="M66 104L76 6"/><path d="M94 104L84 6"/><path d="M67 92h26M68.5 79h23M70 66h20M71.5 53h17M73 40h14M74.5 27h11M76 15h8"/></g>
-          <g fill="#fff3c4"><circle cx="72" cy="60" r="1.6"/><circle cx="88" cy="38" r="1.6"/><circle cx="76" cy="24" r="1.3"/></g>
-          <path d="M0 98c30-8 60-6 80-2s50 6 80-2v16H0z" fill="#1a1450"/><ellipse cx="44" cy="99" rx="14" ry="4" fill="#8a7a6a"/>
-        </svg></div>
-        <figcaption><b>פרשת ויצא</b> · סרטון, 3 דקות (דוגמה)</figcaption>
-      </figure>
-      <figure class="still">
-        <div class="pic"><svg viewBox="0 0 160 90" role="img" aria-label="איור: כתונת הפסים של יוסף">
-          <rect width="160" height="90" fill="#fff4dc"/><circle cx="130" cy="20" r="26" fill="#ffd36b" opacity=".5"/>
-          <defs><clipPath id="coat"><path d="M62 14h36l22 16-8 12-10-6v44H58V36l-10 6-8-12z"/></clipPath></defs>
-          <g clip-path="url(#coat)"><rect x="30" y="0" width="100" height="90" fill="#e3117a"/><rect x="30" y="22" width="100" height="10" fill="#ffb81c"/><rect x="30" y="38" width="100" height="10" fill="#1d3fb0"/><rect x="30" y="54" width="100" height="10" fill="#22b07d"/><rect x="30" y="70" width="100" height="10" fill="#ff7ab8"/></g>
-          <path d="M72 14q8 8 16 0" stroke="#0d1a52" stroke-width="1.5" fill="none"/>
-        </svg></div>
-        <figcaption><b>פרשת וישב</b> · תמונה (דוגמה)</figcaption>
-      </figure>
-      <figure class="still">
-        <div class="pic"><svg viewBox="0 0 160 90" role="img" aria-label="איור: השמש זורחת מעל אוהלים ונחל">
-          <defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9ec7"/><stop offset=".6" stop-color="#ffd8a8"/><stop offset="1" stop-color="#fff1d6"/></linearGradient></defs>
-          <rect width="160" height="90" fill="url(#dawn)"/><circle cx="80" cy="58" r="20" fill="#ffb81c"/>
-          <g stroke="#ffb81c" stroke-width="2" stroke-linecap="round"><path d="M80 28v-8M58 36l-6-5M102 36l6-5M50 52h-8M110 52h8"/></g>
-          <path d="M0 58h160v32H0z" fill="#e8c48f"/>
-          <path d="M20 58l14-20 14 20zM112 58l14-20 14 20z" fill="#9e0650"/><path d="M30 58l4-8 4 8zM122 58l4-8 4 8z" fill="#5a0030"/>
-          <path d="M0 72c20-6 40 6 60 0s40-6 60 0 30 4 40 0v18H0z" fill="#1d3fb0"/><path d="M8 78c10-3 20 3 30 0M70 80c10-3 20 3 30 0" stroke="#8fb4ff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-        </svg></div>
-        <figcaption><b>פרשת וישלח</b> · סרטון, 2 דקות (דוגמה)</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="sec light" id="how" aria-labelledby="how-h">
-  <div class="wrap with-doll">
-    <div>
-      <p class="kicker">שלושה צעדים</p>
+    <div class="sec-head">
       <h2 id="how-h">איך זה עובד?</h2>
-      <p class="lead">את לא צריכה לזכור כלום. הכול מגיע לבד.</p>
-      <ol class="steps">
-        <li><span class="badge" aria-hidden="true">א</span><h3>מצטרפות</h3><p>בית הספר מקבל מנוי, והנציגה נכנסת עם חשבון גוגל.</p></li>
-        <li><span class="badge" aria-hidden="true">ב</span><h3>מקבלות מייל</h3><p>ביום ראשון בבוקר מגיע קישור לפרשה של השבוע.</p></li>
-        <li><span class="badge" aria-hidden="true">ג</span><h3>מקרינות בהפסקה</h3><p>לוחצות "הקרנה", והסרטון חוזר לבד עד הצלצול.</p></li>
-      </ol>
+      <p>שלושה צעדים, ואת לא צריכה לזכור כלום.</p>
     </div>
-    <img class="doll" src="brand/girl/thinking.png" alt="">
+    <div class="steps">
+      <div class="step glass-card"><span class="lq" aria-hidden="true">1</span><h3>מצטרפות</h3><p>בית הספר מקבל מנוי, והנציגה נכנסת עם חשבון גוגל.</p></div>
+      <div class="step glass-card"><span class="lq" aria-hidden="true">2</span><h3>מקבלות מייל</h3><p>ביום ראשון בבוקר מגיע קישור לתוכן של השבוע.</p></div>
+      <div class="step glass-card"><span class="lq" aria-hidden="true">3</span><h3>מקרינות בהפסקה</h3><p>לחיצה אחת, ושם בית הספר מופיע בפינה.</p></div>
+    </div>
+    <img class="doll" src="brand/girl/thinking.png?v=2" alt="">
   </div>
 </section>
 
-<section class="sec dark" id="why" aria-labelledby="why-h">
-  <div class="wrap with-doll doll-first">
-    <div class="doll-wait" aria-hidden="true">כאן תעמוד בובה שמצביעה הצידה (בדרך מ־GPT)</div>
+<section class="sec plain" id="why" aria-labelledby="why-h">
+  <div class="wrap benefits">
     <div>
-      <p class="kicker">מה בית הספר מרוויח</p>
-      <h2 id="why-h">תוכן שמנהלת גאה להציג</h2>
-      <ul class="gains">
-        <li><b>ברוח בית הספר</b><span>נכתב בשביל בתי ספר וסמינרים חרדיים לבנות.</span></li>
-        <li><b>בלי עבודה לאף אחת</b><span>אף אחת לא מחפשת, מורידה או ממירה קבצים.</span></li>
-        <li><b>כל פרשות השנה</b><span>מוכנות מראש, ומגיעות לבד בשבוע הנכון.</span></li>
-        <li><b>השם שלכן על המסך</b><span>כל הקרנה מסומנת בשם בית הספר, ומוקרנת רק מהאתר.</span></li>
+      <div class="sec-head"><h2 id="why-h">למה מנהלות בוחרות בנו</h2></div>
+      <ul>
+        <li><span class="lq" aria-hidden="true">✓</span><span><b>תוכן מקורי בכל שבוע</b>, מותאם לבנות ולרוח בית הספר.</span></li>
+        <li><span class="lq" aria-hidden="true">✓</span><span><b>מגיע מוכן</b>: אף אחת לא מחפשת, מורידה או ממירה קבצים.</span></li>
+        <li><span class="lq" aria-hidden="true">✓</span><span><b>מוגן</b>: התוכן מוקרן רק מהאתר, עם שם בית הספר שלכן.</span></li>
+        <li><span class="lq" aria-hidden="true">✓</span><span><b>גם לראש חודש ולמועדים</b>, כשיש.</span></li>
       </ul>
     </div>
+    <figure class="quote">
+      <img class="doll" src="brand/girl/cheering.png" alt="">
+      <blockquote>"התלמידות מחכות להפסקה של יום ראשון. מאז שהתחלנו, הפרשה מדוברת במסדרונות כל השבוע."</blockquote>
+      <cite>מנהלת בית ספר לבנות (המלצה בדויה)</cite>
+    </figure>
   </div>
 </section>
 
-<section class="sec light maker" id="maker" aria-labelledby="maker-h">
-  <div class="wrap with-doll">
-    <div>
-      <p class="kicker" id="maker-h">מי מכינה</p>
-      <p class="big">מורה למולטימדיה, שמלמדת בסמינר ובבית ספר יסודי. בשנה שעברה זה התחיל בבית הספר שלה: התלמידות <em>חיכו להפסקה</em>, והמנהלת ביקשה עוד.</p>
-      <p class="lead">עכשיו זה מגיע גם לבתי ספר נוספים.</p>
+<section class="sec soft" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact">
+    <div class="sec-head">
+      <h2 id="contact-h">רוצה לראות את זה אצלך?</h2>
+      <p>השאירי פרטים, ונחזור אלייך עם סרטון לדוגמה והצעה לבית הספר.</p>
     </div>
-    <div class="doll-wait" aria-hidden="true">כאן תעמוד בובה שמחבקת ספר סגור (בדרך מ־GPT)</div>
-  </div>
-</section>
-
-<section class="sec dark" id="contact" aria-labelledby="contact-h">
-  <div class="wrap contact-grid">
-    <div class="with-doll doll-first" style="align-items:start">
-      <div class="doll-wait" aria-hidden="true">כאן תעמוד בובה שמחזיקה כרטיס עם פעמון (בדרך מ־GPT)</div>
-      <div>
-        <p class="kicker">צרי קשר</p>
-        <h2 id="contact-h">רוצה את זה גם אצלכן?</h2>
-        <p class="lead">השאירי פרטים, ונחזור אלייך עם סרטון לדוגמה והצעה לבית הספר.</p>
-      </div>
-    </div>
-    <form id="lead" novalidate>
-      <div class="f"><label for="f-name">שם</label><input id="f-name" name="fullname" autocomplete="name" required></div>
-      <div class="f"><label for="f-school">בית הספר</label><input id="f-school" name="school" autocomplete="organization" required></div>
-      <div class="f"><label for="f-phone">טלפון</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></div>
-      <div class="f"><label for="f-email">מייל <i>(לא חובה)</i></label><input id="f-email" name="email" type="email" autocomplete="email" dir="ltr"></div>
-      <div class="f full"><label for="f-msg">משהו שחשוב שנדע <i>(לא חובה)</i></label><textarea id="f-msg" name="msg"></textarea></div>
-      <button class="send" type="submit">שליחה</button>
+    <form id="lead" class="glass-card" novalidate>
+      <label for="f-name">שם מלא<input id="f-name" name="fullname" autocomplete="name" required></label>
+      <label for="f-school">בית הספר<input id="f-school" name="school" autocomplete="organization" required></label>
+      <label for="f-phone">טלפון<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></label>
+      <button class="send" type="submit">שלחי</button>
       <p class="thanks" id="thanks" role="status" hidden></p>
       <p class="small">גרסת קורס: הפנייה עוד לא נשמרת.</p>
     </form>
@@ -380,11 +299,8 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-bottom-color:var
 
 <footer class="site-foot">
   <div class="wrap">
-    <img src="brand/logo-transparent.png?v=3" alt="פרשה בהפסקה">
-    <span>פרשת השבוע, על המסכים בהפסקה.</span>
-    <span class="sp"></span>
-    <a href="#login">כניסה למערכת</a>
-    <span>© 2026</span>
+    <span>פרשה בהפסקה · תוכן בדוי לדוגמה</span>
+    <a href="#">הצהרת נגישות</a>
   </div>
 </footer>
 
