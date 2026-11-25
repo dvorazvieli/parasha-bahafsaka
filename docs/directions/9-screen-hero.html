@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כיוון 9: האתר הוא המסך</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --royal:#2453d6; --navy:#0f2a7a; --deep:#060b1f; --pink:#ff2e7a; --pink-2:#e0185f; --gold:#ffb81c; --sky:#5fb4ff;
+  --head:"Fredoka","Varela Round",sans-serif; --body:"Assistant",system-ui,sans-serif;
+  --rx:0deg; --ry:0deg;
+}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip}
+body{font-family:var(--body);background:var(--deep);color:#fff;line-height:1.6}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+img{display:block}
+
+/* THE ROOM: dark, the screen is the light source */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(28px,5vh,60px) clamp(16px,4vw,60px) clamp(70px,11vh,120px);overflow:hidden;
+  background:
+    radial-gradient(60% 45% at 50% 42%,#1b3a9a55 0%,transparent 70%),
+    radial-gradient(40% 30% at 22% 80%,#ff2e7a22 0%,transparent 70%),
+    linear-gradient(#081130,#050916 70%,#04060f)}
+/* light spill on the floor under the screen */
+.hero::after{content:"";position:absolute;left:50%;bottom:4vh;width:min(1100px,80vw);height:16vh;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,#3b6cff40,transparent 70%);filter:blur(10px);pointer-events:none}
+
+.stage{position:relative;width:min(1160px,100%);perspective:1800px;z-index:1}
+.tv{position:relative;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+
+/* bezel */
+.bezel{position:relative;border-radius:26px;padding:14px 14px 26px;background:linear-gradient(160deg,#20263a,#0a0d18 40%,#05070e);
+  box-shadow:inset 0 1px 0 #ffffff26,inset 0 -1px 0 #0008,0 50px 120px -20px #000d,0 0 0 1px #ffffff0d,0 0 140px #2a5bff33}
+.bezel::after{content:"";position:absolute;bottom:9px;left:50%;width:7px;height:7px;border-radius:50%;transform:translateX(-50%);background:#ff2e7a;box-shadow:0 0 10px #ff2e7a}
+
+/* the glass */
+.glass{position:relative;aspect-ratio:16/9;max-height:calc(100svh - 190px);width:100%;border-radius:14px;overflow:hidden;isolation:isolate;
+  display:grid;grid-template-rows:auto 1fr auto;padding:clamp(14px,2.2vw,28px) clamp(16px,2.6vw,34px);
+  background:#0a1a55}
+/* living picture behind the content: slow drifting colour light */
+.glass .aurora{position:absolute;inset:-30%;z-index:-2;
+  background:
+    radial-gradient(35% 40% at 25% 70%,#ff2e7acc,transparent 70%),
+    radial-gradient(40% 45% at 78% 28%,#2f7bffdd,transparent 70%),
+    radial-gradient(30% 30% at 60% 85%,#ffb81c88,transparent 70%),
+    radial-gradient(50% 50% at 45% 40%,#1739a8,transparent 75%),
+    #0b1b5a;
+  filter:blur(30px) saturate(1.15);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(4%,-3%) rotate(8deg)}100%{transform:translate(-4%,3%) rotate(-6deg)}}
+/* fine pixel grid, so it reads as a screen */
+.glass::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 3px);mix-blend-mode:overlay;pointer-events:none}
+/* the glare that sweeps across the glass */
+.glass::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,#ffffff1c 44%,#ffffff08 50%,transparent 58%),linear-gradient(180deg,#ffffff12,transparent 35%);
+  background-size:250% 100%,100% 100%;background-position:120% 0,0 0;animation:glare 9s ease-in-out infinite}
+@keyframes glare{0%,55%{background-position:120% 0,0 0}85%,100%{background-position:-60% 0,0 0}}
+
+/* player bar */
+.bar{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;font-size:.92rem}
+.week{line-height:1.2}
+.week small{display:block;opacity:.75;font-size:.85rem}
+.week b{font-family:var(--head);font-weight:600;font-size:clamp(1.2rem,1.9vw,1.6rem)}
+.bar nav{display:flex;gap:6px;align-items:center;background:#ffffff14;border:1px solid #ffffff1f;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:40px;padding:5px}
+.bar nav a{text-decoration:none;padding:6px 14px;border-radius:30px;font-weight:600;white-space:nowrap}
+.bar nav a:hover{background:#ffffff1f}
+.bar nav a.in{background:#fff;color:var(--navy)}
+
+/* centre: logo in its own pool of light, headline, play */
+.mid{align-self:center;text-align:center}
+.logo-wrap{position:relative;width:max-content;margin:0 auto clamp(8px,1.6vh,16px)}
+.logo-wrap::before{content:"";position:absolute;inset:-28% -22%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#fffffff2 0%,#ffffffb0 45%,#ffffff00 100%);filter:blur(6px)}
+.logo-wrap img{height:clamp(84px,14vh,150px);width:auto;filter:drop-shadow(0 8px 14px #0a1a5566)}
+h1{font-family:var(--head);font-weight:700;font-size:clamp(1.9rem,4.4vw,3.9rem);line-height:1.1;text-shadow:0 4px 24px #0a1a5599}
+h1 em{font-style:normal;background:linear-gradient(90deg,#ff5c9a,#ff2e7a 50%,#ffb81c);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 14px #ff2e7a66)}
+.play{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(14px,3vh,28px);text-decoration:none;font-weight:700;font-size:1.08rem}
+.play i{position:relative;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff6fa3,var(--pink) 45%,var(--pink-2));display:grid;place-items:center;box-shadow:0 10px 30px #ff2e7a66,inset 0 2px 0 #ffffff55}
+.play i::before{content:"";border-style:solid;border-width:11px 18px 11px 0;border-color:transparent #fff transparent transparent;margin-inline-end:4px}
+.play i::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #ff2e7a88;animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.45);opacity:0}}
+.play:hover i{transform:scale(1.06)}
+.sub{display:block;font-weight:400;opacity:.75;font-size:.9rem}
+
+/* bottom of the player */
+.foot{display:flex;align-items:center;gap:14px;font-size:.82rem;font-variant-numeric:tabular-nums}
+.prog{flex:1;height:5px;border-radius:3px;background:#ffffff2e;position:relative;overflow:hidden}
+.prog::after{content:"";position:absolute;inset-block:0;right:0;width:0;border-radius:3px;background:linear-gradient(270deg,#fff,#ffd0e2);animation:play 40s linear infinite}
+@keyframes play{to{width:100%}}
+.school{background:#00000070;border:1px solid #ffffff1f;padding:2px 10px;border-radius:7px}
+.login{opacity:.85;text-decoration:none;border-bottom:1px solid #ffffff66}
+
+/* the girl: she sits on the bottom right corner of the screen, half on the glass, half over the bezel */
+.girl{position:absolute;z-index:6;right:2.5%;bottom:-7%;height:42%;width:auto;filter:drop-shadow(0 18px 18px #000a) drop-shadow(0 0 30px #2f7bff33);transform:translateZ(60px);pointer-events:none}
+
+.girl.stand{height:62%;bottom:-16%;right:3%}
+.cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;font-size:.85rem;opacity:.7;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px}
+.cue::after{content:"";width:1px;height:26px;background:linear-gradient(#fff,transparent);animation:cue 2s ease-in-out infinite}
+@keyframes cue{50%{transform:translateY(6px);opacity:.4}}
+
+@media (max-width:860px){
+  .glass{aspect-ratio:auto;min-height:72svh;max-height:none}
+  .bar{flex-direction:column;align-items:stretch}
+  .bar nav{display:none}
+  .week{display:flex;justify-content:space-between;align-items:baseline}
+  .girl{height:150px;bottom:-34px;right:-4px}
+  .foot .t{display:none}
+  .foot{padding-left:0;padding-right:110px}
+  .foot .login{display:none}
+  .school{white-space:nowrap}
+  .girl.stand{height:200px;bottom:-40px;right:-2px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.prog::after{width:38%}}
+</style>
+</head>
+<body>
+<section class="hero" id="top">
+  <div class="stage">
+    <div class="tv" id="tv">
+      <div class="bezel">
+        <div class="glass">
+          <div class="aurora" aria-hidden="true"></div>
+          <div class="bar">
+            <p class="week"><small>השבוע על המסכים</small><b>פרשת ויצא</b></p>
+            <nav aria-label="ראשי">
+              <a class="in" href="#top">בהפסקה</a>
+              <a href="#how">איך זה מגיע</a>
+              <a href="#gets">מה מקבלים</a>
+              <a href="#contact">צרי קשר</a>
+            </nav>
+          </div>
+          <div class="mid">
+            <div class="logo-wrap"><img src="../../brand/logo-transparent.png" alt="פרשה בהפסקה"></div>
+            <h1>פרשת השבוע,<br>על המסכים <em>בהפסקה</em></h1>
+            <a class="play" href="#"><i aria-hidden="true"></i><span>לצפייה בסרטון לדוגמה<span class="sub">שלוש דקות, פרשת ויצא</span></span></a>
+          </div>
+          <div class="foot">
+            <span class="t">1:12</span><span class="prog" aria-hidden="true"></span><span class="t">3:05</span>
+            <span class="school">בית ספר בית יעקב (דוגמה)</span>
+            <a class="login" href="#">כניסה למערכת</a>
+          </div>
+        </div>
+      </div>
+      <img class="girl" src="../../brand/girl/reading.png" alt="">
+    </div>
+  </div>
+  <a class="cue" href="#how">גללי למטה</a>
+</section>
+
+<script>
+// ?girl=proud swaps in the standing girl, to compare
+if(new URLSearchParams(location.search).get('girl')==='proud'){const g=document.querySelector('.girl');g.src='../../brand/girl/proud.png';g.classList.add('stand')}
+// a gentle tilt toward the pointer: the screen feels like a real object in the room
+const tv=document.getElementById('tv');
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const fine=matchMedia('(hover: hover) and (pointer: fine)');
+document.querySelector('.hero').addEventListener('pointermove',e=>{
+  if(calm.matches||!fine.matches)return;
+  const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+  tv.style.setProperty('--ry',(x*5).toFixed(2)+'deg');
+  tv.style.setProperty('--rx',(-y*4).toFixed(2)+'deg');
+});
+document.querySelector('.hero').addEventListener('pointerleave',()=>{tv.style.setProperty('--ry','0deg');tv.style.setProperty('--rx','0deg')});
+</script>
+</body>
+</html>
