@@ -33,7 +33,8 @@ img{display:block}
     linear-gradient(#0d1638,#060a1c);
   border-top:1px solid #ffffff10}
 
-.stage{--gh:clamp(150px,25vh,250px);position:relative;width:min(1080px,100%,calc(100vw - 400px));z-index:1}
+/* the screen is always exactly video-shaped (16:9): when the window is short, it gets narrower instead of flatter */
+.stage{--ratio:16/9;--gh:clamp(170px,31vh,320px);position:relative;width:min(1080px,100%,calc(100vw - 440px),calc((100svh - var(--floor-h) - 110px) * var(--ratio) + 24px));z-index:1}
 .tv{position:relative}
 
 /* the bezel: thin glossy black, a slightly deeper chin with buttons, like a real panel */
@@ -47,7 +48,7 @@ img{display:block}
 .led{position:absolute;inset-inline-end:22px;width:6px;height:6px;border-radius:50%;background:#5fe0ff;box-shadow:0 0 8px #5fe0ff,0 0 2px #fff}
 
 /* the glass: deep glossy navy, a vignette, and a reflection cut across it */
-.glass{position:relative;aspect-ratio:16/9;max-height:calc(100svh - var(--floor-h) - 110px);width:100%;border-radius:8px;overflow:hidden;isolation:isolate;
+.glass{container-type:inline-size;position:relative;aspect-ratio:16/9;max-height:calc(100svh - var(--floor-h) - 110px);width:100%;border-radius:8px;overflow:hidden;isolation:isolate;
   display:grid;grid-template-rows:auto 1fr auto;padding:clamp(14px,2.2vw,28px) clamp(16px,2.6vw,34px);
   background:
     radial-gradient(120% 90% at 50% 45%,transparent 55%,#02061ccc 100%),
@@ -77,10 +78,10 @@ img{display:block}
 /* centre */
 .mid{align-self:center;text-align:center;position:relative;z-index:6}
 .logo-wrap{position:relative;width:max-content;margin:0 auto clamp(6px,1.4vh,14px)}
-.logo-wrap img{height:clamp(100px,18vh,190px);width:auto}
-/* wide screens: the logo rises into the empty middle of the top bar, so the button keeps its distance from the progress line */
-@media (min-width:1300px){.logo-wrap{margin-top:calc(-1 * clamp(30px,8vh,80px))}}
-h1{font-family:var(--head);font-weight:700;font-size:clamp(1.9rem,4.3vw,3.8rem);line-height:1.1;text-shadow:0 3px 18px #020a3088}
+.logo-wrap img{height:max(80px,min(190px,18vh,15cqw));width:auto}
+/* wide screens (a wide enough glass): the logo rises into the empty middle of the top bar, so the button keeps its distance from the progress line */
+@container (min-width:1000px){.logo-wrap{margin-top:calc(-1 * clamp(30px,8vh,80px))}}
+h1{font-family:var(--head);font-weight:700;font-size:clamp(1.9rem,min(4.3vw,5.4cqw),3.8rem);line-height:1.1;text-shadow:0 3px 18px #020a3088}
 /* lacquer letters: a highlight on top, deep fuchsia below */
 h1 em{position:relative;font-style:normal;background:linear-gradient(180deg,var(--fuchsia-hi) 0%,#ff3d96 30%,var(--fuchsia) 52%,var(--fuchsia-lo) 78%,#c80c68 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #4a0026) drop-shadow(0 6px 14px #e3117a55)}
 /* the lacquer shine, like the play button: a white reflection on the top of the letters, set in from the edges */
@@ -104,11 +105,11 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
 .login{opacity:.85;text-decoration:none;border-bottom:1px solid #ffffff66;white-space:nowrap}
 
 /* the girl sits on the floor in front of the screen, lit blue from it, with a real contact shadow */
-.girl-spot{position:absolute;z-index:7;right:calc(-1 * min(200px,15vw));bottom:calc(-1 * var(--floor-h) + 48px);height:var(--gh);pointer-events:none}
+.girl-spot{position:absolute;z-index:7;right:calc(-1 * min(250px,17vw));bottom:calc(-1 * var(--floor-h) + 48px);height:var(--gh);pointer-events:none}
 .girl-spot img{height:100%;width:auto;position:relative;filter:drop-shadow(-8px -2px 16px #3b6cff38) drop-shadow(0 4px 4px #0008)}
 .girl-spot::before{content:"";position:absolute;left:0;right:-2%;bottom:-7%;height:18%;border-radius:50%;background:radial-gradient(closest-side,#000,#000a 50%,transparent);filter:blur(4px)}
 
-.girl-spot.left{right:auto;left:calc(-1 * min(190px,14vw));height:calc(var(--gh) * 1.6)}
+.girl-spot.left{right:auto;left:calc(-1 * min(230px,16vw));height:calc(var(--gh) * 1.6)}
 .girl-spot.left img{transform:scaleX(-1);filter:drop-shadow(8px -2px 16px #3b6cff38) drop-shadow(0 4px 4px #0008)}
 .girl-spot.left::before{left:8%;right:8%;bottom:-3%;height:9%}
 .cue{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;font-size:.82rem;opacity:.6;text-decoration:none}
