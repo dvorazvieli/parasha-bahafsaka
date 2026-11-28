@@ -194,31 +194,27 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
 .quote .doll{right:-8px;bottom:-2px;height:calc(var(--gh) * var(--h-cheer));z-index:2}
 .quote .doll::before{left:14%;right:14%;bottom:-3%;height:7%}
 
-/* contact: a heading in the middle, below it a dark, orderly form, and the girl with the notebook standing beside it on the right */
-.contact-head{text-align:center;margin:0 auto 34px;max-width:640px}
-.contact-head h2{font-family:var(--head);font-weight:700;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.2}
-.contact-head p{color:#b9c3ea;margin-top:8px;font-size:1.08rem}
-.contact-row{display:flex;justify-content:center;align-items:flex-end;gap:28px}
-.contact-row .doll{position:relative;flex:none;height:calc(var(--gh) * var(--h-note));--lx:-8px}
-.contact-row .doll::before{left:14%;right:14%;bottom:-3%;height:7%}
-.lead-form{flex:0 1 720px;padding:30px 32px;display:grid;gap:20px}
-.choice{border:0;padding:0;margin:0;display:grid;gap:10px}
-.choice legend{font-weight:600;color:#dbe2fa;margin-bottom:10px;padding:0}
-.choice-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.choice input{position:absolute;opacity:0;pointer-events:none}
-.choice label{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;border:1px solid #ffffff26;background:#050b26b3;color:#c4cdee;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
-.choice label::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #ffffff55;transition:border .2s}
-.choice input:checked + label{border-color:var(--fuchsia-hi);background:#e3117a1f;color:#fff}
-.choice input:checked + label::before{border:6px solid var(--fuchsia-hi)}
-.choice input:focus-visible + label{outline:2px solid var(--gold);outline-offset:2px}
+/* contact: on the right the heading, the email for questions, and the girl with the notebook below them; on the left the registration form */
+.contact{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center}
+.contact-side{display:flex;flex-direction:column;align-items:flex-start}
+.contact-side h2{font-family:var(--head);font-weight:700;font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.2}
+.contact-side>p{color:#b9c3ea;margin-top:10px;font-size:1.08rem}
+.mail{display:inline-flex;align-items:center;gap:10px;margin-top:14px;color:#fff;font-weight:600;font-size:1.1rem;text-decoration:none;direction:ltr;
+  padding:10px 16px;border-radius:12px;border:1px solid #ffffff26;background:#ffffff0a;transition:border-color .2s,background .2s}
+.mail:hover{border-color:var(--fuchsia-hi);background:#e3117a1a}
+.mail:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mail svg{width:20px;height:20px;flex:none;color:var(--fuchsia-hi)}
+.contact-side .doll{position:relative;margin-top:28px;margin-inline-start:12px;height:calc(var(--gh) * var(--h-note));--lx:-8px}
+.contact-side .doll::before{left:14%;right:14%;bottom:-3%;height:7%}
+.lead-form{padding:30px 32px;display:grid;gap:20px}
+.form-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid #ffffff17}
+.form-head h3{font-family:var(--head);font-weight:600;font-size:1.3rem}
+.form-head span{font-size:.85rem;color:#8e97bd}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
-.fields .wide{grid-column:1 / -1}
 .lead-form label.f{font-weight:600;display:grid;gap:6px;color:#dbe2fa}
-.lead-form label.f small{font-weight:400;color:#8e97bd}
-.lead-form input:not([type=radio]),.lead-form textarea{font:inherit;color:#fff;padding:10px 14px;min-height:46px;border-radius:12px;border:1px solid #ffffff26;background:#050b26b3;transition:border-color .2s,box-shadow .2s}
-.lead-form textarea{min-height:90px;resize:vertical}
-.lead-form input:focus,.lead-form textarea:focus{outline:none;border-color:var(--fuchsia-hi);box-shadow:0 0 0 3px #e3117a33}
-.lead-form input:focus-visible,.lead-form textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lead-form input{font:inherit;color:#fff;padding:10px 14px;min-height:46px;border-radius:12px;border:1px solid #ffffff26;background:#050b26b3;transition:border-color .2s,box-shadow .2s}
+.lead-form input:focus{outline:none;border-color:var(--fuchsia-hi);box-shadow:0 0 0 3px #e3117a33}
+.lead-form input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .lead-form [aria-invalid="true"]{border-color:var(--fuchsia-hi)}
 .form-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .send{position:relative;font-family:var(--head);font-weight:600;font-size:1.08rem;color:#fff;border:0;cursor:pointer;padding:12px 56px;min-height:46px;border-radius:12px;
@@ -241,9 +237,10 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
   .how .doll{position:relative;display:block;width:max-content;left:auto;bottom:auto;margin:0 auto calc(-1 * clamp(70px,11vh,110px))}
   .quote{min-height:0;padding:28px 28px calc(var(--gh) * var(--h-cheer) + 8px)}
   .quote .doll{right:16px}
-  .contact-row .doll{display:none}
+  .contact{grid-template-columns:1fr;gap:28px}
+  .contact-side .doll{display:none}
   .lead-form{padding:24px 20px}
-  .fields,.choice-opts{grid-template-columns:1fr}
+  .fields{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -263,7 +260,7 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
               <a class="in" href="#top">בהפסקה</a>
               <a href="#how">איך זה עובד</a>
               <a href="#why">למה אנחנו</a>
-              <a href="#contact">צרי קשר</a>
+              <a href="#contact">יצירת קשר</a>
             </nav>
           </div>
           <div class="mid">
@@ -286,7 +283,7 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
     <div class="girl-spot"><img id="girl" src="brand/girl/reading.png?v=2" alt=""></div>
     <div class="girl-spot left"><img src="brand/girl/proud.png?v=2" alt=""></div>
   </div>
-  <a class="cue" href="#how">גללי למטה</a>
+  <a class="cue" href="#how">גלילה למטה</a>
 </section>
 
 <main>
@@ -294,13 +291,13 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
   <div class="wrap">
     <div class="sec-head">
       <h2 id="how-h">איך זה עובד?</h2>
-      <p>שלושה צעדים, ואת לא צריכה לזכור כלום.</p>
+      <p>שלושה צעדים פשוטים, והשאר קורה מעצמו.</p>
     </div>
     <div class="how-row">
     <div class="steps">
-      <div class="step glass-card"><span class="lq" aria-hidden="true">1</span><h3>מצטרפות</h3><p>בית הספר מקבל מנוי, והנציגה נכנסת עם חשבון גוגל.</p></div>
-      <div class="step glass-card"><span class="lq" aria-hidden="true">2</span><h3>מקבלות מייל</h3><p>ביום ראשון בבוקר מגיע קישור לתוכן של השבוע.</p></div>
-      <div class="step glass-card"><span class="lq" aria-hidden="true">3</span><h3>מקרינות בהפסקה</h3><p>לחיצה אחת, ושם בית הספר מופיע בפינה.</p></div>
+      <div class="step glass-card"><span class="lq" aria-hidden="true">1</span><h3>הצטרפות</h3><p>בית הספר מקבל מנוי, והנציגה נכנסת עם חשבון גוגל.</p></div>
+      <div class="step glass-card"><span class="lq" aria-hidden="true">2</span><h3>מייל בתחילת השבוע</h3><p>ביום ראשון בבוקר מגיע קישור לתוכן של השבוע.</p></div>
+      <div class="step glass-card"><span class="lq" aria-hidden="true">3</span><h3>הקרנה בהפסקה</h3><p>לחיצה אחת, ושם בית הספר מופיע בפינה.</p></div>
     </div>
     <span class="doll"><img src="brand/girl/thinking.png?v=5" alt=""></span>
     </div>
@@ -314,7 +311,7 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
       <ul>
         <li><span class="lq" aria-hidden="true">✓</span><span><b>תוכן מקורי בכל שבוע</b>, מותאם לבנות ולרוח בית הספר.</span></li>
         <li><span class="lq" aria-hidden="true">✓</span><span><b>מגיע מוכן</b>: אף אחת לא מחפשת, מורידה או ממירה קבצים.</span></li>
-        <li><span class="lq" aria-hidden="true">✓</span><span><b>מוגן</b>: התוכן מוקרן רק מהאתר, עם שם בית הספר שלכן.</span></li>
+        <li><span class="lq" aria-hidden="true">✓</span><span><b>מוגן</b>: התוכן מוקרן רק מהאתר, ולא מסתובב בקבצים.</span></li>
         <li><span class="lq" aria-hidden="true">✓</span><span><b>גם לראש חודש ולמועדים</b>, כשיש.</span></li>
       </ul>
     </div>
@@ -327,35 +324,27 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
 </section>
 
 <section class="sec soft" id="contact" aria-labelledby="contact-h">
-  <div class="wrap">
-    <div class="contact-head">
-      <h2 id="contact-h">רוצה להצטרף, או לשמוע עוד?</h2>
-      <p>השאירי פרטים, ונחזור אלייך בהקדם.</p>
-    </div>
-    <div class="contact-row">
+  <div class="wrap contact">
+    <div class="contact-side">
+      <h2 id="contact-h">מזמינים את בית הספר להצטרף</h2>
+      <p>לשאלות ולפרטים נוספים, נשמח לשמוע:</p>
+      <a class="mail" href="mailto:shalom@parasha-bahafsaka.co.il"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>shalom@parasha-bahafsaka.co.il</a>
       <span class="doll"><img src="brand/girl/notebook.png?v=1" alt=""></span>
-      <form id="lead" class="lead-form glass-card" novalidate>
-        <fieldset class="choice">
-          <legend>במה נוכל לעזור?</legend>
-          <div class="choice-opts">
-            <input type="radio" name="topic" id="t-join" value="join" checked><label for="t-join">אני רוצה להירשם</label>
-            <input type="radio" name="topic" id="t-info" value="info"><label for="t-info">אני רוצה פרטים נוספים</label>
-          </div>
-        </fieldset>
-        <div class="fields">
-          <label class="f" for="f-name">שם מלא<input id="f-name" name="fullname" autocomplete="name" required></label>
-          <label class="f" for="f-school">בית הספר<input id="f-school" name="school" autocomplete="organization" required></label>
-          <label class="f" for="f-phone">טלפון<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></label>
-          <label class="f" for="f-email">מייל<input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required></label>
-          <label class="f wide" for="f-msg"><span>הודעה <small>(לא חובה)</small></span><textarea id="f-msg" name="message" rows="3"></textarea></label>
-        </div>
-        <div class="form-foot">
-          <button class="send" type="submit">שלחי</button>
-          <p class="small">גרסת קורס: הפנייה עוד לא נשמרת.</p>
-        </div>
-        <p class="thanks" id="thanks" role="status" hidden></p>
-      </form>
     </div>
+    <form id="lead" class="lead-form glass-card" novalidate>
+      <div class="form-head"><h3>הרשמת בית הספר</h3><span>יש למלא את כל השדות</span></div>
+      <div class="fields">
+        <label class="f" for="f-name">שם מלא<input id="f-name" name="fullname" autocomplete="name" required></label>
+        <label class="f" for="f-school">שם בית הספר<input id="f-school" name="school" autocomplete="organization" required></label>
+        <label class="f" for="f-phone">טלפון<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></label>
+        <label class="f" for="f-email">מייל<input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required></label>
+      </div>
+      <div class="form-foot">
+        <button class="send" type="submit">שליחת ההרשמה</button>
+        <p class="small">גרסת קורס: הפרטים עוד לא נשמרים.</p>
+      </div>
+      <p class="thanks" id="thanks" role="status" hidden></p>
+    </form>
   </div>
 </section>
 </main>
@@ -386,7 +375,7 @@ form.addEventListener('submit',e=>{
     thanks.textContent='כתובת המייל לא נראית תקינה.';
     form.email.focus();return;
   }
-  thanks.textContent='תודה, '+form.fullname.value.trim()+'! '+(form.topic.value==='join'?'נחזור אלייך כדי להשלים את ההרשמה.':'נחזור אלייך עם כל הפרטים.');
+  thanks.textContent='תודה רבה! ההרשמה התקבלה, וניצור קשר בהקדם להשלמת הפרטים.';
   form.reset();
 });
 </script>
