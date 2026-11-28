@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אפיון המסכים · פרשה בהפסקה</title>
+<!-- screens spec: the home page (a copy of home.html) is the first screen; every system screen follows, with dummy data kept in memory only -->
+
+<meta name="description" content="סרטון או תמונה על פרשת השבוע, שבתי ספר לבנות מקרינים על המסכים בהפסקה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* lacquer: deep, glossy fuchsia like the logo, and deep glossy navy */
+  --fuchsia:#e3117a; --fuchsia-hi:#ff7ab8; --fuchsia-lo:#9e0650;
+  --navy:#0b1d66; --navy-hi:#1d3fb0; --navy-lo:#050d38;
+  --wall:#070c22; --floor:#0a1130; --gold:#ffb81c;
+  --head:"Fredoka","Varela Round",sans-serif; --body:"Assistant",system-ui,sans-serif;
+  --floor-h:clamp(110px,17vh,170px);
+  /* every girl on the page has the same head size as the sitting girl. --gh is her height; the others are multiples of it,
+     measured from the images (head width: sitting 240px, standing 175, thinking 180, cheering 155, all images 900px tall) */
+  --gh:clamp(170px,31vh,320px); --h-proud:1.37; --h-think:1.34; --h-cheer:1.55; --h-note:1.52;
+}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip}
+body{font-family:var(--body);background:var(--wall);color:#fff;line-height:1.6}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+img{display:block}
+
+/* THE ROOM: a dark wall, a floor, and the screen as the only light */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;
+  padding:clamp(26px,4.5vh,56px) clamp(16px,4vw,60px) calc(var(--floor-h) - 10px);
+  background:radial-gradient(55% 50% at 50% 42%,#14318f40,transparent 70%),linear-gradient(#0a1230,var(--wall) 75%)}
+.floor{position:absolute;inset-inline:0;bottom:0;height:calc(var(--floor-h) - 34px);pointer-events:none;
+  background:
+    radial-gradient(42% 70% at 50% 0%,#2f5bff2e,transparent 70%),
+    linear-gradient(#0d1638,#060a1c);
+  border-top:1px solid #ffffff10}
+
+/* the screen is always exactly video-shaped (16:9): when the window is short, it gets narrower instead of flatter */
+.stage{--ratio:16/9;position:relative;width:min(1240px,100%,calc(100vw - 440px),calc((100svh - var(--floor-h) - 84px) * var(--ratio) + 24px));z-index:1}
+.tv{position:relative}
+
+/* the bezel: thin glossy black, a slightly deeper chin with buttons, like a real panel */
+.bezel{position:relative;border-radius:20px;padding:12px 12px 30px;
+  background:linear-gradient(170deg,#2a2f3d 0%,#0d0f17 18%,#07080d 70%,#151924 100%);
+  box-shadow:inset 0 1px 0 #ffffff30,inset 0 0 0 1px #ffffff0a,0 2px 0 #000,0 40px 90px -20px #000e,0 0 120px #2a5bff26}
+.chin{position:absolute;inset-inline:0;bottom:0;height:30px;display:flex;align-items:center;justify-content:center;padding:0 22px}
+.chin .brand{font-family:var(--head);font-size:.7rem;letter-spacing:.08em;color:#6b7187;text-shadow:0 1px 0 #000}
+.keys{position:absolute;inset-inline-end:40px;display:flex;align-items:center;gap:9px}
+.keys span{width:16px;height:16px;border-radius:50%;background:linear-gradient(#1c202b,#0b0d13);box-shadow:inset 0 1px 0 #ffffff1c,0 1px 0 #000;display:grid;place-items:center;color:#7c8297;font-size:10px;line-height:1}
+.led{position:absolute;inset-inline-end:22px;width:6px;height:6px;border-radius:50%;background:#5fe0ff;box-shadow:0 0 8px #5fe0ff,0 0 2px #fff}
+
+/* the glass: deep glossy navy, a vignette, and a reflection cut across it */
+.glass{container-type:inline-size;position:relative;aspect-ratio:16/9;max-height:calc(100svh - var(--floor-h) - 84px);width:100%;border-radius:8px;overflow:hidden;isolation:isolate;
+  display:grid;grid-template-rows:auto 1fr auto;padding:clamp(14px,2.2vw,28px) clamp(16px,2.6vw,34px);
+  background:
+    radial-gradient(120% 90% at 50% 45%,transparent 55%,#02061ccc 100%),
+    linear-gradient(160deg,var(--navy-hi) 0%,var(--navy) 42%,var(--navy-lo) 100%);
+  box-shadow:inset 0 0 0 1px #000}
+/* slow, deep-blue light moving behind everything: the screen is alive, but stays blue */
+.glass .light{position:absolute;inset:-25%;z-index:-2;background:radial-gradient(30% 34% at 30% 40%,#3d6dff55,transparent 70%),radial-gradient(28% 30% at 72% 68%,#2140c455,transparent 70%);filter:blur(20px);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(6%,-4%) rotate(10deg)}}
+/* fixed reflection, like light from a window falling on glossy glass */
+.glass::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+  background:linear-gradient(118deg,#ffffff24 0%,#ffffff0f 26%,transparent 26.2%),linear-gradient(180deg,#ffffff0d,transparent 30%)}
+/* a glare that sweeps across now and then */
+.glass::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
+  background:linear-gradient(110deg,transparent 40%,#ffffff22 48%,#ffffff06 52%,transparent 60%);background-size:260% 100%;background-position:130% 0;animation:glare 8s ease-in-out infinite}
+@keyframes glare{0%,60%{background-position:130% 0}90%,100%{background-position:-70% 0}}
+
+/* player bar */
+.bar{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;font-size:.92rem;position:relative;z-index:6}
+.week{line-height:1.2}
+.week small{display:block;opacity:.7;font-size:.85rem}
+.week b{font-family:var(--head);font-weight:600;font-size:clamp(1.2rem,1.9vw,1.6rem)}
+.bar nav{display:flex;gap:4px;background:#ffffff12;border:1px solid #ffffff1c;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:40px;padding:5px}
+.bar nav a{text-decoration:none;padding:6px 14px;border-radius:30px;font-weight:600;white-space:nowrap}
+.bar nav a:hover{background:#ffffff1c}
+.bar nav a.in{background:#fff;color:var(--navy)}
+
+/* centre */
+.mid{align-self:center;text-align:center;position:relative;z-index:6}
+.logo-wrap{position:relative;width:max-content;margin:0 auto clamp(6px,1.4vh,14px)}
+.logo-wrap img{height:max(80px,min(200px,16cqw));width:auto}
+/* wide screens (a wide enough glass): the logo rises into the empty middle of the top bar, so the button keeps its distance from the progress line */
+@container (min-width:940px){.logo-wrap{margin-top:calc(-1 * clamp(30px,8vh,80px))}}
+/* a smaller glass: a smaller logo and tighter gaps, so the button keeps clear of the progress line */
+@container (max-width:939px){.logo-wrap img{height:max(76px,12.5cqw)}.play{margin-top:1.4cqw}}
+h1{font-family:var(--head);font-weight:700;font-size:clamp(1.9rem,6.3cqw,4.6rem);line-height:1.1;text-shadow:0 3px 18px #020a3088}
+/* lacquer letters: a highlight on top, deep fuchsia below */
+h1 em{position:relative;font-style:normal;background:linear-gradient(180deg,var(--fuchsia-hi) 0%,#ff3d96 30%,var(--fuchsia) 52%,var(--fuchsia-lo) 78%,#c80c68 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #4a0026) drop-shadow(0 6px 14px #e3117a55)}
+/* the lacquer shine, like the play button: a white reflection on the top of the letters, set in from the edges */
+h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gradient(180deg,#ffffff00 34%,#fffffff0 42%,#ffffffa0 52%,#ffffff00 62%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:url(#lacquer)}
+.play{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(12px,2.6vh,26px);text-decoration:none;font-weight:700;font-size:1.08rem}
+/* lacquer button: glossy dome with a white highlight */
+.play i{position:relative;width:62px;height:62px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 120%,#ff4fa0 0%,transparent 45%),radial-gradient(circle at 50% 35%,#f0207f 0%,var(--fuchsia) 45%,var(--fuchsia-lo) 100%);
+  box-shadow:0 10px 26px #e3117a70,0 2px 0 #5a0030,inset 0 -3px 6px #6a0036}
+.play i::before{content:"";position:absolute;top:6px;left:14px;right:14px;height:22px;border-radius:50%;background:linear-gradient(#ffffffcc,#ffffff00)}
+.play i b{width:0;height:0;border-style:solid;border-width:11px 18px 11px 0;border-color:transparent #fff transparent transparent;margin-inline-end:4px;position:relative}
+.play i::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #e3117a99;animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.4);opacity:0}}
+.sub{display:block;font-weight:400;opacity:.7;font-size:.9rem}
+
+.foot{display:flex;align-items:center;gap:14px;font-size:.82rem;font-variant-numeric:tabular-nums;position:relative;z-index:6}
+.prog{flex:1;height:5px;border-radius:3px;background:#ffffff26;position:relative;overflow:hidden}
+.prog::after{content:"";position:absolute;inset-block:0;right:0;width:38%;border-radius:3px;background:linear-gradient(180deg,var(--fuchsia-hi),var(--fuchsia) 60%,var(--fuchsia-lo));animation:play 40s linear infinite}
+@keyframes play{from{width:0}to{width:100%}}
+.login{opacity:.85;text-decoration:none;border-bottom:1px solid #ffffff66;white-space:nowrap}
+
+/* the girl sits on the floor in front of the screen, lit blue from it, with a real contact shadow */
+/* both girls stand in the middle of the space between the screen and the page edge */
+.girl-spot{position:absolute;z-index:7;right:calc((100vw - 100%) / -4);transform:translateX(50%);bottom:calc(-1 * var(--floor-h) + 48px);height:var(--gh);pointer-events:none}
+.girl-spot img{height:100%;width:auto;position:relative;filter:drop-shadow(-8px -2px 16px #3b6cff38) drop-shadow(0 4px 4px #0008)}
+.girl-spot::before{content:"";position:absolute;left:0;right:-2%;bottom:-7%;height:18%;border-radius:50%;background:radial-gradient(closest-side,#000,#000a 50%,transparent);filter:blur(4px)}
+
+/* the standing girl stands exactly in the middle of the space between the screen and the page edge */
+.girl-spot.left{right:auto;left:calc((100vw - 100%) / -4);transform:translateX(-50%);height:calc(var(--gh) * var(--h-proud))}
+.girl-spot.left img{transform:scaleX(-1);filter:drop-shadow(8px -2px 16px #3b6cff38) drop-shadow(0 4px 4px #0008)}
+.girl-spot.left::before{left:8%;right:8%;bottom:-3%;height:9%}
+.cue{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;font-size:.82rem;opacity:.6;text-decoration:none}
+
+@media (max-width:860px){
+  .stage{width:100%}
+  :root{--floor-h:120px;--gh:150px}
+  .glass{aspect-ratio:auto;min-height:66svh;max-height:none}
+  .bar{flex-direction:column;align-items:stretch}
+  .bar nav{display:none}
+  .week{display:flex;justify-content:space-between;align-items:baseline}
+  .foot .t,.foot .login{display:none}
+  .keys span:nth-child(n+3){display:none}
+  .chin .brand{display:none}
+  .girl-spot{height:var(--gh);right:-6px;bottom:-60px;transform:none}
+  .girl-spot.left{display:none}
+}
+/* ===== BELOW THE SCREEN: the shape of direction 4, in the dark of the screen =====
+   glass cards with a thin light edge, lacquer badges, and the girls lit blue like in the hero */
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.sec{padding:clamp(70px,11vh,110px) 0;position:relative;overflow-x:clip}
+.soft{background:radial-gradient(60% 80% at 85% 0%,#1d3fb033,transparent 70%),linear-gradient(180deg,#0b1544,#091238)}
+.plain{background:var(--wall)}
+/* extra room so the cheering girl's raised hands don't crowd the section above */
+#why{padding:calc(clamp(70px,11vh,110px) + 70px) 0 calc(clamp(70px,11vh,110px) + 30px)}
+.sec + .sec{border-top:1px solid #ffffff0f}
+.sec-head{max-width:640px;margin-bottom:36px;position:relative}
+.sec-head h2{font-family:var(--head);font-weight:700;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.2}
+.sec-head p{color:#b9c3ea;margin-top:8px;font-size:1.08rem}
+
+/* glass card: dark, slightly see-through, a thin light line on its top edge */
+.glass-card{position:relative;border-radius:20px;background:linear-gradient(180deg,#ffffff0d,#ffffff05);border:1px solid #ffffff17;box-shadow:0 24px 50px -24px #000c,inset 0 1px 0 #ffffff1f;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.glass-card::before{content:"";position:absolute;top:-1px;inset-inline:22%;height:1px;background:linear-gradient(90deg,transparent,#8fb4ffaa,transparent)}
+
+/* lacquer badge, the same gloss as the play button */
+.lq{position:relative;display:grid;place-items:center;border-radius:50%;color:#fff;font-family:var(--head);font-weight:700;
+  background:radial-gradient(circle at 50% 120%,#ff4fa0 0%,transparent 45%),radial-gradient(circle at 50% 35%,#f0207f 0%,var(--fuchsia) 45%,var(--fuchsia-lo) 100%);
+  box-shadow:0 6px 16px #e3117a55,0 2px 0 #5a0030}
+.lq::before{content:"";position:absolute;top:8%;left:22%;right:22%;height:38%;border-radius:50%;background:linear-gradient(#ffffffb8,#ffffff00)}
+
+/* every girl, like the two in the opening: blue light on her edge from the content beside her, a soft drop shadow,
+   and a contact shadow on whatever she stands on */
+.doll{position:absolute;pointer-events:none}
+.doll img{display:block;height:100%;width:auto;position:relative;filter:drop-shadow(var(--lx,8px) -2px 16px #3b6cff40) drop-shadow(0 4px 4px #0008)}
+.doll::before{content:"";position:absolute;left:4%;right:4%;bottom:-4%;height:10%;border-radius:50%;background:radial-gradient(closest-side,#000,#000a 50%,transparent);filter:blur(4px)}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s;position:relative;z-index:1}
+.step{padding:26px}
+.step .lq{width:44px;height:44px;font-size:1.3rem;margin-bottom:14px}
+.step h3{font-family:var(--head);font-weight:600;font-size:1.25rem;margin-bottom:4px}
+.step p{color:#c4cdee}
+/* the thinking girl sits against the page edge, so the cut side of her desk is hidden, and her feet step down into the next section.
+   the row keeps room for her only when the free space beside the content is too narrow */
+.how{z-index:2}
+.how{--think-w:calc(var(--gh) * var(--h-think) * .689)}
+.how-row{display:grid;grid-template-columns:1fr max(0px,calc(var(--think-w) + 24px - (100vw - min(100vw,1140px)) / 2 - 20px));gap:0}
+/* mid widths: the next section steps down a little, so her feet keep clear of the cheering girl */
+@media (min-width:861px) and (max-width:1250px){#why{padding-top:calc(clamp(70px,11vh,110px) + 50px)}}
+.how .doll{left:0;bottom:calc(var(--gh) * var(--h-think) * -.1);height:calc(var(--gh) * var(--h-think));z-index:3}
+.how .doll::before{left:0;right:2%;bottom:-3%;height:8%}
+
+/* why: the list, and the quote on glossy screen-glass */
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.benefits ul{list-style:none;padding:0;display:grid;gap:16px}
+.benefits li{display:flex;gap:12px;align-items:flex-start;color:#c4cdee}
+.benefits li b{color:#fff}
+.benefits li .lq{flex:none;width:28px;height:28px;font-size:.85rem;margin-top:2px}
+.quote{min-height:calc(var(--gh) * var(--h-cheer) * .8);display:flex;flex-direction:column;justify-content:center;margin:0;border-radius:24px;padding:34px calc(var(--gh) * var(--h-cheer) * .5 + 20px) 34px 34px;position:relative;overflow:visible;
+  background:radial-gradient(120% 90% at 50% 45%,transparent 55%,#02061ccc 100%),linear-gradient(160deg,var(--navy-hi) 0%,var(--navy) 42%,var(--navy-lo) 100%);
+  box-shadow:inset 0 0 0 1px #ffffff1a,0 30px 60px -24px #000d,0 0 80px #2a5bff22}
+.quote::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,#ffffff1c 0%,#ffffff08 30%,transparent 30.2%)}
+.quote blockquote{font-size:1.25rem;line-height:1.6;margin:0;position:relative;z-index:1}
+.quote cite{display:block;margin-top:14px;font-style:normal;opacity:.75;position:relative;z-index:1}
+/* the cheering girl stands on the bottom edge of the card, on its right side; the quote is on the left */
+.quote .doll{right:-8px;bottom:-2px;height:calc(var(--gh) * var(--h-cheer));z-index:2}
+.quote .doll::before{left:14%;right:14%;bottom:-3%;height:7%}
+
+/* contact: on the right the heading, the email for questions, and the girl with the notebook below them; on the left the registration form.
+   the right side is as tall as the form: the heading at its top, the girl's shoes at its bottom */
+#contact{padding:clamp(50px,7vh,70px) 0}
+.contact{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:stretch}
+.contact-side{display:flex;flex-direction:column;align-items:flex-start;position:relative}
+.contact-side h2{font-family:var(--head);font-weight:700;font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.2}
+.contact-side>p{color:#b9c3ea;margin-top:10px;font-size:1.08rem}
+.mail{display:inline-flex;align-items:center;gap:10px;margin-top:14px;color:#fff;font-weight:600;font-size:1.1rem;text-decoration:none;direction:ltr;
+  padding:10px 16px;border-radius:12px;border:1px solid #ffffff26;background:#ffffff0a;transition:border-color .2s,background .2s}
+.mail:hover{border-color:var(--fuchsia-hi);background:#e3117a1a}
+.mail:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mail svg{width:20px;height:20px;flex:none;color:var(--fuchsia-hi)}
+.contact-side .doll{position:absolute;bottom:0;right:12px;height:min(calc(var(--gh) * var(--h-note)),calc(100% - 200px));--lx:-8px}   /* 200px keeps a gap under the email */
+.contact-side .doll::before{left:14%;right:14%;bottom:-3%;height:7%}
+.lead-form{padding:30px 32px;display:grid;gap:20px}
+.form-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid #ffffff17}
+.form-head h3{font-family:var(--head);font-weight:600;font-size:1.3rem}
+.form-head span{font-size:.85rem;color:#8e97bd}
+.fields{display:grid;gap:16px}
+.lead-form label.f{font-weight:600;display:grid;gap:6px;color:#dbe2fa}
+.lead-form input{font:inherit;color:#fff;padding:10px 14px;min-height:46px;border-radius:12px;border:1px solid #ffffff26;background:#050b26b3;transition:border-color .2s,box-shadow .2s}
+.lead-form input:focus{outline:none;border-color:var(--fuchsia-hi);box-shadow:0 0 0 1px var(--fuchsia-hi)}
+.lead-form [aria-invalid="true"]{border-color:var(--fuchsia-hi)}
+.form-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.send{position:relative;font-family:var(--head);font-weight:600;font-size:1.08rem;color:#fff;border:0;cursor:pointer;padding:12px 56px;min-height:46px;border-radius:12px;
+  background:linear-gradient(180deg,#ea1a7b 0%,var(--fuchsia-lo) 100%);
+  box-shadow:0 8px 20px #e3117a40,inset 0 1px 0 #ffffff33;transition:filter .2s}
+.send:hover{filter:brightness(1.08)}
+.send:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.thanks{font-weight:600;color:#ffd1e6}
+.small{font-size:.85rem;color:#8e97bd}
+
+/* footer */
+.site-foot{background:#050a1c;color:#b9c3ea;padding:30px 0;border-top:1px solid #ffffff12}
+.site-foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.site-foot a{color:#fff}
+
+@media (max-width:860px){
+  .benefits{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .how-row{grid-template-columns:1fr}
+  .how .doll{position:relative;display:block;width:max-content;left:auto;bottom:auto;margin:0 auto calc(-1 * clamp(70px,11vh,110px))}
+  .quote{min-height:0;padding:28px 28px calc(var(--gh) * var(--h-cheer) + 8px)}
+  .quote .doll{right:16px}
+  .contact{grid-template-columns:1fr;gap:28px}
+  .contact-side .doll{display:none}
+  .lead-form{padding:24px 20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* =====================================================================
+   SYSTEM SCREENS (the spec). Everything below is prefixed s- so it never
+   touches the home page styles above. Same brand: dark wall, glass cards,
+   fuchsia only for what matters most, lacquer gloss.
+   ===================================================================== */
+[hidden]{display:none!important}
+.s-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:root{--muted:#b9c3ea;--muted-2:#8e97bd;--line:#ffffff17;--ok:#7fe3ff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* the spec strip: the only thing that is not part of the real system */
+.s-spec{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:8px clamp(14px,3vw,28px);background:#03061a;border-bottom:1px solid #ffffff1c;font-size:.9rem;color:var(--muted);position:sticky;top:0;z-index:20;min-height:57px}
+.s-spec .tag{font-family:var(--head);font-weight:600;color:#1a1200;background:var(--gold);border-radius:8px;padding:2px 10px}
+.s-spec label{display:flex;align-items:center;gap:8px;font-weight:600;color:#dbe2fa}
+.s-spec select{font:inherit;color:#fff;background:#0b1544;border:1px solid #ffffff2e;border-radius:10px;padding:6px 10px;min-height:40px;max-width:100%}
+.s-spec .note{margin-inline-start:auto;font-size:.82rem;color:var(--muted-2)}
+
+/* shared pieces */
+.s-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 1rem var(--body);color:#fff;text-decoration:none;cursor:pointer;
+  min-height:44px;padding:9px 18px;border-radius:12px;border:1px solid #ffffff2e;background:#ffffff0d;transition:background .2s,border-color .2s;white-space:nowrap}
+.s-btn:hover{background:#ffffff1a;border-color:#ffffff4d}
+.s-btn.primary{font-family:var(--head);border:0;background:linear-gradient(180deg,#ea1a7b 0%,var(--fuchsia-lo) 100%);box-shadow:0 8px 20px #e3117a40,inset 0 1px 0 #ffffff33}
+.s-btn.primary:hover{filter:brightness(1.08)}
+.s-btn.danger{border-color:#ff7ab866;color:#ffc2dc}
+.s-btn.danger:hover{background:#e3117a22;border-color:var(--fuchsia-hi)}
+.s-btn.small{min-height:40px;padding:6px 14px;font-size:.92rem}
+.s-btn.link{border:0;background:none;padding:6px 4px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.s-btn svg{width:18px;height:18px;flex:none}
+.s-field{display:grid;gap:6px;font-weight:600;color:#dbe2fa}
+.s-field small{font-weight:400;color:var(--muted-2)}
+.s-field input,.s-field select,.s-field textarea{font:inherit;font-weight:400;color:#fff;padding:9px 14px;min-height:46px;border-radius:12px;border:1px solid #ffffff26;background:#050b26b3;width:100%}
+.s-field textarea{min-height:90px;resize:vertical}
+.s-field input:focus,.s-field select:focus,.s-field textarea:focus{outline:none;border-color:var(--fuchsia-hi);box-shadow:0 0 0 1px var(--fuchsia-hi)}
+.s-field [aria-invalid="true"]{border-color:var(--fuchsia-hi)}
+.s-field input[type=file]{padding:8px}
+.s-field input[type=file]::file-selector-button{font:inherit;color:#fff;background:#ffffff14;border:1px solid #ffffff2e;border-radius:8px;padding:4px 12px;margin-inline-end:10px;cursor:pointer}
+.s-radios{display:flex;gap:10px;flex-wrap:wrap;border:0;padding:0;margin:0}
+.s-radios legend{font-weight:600;color:#dbe2fa;margin-bottom:6px;padding:0}
+.s-radios label{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;border:1px solid #ffffff26;cursor:pointer;min-height:44px}
+.s-radios input{accent-color:var(--fuchsia);width:18px;height:18px}
+.s-badge{display:inline-flex;align-items:center;gap:7px;padding:3px 11px;border-radius:20px;font-size:.85rem;font-weight:700;white-space:nowrap;line-height:1.5}
+.s-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s-badge.ok{color:var(--ok);background:#5fe0ff17}
+.s-badge.trial{color:var(--gold);background:#ffb81c1c}
+.s-badge.end{color:#b4bbd6;background:#ffffff12}
+.s-badge.soon,.s-badge.missing,.s-badge.new{color:#ffb3d4;background:#e3117a26}
+.s-badge.has{color:var(--ok);background:#5fe0ff12}
+.s-badge.done{color:#b4bbd6;background:#ffffff12}
+.s-badge.back{color:var(--gold);background:#ffb81c1c}
+.s-empty{padding:34px;text-align:center;color:var(--muted)}
+
+/* a content poster: the "screen" of each parasha, the same deep glossy navy as the hero */
+.s-poster{--x:30%;--y:35%;position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;display:grid;place-items:center;align-content:center;text-align:center;isolation:isolate;
+  background:radial-gradient(40% 50% at var(--x) var(--y),#3d6dff55,transparent 70%),radial-gradient(120% 90% at 50% 45%,transparent 55%,#02061ccc 100%),linear-gradient(160deg,var(--navy-hi) 0%,var(--navy) 42%,var(--navy-lo) 100%);
+  box-shadow:inset 0 0 0 1px #ffffff1f}
+.s-poster::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,#ffffff1f 0%,#ffffff08 28%,transparent 28.2%)}
+.s-poster small{display:block;font-size:.72em;opacity:.75}
+.s-poster b{display:block;font-family:var(--head);font-weight:700;font-size:1.6em;line-height:1.1}
+.s-poster .kind{position:absolute;bottom:8%;inset-inline-start:5%;font-size:.62em;font-weight:700;padding:2px 9px;border-radius:20px;background:#0007;border:1px solid #ffffff26}
+.s-poster.none{background:repeating-linear-gradient(135deg,#ffffff06 0 10px,transparent 10px 20px),#0a1233;box-shadow:inset 0 0 0 1px #ff7ab855}
+.s-poster.none b{color:#ffb3d4;font-size:1.1em}
+.s-poster.img{background:radial-gradient(40% 50% at var(--x) var(--y),#ffb81c33,transparent 70%),radial-gradient(120% 90% at 50% 45%,transparent 55%,#02061ccc 100%),linear-gradient(160deg,#2a3fa8 0%,var(--navy) 42%,var(--navy-lo) 100%)}
+
+/* login: the same room as the hero, one glass card */
+.s-login{min-height:calc(100vh - 57px);display:grid;place-items:center;padding:40px 18px;background:radial-gradient(55% 50% at 50% 42%,#14318f40,transparent 70%),linear-gradient(#0a1230,var(--wall) 75%)}
+.s-login .glass-card{width:min(460px,100%);padding:clamp(26px,5vw,40px);text-align:center;display:grid;gap:16px;justify-items:center}
+.s-login img{height:130px;width:auto}
+.s-login h1{font-family:var(--head);font-size:2rem;line-height:1.2;text-shadow:none}
+.s-login p{color:var(--muted)}
+.s-google{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:52px;border-radius:12px;border:0;cursor:pointer;background:#fff;color:#1f1f1f;font:700 1.05rem var(--body);box-shadow:0 8px 24px #0006}
+.s-google:hover{background:#f1f3f8}
+.s-google svg{width:22px;height:22px}
+.s-login .as{font-size:.88rem;color:var(--muted-2);border-top:1px solid var(--line);padding-top:14px;width:100%}
+
+/* the system shell: the owner has a menu on the right; a school sees only a top bar */
+.s-app{min-height:calc(100vh - 57px);display:grid;grid-template-columns:250px minmax(0,1fr);background:radial-gradient(50% 40% at 70% 0%,#1d3fb022,transparent 70%),var(--wall)}
+.s-app.rep{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+.s-side{position:sticky;top:57px;align-self:start;height:calc(100vh - 57px);display:flex;flex-direction:column;gap:20px;padding:22px 16px;background:linear-gradient(180deg,#0b1544,#081033);border-inline-end:1px solid #ffffff12}
+.s-side .s-logo{display:block;width:max-content;margin:0 auto}
+.s-side .s-logo img{height:100px;width:auto}
+.s-nav{display:grid;gap:4px}
+.s-nav a{display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:12px;text-decoration:none;font-weight:600;color:#c4cdee;min-height:46px}
+.s-nav a:hover{background:#ffffff0d;color:#fff}
+.s-nav a[aria-current="page"]{background:#ffffff14;color:#fff;box-shadow:inset -3px 0 0 var(--fuchsia)}
+.s-nav svg{width:20px;height:20px;flex:none;opacity:.85}
+.s-nav .count{margin-inline-start:auto;min-width:24px;height:24px;padding:0 7px;border-radius:12px;display:grid;place-items:center;font-size:.8rem;font-weight:700;background:var(--fuchsia);color:#fff}
+.s-nav hr{border:0;border-top:1px solid var(--line);margin:8px 4px}
+.s-who{margin-top:auto;font-size:.85rem;color:var(--muted-2);display:grid;gap:6px;padding:12px 6px 0;border-top:1px solid var(--line)}
+.s-who b{display:block;color:#dbe2fa;font-weight:600;overflow-wrap:anywhere}
+.s-top{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;padding:10px clamp(16px,3vw,36px);background:linear-gradient(180deg,#0b1544,#081033);border-bottom:1px solid #ffffff12}
+.s-top .s-logo img{height:100px;width:auto}
+.s-school{display:grid;justify-items:center;text-align:center;gap:2px}
+.s-school small{color:var(--muted-2)}
+.s-school b{font-family:var(--head);font-weight:600;font-size:clamp(1.15rem,2vw,1.45rem)}
+.s-top .s-user{display:flex;align-items:center;gap:12px;font-size:.88rem;color:var(--muted-2)}
+.s-main{padding:clamp(20px,3vw,40px) clamp(16px,3vw,40px) 60px;min-width:0}
+.s-inner{max-width:1200px;margin:0 auto}
+.s-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 20px;flex-wrap:wrap;margin-bottom:24px}
+h1.s-h1{font-family:var(--head);font-weight:700;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.2;text-shadow:none}
+h1.s-h1:focus{outline:none}
+.s-head p{color:var(--muted);margin-top:4px}
+.s-actions{display:flex;gap:10px;flex-wrap:wrap}
+.s-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;border-radius:14px;margin-bottom:22px;border:1px solid #ffb81c55;background:#ffb81c14;color:#ffe2a3}
+.s-banner b{color:#fff}
+.s-banner svg{width:22px;height:22px;flex:none}
+
+/* weekly content (a school) */
+.s-week{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:clamp(18px,3vw,34px);padding:clamp(16px,2.4vw,26px);align-items:center}
+.s-week .s-poster{font-size:clamp(1rem,2.4vw,1.7rem)}
+.s-week h2{font-family:var(--head);font-weight:700;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.15}
+.s-week .eyebrow{color:var(--fuchsia-hi);font-weight:700}
+.s-week p{color:var(--muted);margin:8px 0 22px}
+.s-projbtn{display:inline-flex;align-items:center;gap:14px;font:700 1.2rem var(--head);color:#fff;background:none;border:0;cursor:pointer;padding:0}
+.s-projbtn i{position:relative;width:68px;height:68px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 120%,#ff4fa0 0%,transparent 45%),radial-gradient(circle at 50% 35%,#f0207f 0%,var(--fuchsia) 45%,var(--fuchsia-lo) 100%);
+  box-shadow:0 10px 26px #e3117a70,0 2px 0 #5a0030,inset 0 -3px 6px #6a0036}
+.s-projbtn i::before{content:"";position:absolute;top:6px;left:15px;right:15px;height:24px;border-radius:50%;background:linear-gradient(#ffffffcc,#ffffff00)}
+.s-projbtn i b{width:0;height:0;border-style:solid;border-width:12px 20px 12px 0;border-color:transparent #fff transparent transparent;margin-inline-end:4px;position:relative}
+.s-sub{font-family:var(--head);font-weight:600;font-size:1.3rem;margin:38px 0 14px}
+.s-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.s-tile{padding:12px;display:grid;gap:10px}
+.s-tile .s-poster{font-size:.95rem}
+.s-tile .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.s-tile .when{font-size:.85rem;color:var(--muted-2)}
+
+/* expired / no access */
+.s-stop{max-width:560px;margin:clamp(20px,8vh,80px) auto;padding:clamp(26px,5vw,44px);text-align:center;display:grid;gap:14px;justify-items:center}
+.s-stop .lq{width:64px;height:64px;font-size:1.8rem}
+.s-stop h1.s-h1{font-size:clamp(1.7rem,3.4vw,2.3rem)}
+.s-stop p{color:var(--muted)}
+.s-stop .contact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.s-stop .contact a{direction:ltr}
+
+/* contents (owner) */
+.s-now{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:28px}
+.s-now .glass-card{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:16px;align-items:center}
+.s-now .s-poster{font-size:.85rem}
+.s-now h2{font-family:var(--head);font-weight:600;font-size:1.25rem;line-height:1.2}
+.s-now .lbl{font-size:.85rem;color:var(--muted-2)}
+.s-now .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px;font-size:.88rem;color:var(--muted)}
+.s-tools{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-bottom:18px}
+.s-tools .s-field{flex:1 1 240px;max-width:360px}
+.s-chips{display:flex;gap:6px;flex-wrap:wrap;border:0;padding:0;margin:0}
+.s-chips legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.s-chips button{font:600 .95rem var(--body);color:#c4cdee;background:#ffffff0a;border:1px solid #ffffff22;border-radius:30px;padding:8px 16px;min-height:44px;cursor:pointer}
+.s-chips button[aria-pressed="true"]{background:#fff;color:var(--navy);border-color:#fff}
+.s-book{margin-bottom:20px;overflow:hidden}
+.s-book>h2{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--head);font-weight:600;font-size:1.2rem;padding:14px 18px;border-bottom:1px solid var(--line)}
+.s-book>h2 span{font-family:var(--body);font-size:.88rem;font-weight:600;color:var(--muted-2)}
+.s-row{display:grid;grid-template-columns:112px minmax(0,1fr) auto auto;gap:8px 18px;align-items:center;padding:12px 18px}
+.s-row+.s-row{border-top:1px solid #ffffff0d}
+.s-row .s-poster{font-size:.6rem;border-radius:8px}
+.s-row h3{font-family:var(--head);font-weight:600;font-size:1.1rem;line-height:1.2}
+.s-row .d{font-size:.9rem;color:var(--muted)}
+.s-row .d .prev{color:var(--muted-2)}
+.s-row .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.s-row.this{background:#e3117a0d}
+
+/* schools (owner) */
+.s-table{width:100%;border-collapse:collapse}
+.s-table th{text-align:start;font-size:.85rem;font-weight:700;color:var(--muted-2);padding:12px 18px;border-bottom:1px solid var(--line)}
+.s-table td{padding:14px 18px;border-bottom:1px solid #ffffff0d;vertical-align:middle}
+.s-table tr:last-child td{border-bottom:0}
+.s-table tbody tr{cursor:pointer;transition:background .15s}
+.s-table tbody tr:hover{background:#ffffff08}
+.s-table a{font-weight:700;text-decoration:none}
+.s-table a:hover{text-decoration:underline}
+.s-table .sub{display:block;font-size:.85rem;color:var(--muted-2)}
+.s-table .tags{display:flex;gap:6px;flex-wrap:wrap}
+
+/* a school card (owner) */
+.s-card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.s-card .glass-card{padding:22px}
+.s-card h2{font-family:var(--head);font-weight:600;font-size:1.2rem;margin-bottom:14px}
+.s-dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 22px;margin:0}
+.s-dl dt{color:var(--muted-2);font-weight:600}
+.s-dl dd{margin:0}
+.s-mails{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
+.s-mails li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;padding-inline-start:14px;border-radius:12px;background:#ffffff0a;border:1px solid #ffffff14}
+.s-mails li span{direction:ltr;word-break:break-all}
+.s-x{width:40px;height:40px;flex:none;border-radius:10px;border:1px solid transparent;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.s-x:hover{background:#e3117a22;color:#fff;border-color:#ff7ab866}
+.s-x svg{width:18px;height:18px}
+.s-add{display:flex;gap:8px;align-items:flex-end}
+.s-add .s-field{flex:1}
+.s-back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-weight:600;margin-bottom:10px;min-height:40px}
+.s-back:hover{color:#fff}
+.s-zone{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.s-zone p{color:var(--muted-2);font-size:.9rem}
+
+/* leads (owner) */
+.s-leads{display:grid;gap:14px}
+.s-lead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;padding:18px 20px;align-items:start}
+.s-lead.is-new{box-shadow:0 24px 50px -24px #000c,inset 0 1px 0 #ffffff1f,inset -3px 0 0 var(--fuchsia)}
+.s-lead h3{font-family:var(--head);font-weight:600;font-size:1.15rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.s-lead .who{color:var(--muted);font-size:.92rem;margin-top:2px;display:flex;gap:6px 16px;flex-wrap:wrap}
+.s-lead .who a{direction:ltr;color:#dbe2fa}
+.s-lead blockquote{margin:10px 0 0;color:#dbe2fa;border-inline-start:2px solid #ffffff26;padding-inline-start:12px}
+.s-lead .side{display:grid;gap:10px;justify-items:stretch;min-width:190px}
+.s-lead .side .s-field{font-size:.9rem}
+
+/* projection: the whole screen, nothing else */
+.s-proj{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;color:#fff}
+.s-proj .s-poster{width:min(100vw,calc(100vh * 16 / 9));border-radius:0;font-size:clamp(1.2rem,4vw,4rem);box-shadow:none}
+.s-proj .s-poster p{font-size:.4em;opacity:.8;margin-top:.6em;max-width:80%;margin-inline:auto}
+.s-proj .tag{position:absolute;top:clamp(10px,2vw,26px);left:clamp(10px,2vw,26px);z-index:3;display:flex;align-items:center;gap:10px;padding:8px 16px;border-radius:30px;background:#000a;border:1px solid #ffffff2e;font-weight:700;font-size:clamp(.85rem,1.3vw,1.15rem);backdrop-filter:blur(6px)}
+.s-proj .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--fuchsia-hi)}
+.s-proj .pbar{position:absolute;inset-inline:0;bottom:0;height:6px;background:#ffffff26;z-index:3}
+.s-proj .pbar i{position:absolute;inset-block:0;right:0;width:0;background:linear-gradient(180deg,var(--fuchsia-hi),var(--fuchsia) 60%,var(--fuchsia-lo))}
+.s-ctrl{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:4;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;padding:8px;border-radius:18px;background:#05081cdd;border:1px solid #ffffff2e;width:max-content;max-width:calc(100vw - 24px);transition:opacity .4s}
+.s-proj.idle .s-ctrl{opacity:0}
+.s-proj.idle{cursor:none}
+.s-ctrl .s-btn[aria-pressed="true"]{border-color:var(--fuchsia-hi);background:#e3117a2e}
+.s-ctrl .state{font-size:.88rem;color:var(--muted);padding:0 8px;font-variant-numeric:tabular-nums}
+
+/* dialog and toast */
+.s-dlg{margin:auto;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:0;border:1px solid #ffffff26;border-radius:20px;color:#fff;background:linear-gradient(180deg,#101b4f,#0a1338);box-shadow:0 40px 90px -20px #000e}
+.s-dlg::backdrop{background:#02041099;backdrop-filter:blur(3px)}
+.s-dlg form{display:grid;gap:16px;padding:24px}
+.s-dlg h2{font-family:var(--head);font-weight:600;font-size:1.35rem;line-height:1.25}
+.s-dlg p{color:var(--muted)}
+.s-dlg .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.s-dlg .foot-btns{display:flex;gap:10px;justify-content:flex-start;flex-wrap:wrap;padding-top:6px}
+.s-dlg .err{color:#ffb3d4;font-weight:600}
+.s-toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:200;padding:12px 20px;border-radius:14px;background:#0b1544;border:1px solid #ff7ab866;box-shadow:0 20px 40px #000a;font-weight:600;max-width:calc(100vw - 24px)}
+
+/* narrow and mid screens */
+@media (max-width:1100px){
+  .s-now{grid-template-columns:1fr}
+  .s-card{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .s-spec{position:relative}
+  .s-app{grid-template-columns:minmax(0,1fr)}
+  .s-side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 16px;border-inline-end:0;border-bottom:1px solid #ffffff12}
+  .s-side .s-logo{margin:0}
+  .s-nav{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 300px}
+  .s-nav a{padding:8px 12px}
+  .s-nav a[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--fuchsia)}
+  .s-nav hr{display:none}
+  .s-who{margin:0;border:0;padding:0;flex-basis:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+  .s-week{grid-template-columns:1fr}
+  .s-lead{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .s-spec .note{margin:0}
+  .s-top{justify-content:center}
+  .s-now .glass-card{grid-template-columns:1fr}
+  .s-row{grid-template-columns:84px minmax(0,1fr)}
+  .s-row .s-badge,.s-row .btns{grid-column:1/-1;justify-self:start}
+  .s-row .btns{justify-content:flex-start}
+  .s-table thead{display:none}
+  .s-table,.s-table tbody,.s-table tr,.s-table td{display:block;width:100%}
+  .s-table tr{padding:12px 4px;border-bottom:1px solid #ffffff14}
+  .s-table td{border:0;padding:4px 14px}
+  .s-table td[data-l]::before{content:attr(data-l) ": ";color:var(--muted-2);font-weight:600}
+  .s-dlg .two{grid-template-columns:1fr}
+  .s-dl{grid-template-columns:1fr;gap:2px}
+  .s-dl dd{margin-bottom:10px}
+  .s-add{flex-direction:column;align-items:stretch}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lacquer"><feMorphology operator="erode" radius="2"/><feGaussianBlur stdDeviation=".7"/></filter></svg>
+<!-- the spec strip: not part of the system. Picks who is looking, and jumps to any screen -->
+<div class="s-spec" role="region" aria-label="כלי האפיון">
+  <span class="tag">אפיון</span>
+  <label for="as-role">צפייה בתור:
+    <select id="as-role">
+      <option value="owner">בעלת העסק</option>
+      <option value="rep1">נציגה: נווה אורה (פעיל)</option>
+      <option value="rep3">נציגה: אור החיים (בניסיון)</option>
+      <option value="rep4">נציגה: מעיין (המנוי הסתיים)</option>
+      <option value="stranger">מייל שלא רשום</option>
+    </select>
+  </label>
+  <label for="as-screen">מסך:
+    <select id="as-screen"></select>
+  </label>
+  <span class="note">נתונים בדויים. שינויים נשמרים רק עד רענון הדף.</span>
+</div>
+
+<div id="scr-home">
+<section class="hero" id="top">
+  <div class="floor" aria-hidden="true"></div>
+  <div class="stage">
+    <div class="tv" id="tv">
+      <div class="bezel">
+        <div class="glass">
+          <div class="light" aria-hidden="true"></div>
+          <div class="bar">
+            <p class="week"><small>השבוע על המסכים</small><b>פרשת ויצא</b></p>
+            <nav aria-label="ראשי">
+              <a class="in" href="#top">בהפסקה</a>
+              <a href="#how">איך זה עובד</a>
+              <a href="#why">למה אנחנו</a>
+              <a href="#contact">יצירת קשר</a>
+            </nav>
+          </div>
+          <div class="mid">
+            <div class="logo-wrap"><img src="brand/logo-transparent.png?v=3" alt="פרשה בהפסקה"></div>
+            <h1>פרשת השבוע,<br>על המסכים <em data-t="בהפסקה">בהפסקה</em></h1>
+            <a class="play" href="#"><i aria-hidden="true"><b></b></i><span>לצפייה בסרטון לדוגמה<span class="sub">שלוש דקות, פרשת ויצא</span></span></a>
+          </div>
+          <div class="foot">
+            <span class="t">1:12</span><span class="prog" aria-hidden="true"></span><span class="t">3:05</span>
+            <a class="login" href="#login">כניסה למערכת</a>
+          </div>
+        </div>
+        <div class="chin" aria-hidden="true">
+          <span class="keys"><span>⏻</span><span>+</span><span>−</span><span>≡</span></span>
+          <span class="brand">פרשה בהפסקה</span>
+          <span class="led"></span>
+        </div>
+      </div>
+    </div>
+    <div class="girl-spot"><img id="girl" src="brand/girl/reading.png?v=2" alt=""></div>
+    <div class="girl-spot left"><img src="brand/girl/proud.png?v=2" alt=""></div>
+  </div>
+  <a class="cue" href="#how">גלילה למטה</a>
+</section>
+
+<main>
+<section class="sec soft how" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="how-h">איך זה עובד?</h2>
+      <p>שלושה צעדים פשוטים, והשאר קורה מעצמו.</p>
+    </div>
+    <div class="how-row">
+    <div class="steps">
+      <div class="step glass-card"><span class="lq" aria-hidden="true">1</span><h3>הצטרפות</h3><p>בית הספר מקבל מנוי, והנציגה נכנסת עם חשבון גוגל.</p></div>
+      <div class="step glass-card"><span class="lq" aria-hidden="true">2</span><h3>מייל בתחילת השבוע</h3><p>ביום ראשון בבוקר מגיע קישור לתוכן של השבוע.</p></div>
+      <div class="step glass-card"><span class="lq" aria-hidden="true">3</span><h3>הקרנה בהפסקה</h3><p>לחיצה אחת, ושם בית הספר מופיע בפינה.</p></div>
+    </div>
+    <span class="doll"><img src="brand/girl/thinking.png?v=5" alt=""></span>
+    </div>
+  </div>
+</section>
+
+<section class="sec plain" id="why" aria-labelledby="why-h">
+  <div class="wrap benefits">
+    <div>
+      <div class="sec-head"><h2 id="why-h">למה מנהלות בוחרות בנו</h2></div>
+      <ul>
+        <li><span class="lq" aria-hidden="true">✓</span><span><b>תוכן מקורי בכל שבוע</b>, מותאם לבנות ולרוח בית הספר.</span></li>
+        <li><span class="lq" aria-hidden="true">✓</span><span><b>מגיע מוכן</b>: אף אחת לא מחפשת, מורידה או ממירה קבצים.</span></li>
+        <li><span class="lq" aria-hidden="true">✓</span><span><b>מוגן</b>: התוכן מוקרן רק מהאתר, ולא מסתובב בקבצים.</span></li>
+        <li><span class="lq" aria-hidden="true">✓</span><span><b>גם לראש חודש ולמועדים</b>, כשיש.</span></li>
+      </ul>
+    </div>
+    <figure class="quote">
+      <span class="doll" style="--lx:-8px"><img src="brand/girl/cheering.png?v=2" alt=""></span>
+      <blockquote>"התלמידות מחכות להפסקה של יום ראשון. מאז שהתחלנו, הפרשה מדוברת במסדרונות כל השבוע."</blockquote>
+      <cite>מנהלת בית ספר לבנות (המלצה בדויה)</cite>
+    </figure>
+  </div>
+</section>
+
+<section class="sec soft" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact">
+    <div class="contact-side">
+      <h2 id="contact-h">נשמח להכיר</h2>
+      <p>לשאלות ולפרטים נוספים:</p>
+      <a class="mail" href="mailto:shalom@parasha-bahafsaka.co.il"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>shalom@parasha-bahafsaka.co.il</a>
+      <span class="doll"><img src="brand/girl/notebook.png?v=1" alt=""></span>
+    </div>
+    <form id="lead" class="lead-form glass-card" novalidate>
+      <div class="form-head"><h3>הרשמת בית הספר</h3><span>יש למלא את כל השדות</span></div>
+      <div class="fields">
+        <label class="f" for="f-name">שם מלא<input id="f-name" name="fullname" autocomplete="name" required></label>
+        <label class="f" for="f-school">שם בית הספר<input id="f-school" name="school" autocomplete="organization" required></label>
+        <label class="f" for="f-phone">טלפון<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></label>
+        <label class="f" for="f-email">מייל<input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required></label>
+      </div>
+      <div class="form-foot">
+        <button class="send" type="submit">שליחת ההרשמה</button>
+        <p class="small">באפיון: הפנייה מופיעה במסך "פניות" עד רענון.</p>
+      </div>
+      <p class="thanks" id="thanks" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>פרשה בהפסקה · תוכן בדוי לדוגמה</span>
+    <a href="#">הצהרת נגישות</a>
+  </div>
+</footer>
+</div><!-- /scr-home -->
+
+<!-- login -->
+<div id="scr-login" class="s-login" hidden>
+  <div class="glass-card">
+    <img src="brand/logo-transparent.png?v=3" alt="פרשה בהפסקה">
+    <h1 class="s-h1" tabindex="-1">כניסה למערכת</h1>
+    <p>הכניסה עם חשבון גוגל. נכנסים רק מיילים שרשומים אצלנו: של בעלת העסק, ושל נציגות בבתי ספר עם מנוי.</p>
+    <button class="s-google" type="button" id="google-btn">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+      כניסה עם גוגל
+    </button>
+    <p class="as" id="login-as"></p>
+    <a class="s-btn link" href="#home">חזרה לדף הבית</a>
+  </div>
+</div>
+
+<!-- the system: one shell, every screen is drawn into #view -->
+<div id="scr-app" class="s-app" hidden>
+  <div id="chrome"></div>
+  <main id="view" class="s-main"></main>
+</div>
+
+<!-- projection: the whole screen -->
+<div id="scr-play" class="s-proj" role="region" aria-label="הקרנה" hidden></div>
+
+<dialog id="dlg" class="s-dlg"></dialog>
+<div id="toast" class="s-toast" role="status" hidden></div>
+
+<script>
+// home page form (as in home.html). In the spec, a sent form becomes a new lead in "פניות".
+const form=document.getElementById('lead'),thanks=document.getElementById('thanks');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const req=[...form.querySelectorAll('[required]')];
+  req.forEach(i=>i.removeAttribute('aria-invalid'));
+  const missing=req.filter(i=>!i.value.trim());
+  thanks.hidden=false;
+  if(missing.length){
+    missing.forEach(i=>i.setAttribute('aria-invalid','true'));
+    thanks.textContent='חסר: '+missing.map(i=>form.querySelector('label[for="'+i.id+'"]').textContent).join(', ')+'.';
+    missing[0].focus();return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim())){
+    form.email.setAttribute('aria-invalid','true');
+    thanks.textContent='כתובת המייל לא נראית תקינה.';
+    form.email.focus();return;
+  }
+  addLead({name:form.fullname.value.trim(),school:form.school.value.trim(),phone:form.phone.value.trim(),email:form.email.value.trim(),msg:''});
+  thanks.textContent='תודה רבה! ההרשמה התקבלה, וניצור קשר בהקדם להשלמת הפרטים.';
+  form.reset();
+});
+</script>
+
+<script>
+/* ============================================================
+   THE SPEC: dummy data in one place, a hash router, and the screens.
+   Nothing is saved: a refresh brings everything back.
+   ============================================================ */
+
+// ---------- dummy data (from system-plan.md, step 5) ----------
+const D=(y,m,d)=>new Date(y,m-1,d);
+const TODAY=D(2026,11,29);                       // the spec pretends today is Sunday 29.11.2026
+const PHONE='050-0000000', MAIL='shalom@parasha-bahafsaka.co.il', OWNER='owner@parasha.example';
+const BOOKS=['בראשית','שמות','ויקרא','במדבר','דברים'];
+const PARASHOT=[
+  'בראשית','נח','לך לך','וירא','חיי שרה','תולדות','ויצא','וישלח','וישב','מקץ','ויגש','ויחי',
+  'שמות','וארא','בא','בשלח','יתרו','משפטים','תרומה','תצוה','כי תשא','ויקהל','פקודי',
+  'ויקרא','צו','שמיני','תזריע','מצורע','אחרי מות','קדושים','אמור','בהר','בחוקותי',
+  'במדבר','נשא','בהעלותך','שלח','קרח','חוקת','בלק','פינחס','מטות','מסעי',
+  'דברים','ואתחנן','עקב','ראה','שופטים','כי תצא','כי תבוא','נצבים','וילך','האזינו','וזאת הברכה'
+].map((name,i)=>({name,book:i<12?0:i<23?1:i<33?2:i<43?3:4}));
+
+// the calendar: this year Bereshit is read on 10.10.2026, then one parasha a week.
+// The real system will compute this from the Hebrew calendar; the spec knows the first 13 weeks.
+const shabbatOf=i=>D(2026,10,10+7*i);
+const weekOf=date=>{for(let i=0;i<13;i++) if(shabbatOf(i)>=date) return i; return null};
+const THIS=weekOf(TODAY);                        // 8 = וישב
+
+const FIRST={0:['video','שבעת ימי הבריאה, אנימציה','3:05'],1:['video','התיבה והקשת בענן','2:40'],2:['image','לך לך: המסע של אברהם'],
+  3:['video','הכנסת אורחים באוהל אברהם','3:20'],4:['video','רבקה ליד הבאר: חסד בלי שמבקשים','2:55'],5:['image','יעקב ועשו: שתי דרכים'],
+  6:['video','הסולם והמלאכים','3:05'],7:['video','יעקב נפגש עם עשו','3:10'],8:['video','יוסף והכתונת','3:00']};
+const MISSING=new Set([9,19,28,41]);             // מקץ (next week!), תצוה, אחרי מות, מטות
+let contents=PARASHOT.map((p,i)=>{
+  if(MISSING.has(i)) return null;
+  const f=FIRST[i]||(i%4===2?['image','תמונה לפרשת '+p.name]:['video','סרטון לפרשת '+p.name,'3:00']);
+  return {type:f[0],desc:f[1],len:f[2]||'',date:D(2026,8,25),prev:null};
+});
+contents[6]={type:'video',desc:'הסולם והמלאכים',len:'3:05',date:D(2026,11,15),prev:{type:'video',desc:'הסולם, גרסה ראשונה',len:'2:30',date:D(2026,8,25)}};
+
+let schools=[
+  {id:1,name:'בית ספר נווה אורה',city:'ירושלים',contact:'רחל כהן',phone:'052-0000101',emails:['rachel@neve-ora.example','office@neve-ora.example'],start:D(2026,9,1),end:D(2027,8,31),trial:false,notes:'מקרינים בשני מסדרונות.'},
+  {id:2,name:'סמינר בית שרה',city:'בני ברק',contact:'מרים לוי',phone:'052-0000102',emails:['miriam@beit-sara.example'],start:D(2026,9,1),end:D(2027,8,31),trial:false,notes:''},
+  {id:3,name:'תלמוד תורה לבנות אור החיים',city:'אלעד',contact:'חנה פרידמן',phone:'052-0000103',emails:['hana@or-hachaim.example'],start:D(2026,11,1),end:D(2026,11,30),trial:true,notes:'חודש ניסיון. לחזור אליה לפני הסיום.'},
+  {id:4,name:'בית ספר מעיין',city:'בית שמש',contact:'שרה גולד',phone:'052-0000104',emails:['sara@maayan.example'],start:D(2025,9,1),end:D(2026,8,31),trial:false,notes:''},
+  {id:5,name:'סמינר אמונה',city:'מודיעין עילית',contact:'לאה שטרן',phone:'052-0000105',emails:['lea@emuna.example'],start:D(2026,9,1),end:D(2027,8,31),trial:false,notes:''}
+];
+let nextSchool=6;
+
+let leads=[
+  {id:1,name:'מירב אדלר',school:'בית ספר בית יעקב רמות',phone:'050-0000201',email:'merav@example.com',msg:'נשמח לשמוע על המחיר לשנה הבאה.',date:D(2026,11,27),status:'new'},
+  {id:2,name:'יהודית ברגר',school:'סמינר הדסה',phone:'050-0000202',email:'yehudit@example.com',msg:'אפשר לראות סרטון מלא לפני שמחליטים?',date:D(2026,11,24),status:'new'},
+  {id:3,name:'אסתר קליין',school:'בית ספר זכרון מאיר',phone:'050-0000203',email:'esther@example.com',msg:'',date:D(2026,11,20),status:'back'},
+  {id:4,name:'נחמה רוזן',school:'בית ספר אהבת חסד',phone:'050-0000204',email:'nechama@example.com',msg:'כרגע לא מתאים לנו, אולי בשנה הבאה.',date:D(2026,11,10),status:'closed'}
+];
+let nextLead=5;
+
+// who is looking (the spec strip). A school rep is found by her email, like the real login will.
+const ROLES={owner:{owner:true,email:OWNER},rep1:{email:'rachel@neve-ora.example'},rep3:{email:'hana@or-hachaim.example'},rep4:{email:'sara@maayan.example'},stranger:{email:'someone@gmail.example'}};
+let role=new URLSearchParams(location.search).get('as');if(!ROLES[role]) role='owner';   // ?as=rep1 opens the spec as that role
+
+// ---------- helpers ----------
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>d?`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`:'';
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fromIso=s=>{const [y,m,d]=s.split('-').map(Number);return D(y,m,d)};
+const DAY=864e5;
+const status=s=>s.end<TODAY?'end':s.trial?'trial':'ok';
+const valid=s=>status(s)!=='end';
+const soon=s=>valid(s)&&(s.end-TODAY)/DAY<=31;
+const STATUS={ok:'פעיל',trial:'בניסיון',end:'הסתיים'};
+const LEAD={new:'חדשה',back:'חזרתי',closed:'נסגרה'};
+const LEADC={new:'new',back:'back',closed:'done'};
+const schoolBadges=s=>`<span class="s-badge ${status(s)}">${STATUS[status(s)]}</span>${soon(s)?'<span class="s-badge soon">מסתיים בקרוב</span>':''}`;
+const user=()=>{const r=ROLES[role];if(r.owner) return {kind:'owner',email:r.email};
+  const s=schools.find(x=>x.emails.includes(r.email));return s?{kind:'rep',email:r.email,school:s}:{kind:'stranger',email:r.email}};
+const landing=u=>u.kind==='owner'?'contents':u.kind==='rep'?'weekly':'no-access';
+const kind=c=>c.type==='image'?'תמונה':'סרטון';
+const ICON={
+  film:'<path d="M3 4h18v16H3zM7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+  school:'<path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5"/>',
+  inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  out:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l-5-5 5-5M5 12h12"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  up:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/>',
+  cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>'
+};
+const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+const poster=(i,big)=>{const c=contents[i],p=PARASHOT[i],xy=`--x:${20+(i*37)%60}%;--y:${25+(i*23)%45}%`;
+  if(!c) return `<div class="s-poster none" style="${xy}" role="img" aria-label="פרשת ${esc(p.name)}: חסר תוכן"><small>פרשת ${esc(p.name)}</small><b>חסר תוכן</b></div>`;
+  return `<div class="s-poster ${c.type==='image'?'img':''}" style="${xy}" role="img" aria-label="תצוגה מקדימה: פרשת ${esc(p.name)}, ${kind(c)}"><small>פרשת השבוע</small><b>${esc(p.name)}</b>${big?'':`<span class="kind">${c.type==='image'?'תמונה':esc(c.len||'סרטון')}</span>`}</div>`};
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200)}
+window.addLead=l=>{leads.unshift({id:nextLead++,date:TODAY,status:'new',...l})};
+
+// ---------- the screens list (also fills the spec strip) ----------
+const SCREENS=[
+  ['home','דף הבית'],['login','כניסה'],['weekly','התוכן של השבוע'],['play','הקרנה'],['expired','המנוי הסתיים'],['no-access','אין לך גישה'],
+  ['contents','תכנים'],['schools','בתי ספר'],['school','כרטיס בית ספר'],['leads','פניות']];
+const TITLE=Object.fromEntries(SCREENS);
+const OWNER_ONLY=['contents','schools','school','leads'];
+const HOME_ANCHORS=['top','how','why','contact'];
+const pick=$('#as-screen');$('#as-role').value=role;
+function fillPick(cur){
+  pick.innerHTML=SCREENS.map(([k,t])=>{const v=k==='school'?'school/'+(schools[0]?.id||1):k==='play'?'play/'+THIS:k;
+    return `<option value="${v}" ${k===cur?'selected':''}>${t}</option>`}).join('');
+}
+pick.addEventListener('change',()=>{if(pick.value.startsWith('play')) goFullscreen();location.hash=pick.value});
+$('#as-role').addEventListener('change',e=>{
+  role=e.target.value;const cur=(location.hash.slice(1)||'home').split('/')[0];
+  if(cur==='home'||cur==='login'||HOME_ANCHORS.includes(cur)){route();return}
+  const to=landing(user());
+  if(location.hash==='#'+to) route(); else location.hash=to;
+  toast('צפייה בתור: '+e.target.selectedOptions[0].text);
+});
+
+// ---------- router ----------
+let firstRoute=true;
+function show(which){
+  ['home','login','app'].forEach(k=>$('#scr-'+k).hidden=k!==which);
+  if(which!=='play') stopPlay();
+}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1))||'home';
+  if(HOME_ANCHORS.includes(h)){show('home');fillPick('home');document.getElementById(h)?.scrollIntoView();return}
+  let [name,arg]=h.split('/');
+  if(!TITLE[name]) name='home';
+  fillPick(name);
+  document.title=`${TITLE[name]} · אפיון · פרשה בהפסקה`;
+  if(name==='home'){show('home');if(!firstRoute) scrollTo(0,0);firstRoute=false;return}
+  if(name==='login'){show('login');$('#login-as').textContent=`באפיון נכנסים בתור מה שנבחר ב"צפייה בתור". עכשיו: ${$('#as-role').selectedOptions[0].text} (${ROLES[role].email}).`;focusH1('#scr-login');return}
+
+  const u=user();
+  if((name==='weekly'||name==='play')&&u.kind==='stranger') return location.replace('#no-access');
+  if((name==='weekly'||name==='play')&&u.kind==='rep'&&!valid(u.school)) return location.replace('#expired');
+  if(name==='expired'&&u.kind==='rep'&&valid(u.school)) return location.replace('#weekly');
+  if(name==='play') return renderPlay(u,arg);
+
+  show('app');
+  const app=$('#scr-app');
+  const ownerShell=u.kind==='owner';
+  app.classList.toggle('rep',!ownerShell);
+  $('#chrome').innerHTML=ownerShell?sideNav(name):topBar(u);
+  let html;
+  if(OWNER_ONLY.includes(name)&&u.kind!=='owner') html=denied(u);
+  else html={weekly:viewWeekly,expired:viewExpired,'no-access':viewNoAccess,contents:viewContents,schools:viewSchools,school:viewSchool,leads:viewLeads}[name](u,arg);
+  $('#view').innerHTML=`<div class="s-inner">${html}</div>`;
+  if($('#c-list')) drawContents();
+  if($('#s-list')) drawSchools();
+  if(!firstRoute){scrollTo(0,0);focusH1('#view')}
+  firstRoute=false;
+}
+function focusH1(scope){const h=document.querySelector(scope+' h1');if(h&&!firstRoute){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
+addEventListener('hashchange',route);
+
+// ---------- the shells ----------
+function sideNav(cur){
+  const n=leads.filter(l=>l.status==='new').length;
+  const a=(k,label,icon,extra='')=>`<a href="#${k}" ${cur===k||(k==='schools'&&cur==='school')?'aria-current="page"':''}>${ic(icon)}<span>${label}</span>${extra}</a>`;
+  return `<aside class="s-side" aria-label="תפריט המערכת">
+    <a class="s-logo" href="#contents"><img src="brand/logo-transparent.png?v=3" alt="פרשה בהפסקה: לתכנים"></a>
+    <nav class="s-nav" aria-label="ראשי">
+      ${a('contents','תכנים','film')}
+      ${a('schools','בתי ספר','school')}
+      ${a('leads','פניות','inbox',n?`<span class="count" aria-label="${n} חדשות">${n}</span>`:'')}
+      <hr>
+      ${a('weekly','תצוגה מקדימה','eye')}
+    </nav>
+    <div class="s-who"><span>מחוברת בתור <b>${esc(OWNER)}</b></span><button class="s-btn small" data-act="logout">${ic('out')}יציאה</button></div>
+  </aside>`;
+}
+function topBar(u){
+  return `<header class="s-top">
+    <a class="s-logo" href="#weekly"><img src="brand/logo-transparent.png?v=3" alt="פרשה בהפסקה: לתוכן של השבוע"></a>
+    ${u.school?`<div class="s-school"><small>מקרינות עבור</small><b>${esc(u.school.name)}</b></div>`:''}
+    <div class="s-user"><span dir="ltr">${esc(u.email)}</span><button class="s-btn small" data-act="logout">${ic('out')}יציאה</button></div>
+  </header>`;
+}
+function denied(u){
+  return `<div class="s-stop glass-card"><span class="lq" aria-hidden="true">!</span><h1 class="s-h1">המסך הזה רק לבעלת העסק</h1>
+    <p>מכאן אפשר לחזור למסך שלך.</p><a class="s-btn primary" href="#${landing(u)}">למסך שלי</a></div>`;
+}
+
+// ---------- school screens ----------
+function viewWeekly(u){
+  const preview=u.kind==='owner',s=u.school,p=PARASHOT[THIS],c=contents[THIS];
+  const past=[];for(let i=THIS-1;i>=0;i--) if(contents[i]&&(preview||shabbatOf(i)>=s.start)) past.push(i);
+  return `${preview?`<div class="s-banner">${ic('eye')}<span><b>תצוגה מקדימה:</b> כך נראה המסך אצל בית ספר עם מנוי בתוקף.</span></div>`:''}
+  <div class="s-head"><div><h1 class="s-h1">התוכן של השבוע</h1><p>שבוע פרשת ${esc(p.name)} · שבת ${fmt(shabbatOf(THIS))}</p></div>
+    ${s&&soon(s)?`<span class="s-badge soon">המנוי מסתיים ב־${fmt(s.end)}</span>`:''}</div>
+  ${c?`<section class="s-week glass-card" aria-label="התוכן של השבוע">
+      ${poster(THIS,true)}
+      <div><span class="eyebrow">השבוע על המסכים</span><h2>פרשת ${esc(p.name)}</h2>
+        <p>${esc(c.desc)} · ${c.type==='image'?'תמונה':'סרטון, '+esc(c.len)+' דקות'}</p>
+        <button class="s-projbtn" data-act="play" data-i="${THIS}"><i aria-hidden="true"><b></b></i><span>הקרנה<span class="sub">מסך מלא, וחוזר על עצמו עד שעוצרים</span></span></button>
+      </div></section>`
+    :`<div class="glass-card s-empty">התוכן של פרשת ${esc(p.name)} יעלה בקרוב.</div>`}
+  <h2 class="s-sub">מהשבועות הקודמים</h2>
+  ${past.length?`<div class="s-grid">${past.map(i=>`<div class="s-tile glass-card">${poster(i)}<div class="row"><div><b>${esc(PARASHOT[i].name)}</b><div class="when">שבת ${fmt(shabbatOf(i))}</div></div>
+      <button class="s-btn small" data-act="play" data-i="${i}" aria-label="הקרנה: פרשת ${esc(PARASHOT[i].name)}">הקרנה</button></div></div>`).join('')}</div>`
+    :`<div class="glass-card s-empty">עוד אין תכנים קודמים בתקופת המנוי.</div>`}`;
+}
+function viewExpired(u){
+  const s=u.school||schools.find(x=>!valid(x));
+  return `${u.kind==='owner'?`<div class="s-banner">${ic('eye')}<span><b>תצוגה מקדימה:</b> כך רואה נציגה של בית ספר שהמנוי שלו הסתיים.</span></div>`:''}
+  <div class="s-stop glass-card"><span class="lq" aria-hidden="true">!</span><h1 class="s-h1">המנוי הסתיים</h1>
+    <p>${s?`המנוי של ${esc(s.name)} הסתיים ב־${fmt(s.end)}. `:''}לכן התוכן לא מוצג, ולא נשלח מייל שבועי.</p>
+    <p>לחידוש המנוי אפשר לפנות אלינו:</p>
+    <div class="contact"><a class="s-btn" href="tel:${PHONE}">${PHONE}</a><a class="s-btn" href="mailto:${MAIL}">${MAIL}</a></div></div>`;
+}
+function viewNoAccess(u){
+  return `${u.kind==='owner'?`<div class="s-banner">${ic('eye')}<span><b>תצוגה מקדימה:</b> כך רואה מי שנכנסה עם מייל שלא רשום.</span></div>`:''}
+  <div class="s-stop glass-card"><span class="lq" aria-hidden="true">!</span><h1 class="s-h1">אין לך גישה</h1>
+    <p>המייל <bdi dir="ltr">${esc(u.kind==='owner'?'someone@gmail.example':u.email)}</bdi> לא רשום באף בית ספר.</p>
+    <p>לפרטים: <a href="tel:${PHONE}" dir="ltr">${PHONE}</a></p>
+    <a class="s-btn" href="#login">כניסה עם מייל אחר</a></div>`;
+}
+
+// projection
+let playT,idleT,playState;
+function goFullscreen(){const el=document.documentElement;if(!document.fullscreenElement&&el.requestFullscreen) el.requestFullscreen().catch(()=>{})}
+function renderPlay(u,arg){
+  let i=Number(arg);if(!(i>=0&&i<=THIS)||!contents[i]) i=THIS;
+  if(u.kind==='rep'&&i<THIS&&shabbatOf(i)<u.school.start) i=THIS;
+  const c=contents[i],p=PARASHOT[i];
+  if(!c){location.replace('#weekly');return}
+  ['home','login','app'].forEach(k=>$('#scr-'+k).hidden=true);
+  const el=$('#scr-play'),video=c.type==='video';
+  el.hidden=false;
+  el.innerHTML=`<div class="s-poster ${video?'':'img'}" style="--x:${20+(i*37)%60}%;--y:${25+(i*23)%45}%" role="img" aria-label="${kind(c)}: פרשת ${esc(p.name)}, ${esc(c.desc)}">
+      <small>פרשת השבוע</small><b>${esc(p.name)}</b><p>${esc(c.desc)}</p></div>
+    <div class="tag">${esc(u.school?.name||'תצוגה מקדימה')}</div>
+    ${video?'<div class="pbar" aria-hidden="true"><i></i></div>':''}
+    <div class="s-ctrl" role="toolbar" aria-label="שליטה בהקרנה">
+      <span class="state" id="p-state">${video?'':'תמונה: מוצגת עד שעוצרים'}</span>
+      ${video?`<button class="s-btn small" data-p="loop" aria-pressed="true">חזרה ללא הפסקה</button><button class="s-btn small" data-p="again">לנגן שוב</button>`:''}
+      <button class="s-btn small" data-p="fs">${document.fullscreenElement?'יציאה ממסך מלא':'מסך מלא'}</button>
+      <button class="s-btn small" data-p="close">סיום ההקרנה</button>
+    </div>`;
+  clearInterval(playT);
+  if(video){
+    const total=c.len.split(':').reduce((m,s)=>m*60+Number(s),0)||180, DEMO=12000;   // the demo plays a whole round in 12 seconds
+    playState={t0:performance.now(),round:1,loop:true,done:false};
+    const clock=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+    playT=setInterval(()=>{
+      let pos=(performance.now()-playState.t0)/DEMO;
+      if(pos>=1){ if(playState.loop){playState.t0=performance.now();playState.round++;pos=0} else {pos=1;playState.done=true} }
+      el.querySelector('.pbar i').style.width=pos*100+'%';
+      $('#p-state').textContent=playState.done?'הסרטון נגמר':`${clock(pos*total)} / ${c.len} · ${playState.loop?'סבב '+playState.round:'בלי חזרה'}`;
+    },100);
+  }
+  nudge();
+}
+function stopPlay(){clearInterval(playT);const el=$('#scr-play');if(!el.hidden){el.hidden=true;el.innerHTML='';if(document.fullscreenElement) document.exitFullscreen().catch(()=>{})}}
+function closePlay(){location.hash='weekly'}
+function nudge(){const el=$('#scr-play');el.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>{if(!el.contains(document.activeElement)||document.activeElement===document.body) el.classList.add('idle')},2500)}
+$('#scr-play').addEventListener('mousemove',nudge);
+$('#scr-play').addEventListener('focusin',()=>{$('#scr-play').classList.remove('idle');clearTimeout(idleT)});
+$('#scr-play').addEventListener('click',e=>{
+  const b=e.target.closest('[data-p]');if(!b) return;
+  const k=b.dataset.p;
+  if(k==='loop'){playState.loop=!playState.loop;b.setAttribute('aria-pressed',playState.loop);if(playState.loop&&playState.done){playState.done=false;playState.t0=performance.now();playState.round=1}}
+  if(k==='again'){playState.t0=performance.now();playState.done=false;playState.round=1}
+  if(k==='fs'){if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); else goFullscreen()}
+  if(k==='close') closePlay();
+});
+document.addEventListener('fullscreenchange',()=>{const b=document.querySelector('[data-p="fs"]');if(b) b.textContent=document.fullscreenElement?'יציאה ממסך מלא':'מסך מלא'});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#scr-play').hidden&&!document.fullscreenElement) closePlay()});
+
+// ---------- owner: contents ----------
+let cq='',cbook='all';
+function viewContents(){
+  const nx=THIS+1,have=contents.filter(Boolean).length;
+  const card=(i,lbl)=>{const c=contents[i],p=PARASHOT[i];return `<div class="glass-card">${poster(i)}<div>
+      <div class="lbl">${lbl} · שבת ${fmt(shabbatOf(i))}</div><h2>פרשת ${esc(p.name)}</h2>
+      <div class="meta">${c?`<span class="s-badge has">יש תוכן</span>${esc(c.desc)}`:'<span class="s-badge missing">חסר תוכן</span>'}</div>
+      <button class="s-btn small ${c?'':'primary'}" data-act="upload" data-i="${i}">${ic('up')}${c?'החלפה':'העלאת תוכן'}</button></div></div>`};
+  return `<div class="s-head"><div><h1 class="s-h1">תכנים</h1><p>${have} מתוך ${PARASHOT.length} פרשות עם תוכן. המערכת בוחרת לבד את התוכן של כל שבוע.</p></div>
+    <div class="s-actions"><button class="s-btn" data-act="bulk-book">החלפת חומש שלם</button><button class="s-btn" data-act="bulk-all">החלפת כל התכנים</button></div></div>
+  ${contents[nx]?'':`<div class="s-banner">${ic('cal')}<span>לפרשת <b>${esc(PARASHOT[nx].name)}</b>, בשבוע הבא, עוד אין תוכן. כמה ימים לפני תגיע גם תזכורת במייל.</span></div>`}
+  <div class="s-now">${card(THIS,'השבוע')}${card(nx,'השבוע הבא')}</div>
+  <div class="s-tools">
+    <label class="s-field" for="c-q">חיפוש פרשה<input id="c-q" type="search" value="${esc(cq)}" placeholder="למשל: וישב" autocomplete="off"></label>
+    <fieldset class="s-chips"><legend>סינון לפי חומש</legend>
+      ${[['all','הכל'],...BOOKS.map((b,i)=>[String(i),b])].map(([v,t])=>`<button type="button" data-act="chip" data-v="${v}" aria-pressed="${cbook===v}">${t}</button>`).join('')}
+    </fieldset>
+  </div>
+  <div id="c-list"></div>`;
+}
+function drawContents(){
+  const q=cq.trim();let out='';
+  BOOKS.forEach((b,bi)=>{
+    if(cbook!=='all'&&cbook!==String(bi)) return;
+    const rows=PARASHOT.map((p,i)=>({p,i})).filter(({p})=>p.book===bi&&(!q||p.name.includes(q)));
+    if(!rows.length) return;
+    const miss=rows.filter(r=>!contents[r.i]).length;
+    out+=`<section class="s-book glass-card" aria-label="חומש ${b}"><h2>חומש ${b}<span>${miss?miss+' חסרים':'הכל מוכן'}</span></h2>
+      ${rows.map(({p,i})=>{const c=contents[i];return `<div class="s-row ${i===THIS?'this':''}">${poster(i)}
+        <div><h3>${esc(p.name)} ${i===THIS?'<span class="s-badge soon">השבוע</span>':''}</h3>
+          <div class="d">${c?`${esc(c.desc)} · ${kind(c)}${c.len?' '+esc(c.len):''} · הועלה ${fmt(c.date)}${c.prev?` <span class="prev">(יש גרסה קודמת מ־${fmt(c.prev.date)})</span>`:''}`:'עוד לא הועלה תוכן'}</div></div>
+        ${c?'<span class="s-badge has">יש תוכן</span>':'<span class="s-badge missing">חסר תוכן</span>'}
+        <div class="btns">${c?.prev?`<button class="s-btn small" data-act="restore" data-i="${i}" aria-label="חזרה לתוכן הקודם של פרשת ${esc(p.name)}">חזרה לקודם</button>`:''}
+          <button class="s-btn small ${c?'':'primary'}" data-act="upload" data-i="${i}" aria-label="${c?'החלפת':'העלאת'} תוכן לפרשת ${esc(p.name)}">${ic('up')}${c?'החלפה':'העלאה'}</button></div>
+      </div>`}).join('')}</section>`;
+  });
+  $('#c-list').innerHTML=out||`<div class="glass-card s-empty">לא נמצאה פרשה בשם "${esc(q)}".</div>`;
+}
+function uploadDialog(i){
+  const c=contents[i],p=PARASHOT[i];
+  openDialog({title:`${c?'החלפת':'העלאת'} תוכן: פרשת ${p.name}`,ok:'שמירה',body:`
+    <fieldset class="s-radios"><legend>סוג התוכן</legend>
+      <label><input type="radio" name="type" value="video" ${c?.type!=='image'?'checked':''}>סרטון</label>
+      <label><input type="radio" name="type" value="image" ${c?.type==='image'?'checked':''}>תמונה</label></fieldset>
+    <label class="s-field" for="u-file">הקובץ<input id="u-file" name="file" type="file" accept="video/*,image/*"><small>באפיון הקובץ לא נשמר באמת.</small></label>
+    <label class="s-field" for="u-desc">תיאור קצר<input id="u-desc" name="desc" value="${esc(c?.desc||'')}" placeholder="למשל: יוסף והכתונת"></label>
+    ${c?'<p>הקישור לתוכן נשאר אותו קישור. התוכן הנוכחי נשמר כגרסה קודמת, ואפשר לחזור אליו.</p>':''}`,
+    onOk:f=>{
+      if(!f.file.files.length){f.file.setAttribute('aria-invalid','true');f.file.focus();return 'יש לבחור קובץ.'}
+      const type=f.type.value,desc=f.desc.value.trim()||f.file.files[0].name.replace(/\.[^.]+$/,'');
+      contents[i]={type,desc,len:type==='video'?'3:00':'',date:TODAY,prev:c?{type:c.type,desc:c.desc,len:c.len,date:c.date}:null};
+      route();toast(`התוכן של פרשת ${p.name} נשמר.`);
+    }});
+}
+function bulkDialog(all){
+  openDialog({title:all?'החלפת כל התכנים':'החלפת חומש שלם',ok:'החלפה',body:`
+    ${all?'<p>כל 54 הפרשות יקבלו תוכן חדש, למשל בתחילת שנה.</p>':`<label class="s-field" for="b-book">חומש<select id="b-book" name="book">${BOOKS.map((b,i)=>`<option value="${i}">${b}</option>`).join('')}</select></label>`}
+    <label class="s-field" for="b-files">הקבצים<input id="b-files" name="files" type="file" accept="video/*,image/*" multiple><small>כל קובץ מותאם לפרשה לפי השם שלו, למשל "וישב.mp4".</small></label>
+    <p>התכנים הנוכחיים נשמרים כגרסה קודמת. באפיון כל הפרשות שנבחרו מקבלות תוכן חדש.</p>`,
+    onOk:f=>{
+      if(!f.files.files.length){f.files.setAttribute('aria-invalid','true');f.files.focus();return 'יש לבחור לפחות קובץ אחד.'}
+      const bi=all?null:Number(f.book.value);let n=0;
+      PARASHOT.forEach((p,i)=>{if(all||p.book===bi){const c=contents[i];n++;
+        contents[i]={type:c?.type||'video',desc:'תוכן חדש לפרשת '+p.name,len:(c?.type||'video')==='video'?'3:00':'',date:TODAY,prev:c?{type:c.type,desc:c.desc,len:c.len,date:c.date}:null}}});
+      route();toast(all?`כל ${n} הפרשות קיבלו תוכן חדש.`:`${n} הפרשות בחומש ${BOOKS[bi]} קיבלו תוכן חדש.`);
+    }});
+}
+function restoreDialog(i){
+  const c=contents[i],p=PARASHOT[i];
+  openDialog({title:`חזרה לתוכן הקודם של פרשת ${p.name}?`,ok:'חזרה לקודם',body:`<p>יחזור: "${esc(c.prev.desc)}" (מ־${fmt(c.prev.date)}). התוכן הנוכחי יישמר כגרסה קודמת.</p>`,
+    onOk:()=>{contents[i]={...c.prev,prev:{type:c.type,desc:c.desc,len:c.len,date:c.date}};route();toast(`פרשת ${p.name} חזרה לתוכן הקודם.`)}});
+}
+
+// ---------- owner: schools ----------
+let sq='';
+function viewSchools(){
+  const ok=schools.filter(valid).length;
+  return `<div class="s-head"><div><h1 class="s-h1">בתי ספר</h1><p>${schools.length} בתי ספר · ${ok} עם מנוי בתוקף</p></div>
+    <button class="s-btn primary" data-act="add-school">${ic('plus')}הוספת בית ספר</button></div>
+  <div class="s-tools"><label class="s-field" for="s-q">חיפוש<input id="s-q" type="search" value="${esc(sq)}" placeholder="שם, עיר או איש קשר" autocomplete="off"></label></div>
+  <div class="glass-card" id="s-list"></div>`;
+}
+function drawSchools(){
+  const q=sq.trim();
+  const list=schools.filter(s=>!q||[s.name,s.city,s.contact].some(v=>v.includes(q))).sort((a,b)=>(valid(b)-valid(a))||(a.end-b.end));
+  $('#s-list').innerHTML=list.length?`<table class="s-table"><caption class="s-sr">רשימת בתי הספר</caption>
+    <thead><tr><th scope="col">בית הספר</th><th scope="col">איש קשר</th><th scope="col">סיום המנוי</th><th scope="col">מצב</th></tr></thead>
+    <tbody>${list.map(s=>`<tr data-href="#school/${s.id}">
+      <td><a href="#school/${s.id}">${esc(s.name)}</a><span class="sub">${esc(s.city)}</span></td>
+      <td data-l="איש קשר">${esc(s.contact)}<span class="sub" dir="ltr" style="text-align:right">${esc(s.phone)}</span></td>
+      <td data-l="סיום המנוי">${fmt(s.end)}</td>
+      <td><div class="tags">${schoolBadges(s)}</div></td></tr>`).join('')}</tbody></table>`
+    :`<div class="s-empty">${q?`לא נמצא בית ספר עבור "${esc(q)}".`:'עוד אין בתי ספר. אפשר להוסיף את הראשון.'}</div>`;
+}
+function schoolDialog(s,fromLead){
+  const v=s||{name:fromLead?.school||'',city:'',contact:fromLead?.name||'',phone:fromLead?.phone||'',emails:fromLead?[fromLead.email]:[],start:TODAY,end:D(2027,8,31),trial:!!fromLead,notes:fromLead?.msg?'מהפנייה: '+fromLead.msg:''};
+  const fld=(id,label,val,extra='')=>`<label class="s-field" for="d-${id}">${label}<input id="d-${id}" name="${id}" value="${esc(val)}" ${extra}></label>`;
+  openDialog({title:s?'עריכת פרטים':fromLead?'הפיכת הפנייה לבית ספר':'הוספת בית ספר',ok:s?'שמירה':'הוספה',body:`
+    ${fld('name','שם בית הספר',v.name,'required')}
+    <div class="two">${fld('city','עיר',v.city,'required')}${fld('contact','איש קשר',v.contact,'required')}</div>
+    ${fld('phone','טלפון',v.phone,'required type="tel" dir="ltr"')}
+    ${s?'':`<label class="s-field" for="d-emails">מיילים מורשים לכניסה<textarea id="d-emails" name="emails" dir="ltr" required>${esc(v.emails.join('\n'))}</textarea><small>מייל אחד בכל שורה.</small></label>`}
+    <div class="two">${fld('start','תחילת המנוי',iso(v.start),'required type="date"')}${fld('end','סיום המנוי',iso(v.end),'required type="date"')}</div>
+    <label class="s-radios"><span><input type="checkbox" name="trial" ${v.trial?'checked':''}> תקופת ניסיון</span></label>
+    <label class="s-field" for="d-notes">הערות<textarea id="d-notes" name="notes">${esc(v.notes)}</textarea></label>`,
+    onOk:f=>{
+      const req=[...f.querySelectorAll('[required]')];req.forEach(x=>x.removeAttribute('aria-invalid'));
+      const miss=req.filter(x=>!x.value.trim());
+      if(miss.length){miss.forEach(x=>x.setAttribute('aria-invalid','true'));miss[0].focus();return 'חסר: '+miss.map(x=>x.closest('label').firstChild.textContent.trim()).join(', ')+'.'}
+      let emails=s?s.emails:f.emails.value.split(/[\s,]+/).map(x=>x.trim()).filter(Boolean);
+      const bad=emails.find(m=>!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m));
+      if(bad){f.emails.setAttribute('aria-invalid','true');f.emails.focus();return `המייל "${bad}" לא נראה תקין.`}
+      if(fromIso(f.end.value)<fromIso(f.start.value)){f.end.setAttribute('aria-invalid','true');f.end.focus();return 'תאריך הסיום לפני תאריך ההתחלה.'}
+      const data={name:f.name.value.trim(),city:f.city.value.trim(),contact:f.contact.value.trim(),phone:f.phone.value.trim(),start:fromIso(f.start.value),end:fromIso(f.end.value),trial:f.trial.checked,notes:f.notes.value.trim()};
+      if(s){Object.assign(s,data);route();toast('הפרטים נשמרו.');return}
+      const n={id:nextSchool++,emails,...data};schools.push(n);
+      if(fromLead){fromLead.status='closed';fromLead.schoolId=n.id}
+      location.hash='school/'+n.id;toast(`${n.name} נוסף לרשימה.`);
+    }});
+}
+
+// ---------- owner: a school card ----------
+function viewSchool(u,arg){
+  const s=schools.find(x=>x.id===Number(arg));
+  if(!s) return `<a class="s-back" href="#schools">→ כל בתי הספר</a><div class="s-stop glass-card"><h1 class="s-h1">בית הספר לא נמצא</h1><p>אולי הוא נמחק.</p><a class="s-btn" href="#schools">לרשימת בתי הספר</a></div>`;
+  return `<a class="s-back" href="#schools">→ כל בתי הספר</a>
+  <div class="s-head"><div><h1 class="s-h1">${esc(s.name)}</h1><div class="s-actions" style="margin-top:8px">${schoolBadges(s)}</div></div>
+    <div class="s-actions"><button class="s-btn" data-act="edit-school" data-id="${s.id}">${ic('edit')}עריכת פרטים</button><button class="s-btn primary" data-act="extend" data-id="${s.id}">${ic('cal')}הארכת מנוי</button></div></div>
+  <div class="s-card">
+    <section class="glass-card" aria-labelledby="det-h"><h2 id="det-h">פרטים</h2>
+      <dl class="s-dl"><dt>עיר</dt><dd>${esc(s.city)}</dd><dt>איש קשר</dt><dd>${esc(s.contact)}</dd><dt>טלפון</dt><dd><a href="tel:${esc(s.phone)}" dir="ltr">${esc(s.phone)}</a></dd>
+        <dt>תחילת המנוי</dt><dd>${fmt(s.start)}</dd><dt>סיום המנוי</dt><dd>${fmt(s.end)}${s.trial?' (ניסיון)':''}</dd><dt>הערות</dt><dd>${esc(s.notes)||'—'}</dd></dl>
+      <div class="s-zone"><p>מחיקה מוציאה את בית הספר מהרשימה, והמיילים שלו לא יוכלו להיכנס.</p><button class="s-btn danger" data-act="del-school" data-id="${s.id}">מחיקת בית הספר</button></div>
+    </section>
+    <section class="glass-card" aria-labelledby="mail-h"><h2 id="mail-h">מיילים מורשים לכניסה</h2>
+      ${s.emails.length?`<ul class="s-mails">${s.emails.map(m=>`<li><span>${esc(m)}</span><button class="s-x" data-act="rm-mail" data-id="${s.id}" data-m="${esc(m)}" aria-label="הסרת המייל ${esc(m)}">${ic('x')}</button></li>`).join('')}</ul>`
+        :'<p class="s-empty" style="padding:10px 0">אין מיילים. אף אחת לא יכולה להיכנס בשם בית הספר.</p>'}
+      <form class="s-add" data-form="add-mail" data-id="${s.id}" novalidate>
+        <label class="s-field" for="new-mail">מייל חדש<input id="new-mail" name="mail" type="email" dir="ltr" autocomplete="off"></label>
+        <button class="s-btn" type="submit">${ic('plus')}הוספה</button></form>
+      <p class="small" id="mail-err" role="alert" style="color:#ffb3d4;margin-top:8px"></p>
+    </section>
+  </div>`;
+}
+function extendDialog(s){
+  const n=new Date(s.end);n.setFullYear(n.getFullYear()+1);
+  openDialog({title:`הארכת מנוי: ${s.name}`,ok:'הארכה',body:`<p>המנוי מסתיים עכשיו ב־${fmt(s.end)}.</p>
+    <label class="s-field" for="e-end">סיום המנוי החדש<input id="e-end" name="end" type="date" value="${iso(n)}" required></label>
+    ${s.trial?'<label class="s-radios"><span><input type="checkbox" name="paid" checked> הניסיון הסתיים, וזה מנוי רגיל</span></label>':''}`,
+    onOk:f=>{const e=fromIso(f.end.value||'');if(!f.end.value||e<=s.end){f.end.setAttribute('aria-invalid','true');return 'התאריך החדש צריך להיות אחרי הסיום הנוכחי.'}
+      s.end=e;if(s.trial&&f.paid?.checked) s.trial=false;route();toast(`המנוי הוארך עד ${fmt(e)}.`)}});
+}
+function deleteDialog(s){
+  openDialog({title:`למחוק את ${s.name}?`,ok:'מחיקה',danger:true,body:`<p>בית הספר ייצא מהרשימה, ו־${s.emails.length} המיילים שלו לא יוכלו להיכנס יותר. באפיון אפשר לבטל ברענון הדף.</p>`,
+    onOk:()=>{schools=schools.filter(x=>x!==s);location.hash='schools';toast(`${s.name} נמחק.`)}});
+}
+
+// ---------- owner: leads ----------
+function viewLeads(){
+  const list=[...leads].sort((a,b)=>b.date-a.date||b.id-a.id),n=leads.filter(l=>l.status==='new').length;
+  return `<div class="s-head"><div><h1 class="s-h1">פניות</h1><p>מהטופס בדף הבית, מהחדשה לישנה. ${n?n+' חדשות.':'אין פניות חדשות.'}</p></div></div>
+  ${list.length?`<div class="s-leads">${list.map(l=>`<article class="s-lead glass-card ${l.status==='new'?'is-new':''}" aria-labelledby="l-${l.id}">
+    <div><h3 id="l-${l.id}">${esc(l.name)} <span class="s-badge ${LEADC[l.status]}">${LEAD[l.status]}</span></h3>
+      <div class="who"><span>${esc(l.school)}</span><a href="tel:${esc(l.phone)}">${esc(l.phone)}</a><a href="mailto:${esc(l.email)}">${esc(l.email)}</a><span>התקבלה ${fmt(l.date)}</span></div>
+      ${l.msg?`<blockquote>${esc(l.msg)}</blockquote>`:''}</div>
+    <div class="side"><label class="s-field" for="ls-${l.id}">מצב<select id="ls-${l.id}" data-lead="${l.id}">${Object.entries(LEAD).map(([k,t])=>`<option value="${k}" ${l.status===k?'selected':''}>${t}</option>`).join('')}</select></label>
+      ${l.schoolId&&schools.some(s=>s.id===l.schoolId)?`<a class="s-btn small" href="#school/${l.schoolId}">לכרטיס בית הספר</a>`:`<button class="s-btn small" data-act="convert" data-id="${l.id}">${ic('school')}הפיכה לבית ספר</button>`}</div>
+  </article>`).join('')}</div>`:'<div class="glass-card s-empty">עוד אין פניות.</div>'}`;
+}
+
+// ---------- dialog ----------
+const dlg=$('#dlg');
+function openDialog({title,body,ok,danger,onOk}){
+  dlg.innerHTML=`<form novalidate><h2 id="dlg-t">${esc(title)}</h2>${body}<p class="err" role="alert"></p>
+    <div class="foot-btns"><button class="s-btn ${danger?'danger':'primary'}" type="submit">${esc(ok)}</button><button class="s-btn" type="button" data-close>ביטול</button></div></form>`;
+  dlg.setAttribute('aria-labelledby','dlg-t');
+  const f=dlg.querySelector('form');
+  f.addEventListener('submit',e=>{e.preventDefault();const err=onOk(f);if(err){f.querySelector('.err').textContent=err;return}dlg.close()});
+  f.querySelector('[data-close]').onclick=()=>dlg.close();
+  dlg.showModal();
+  (f.querySelector('input:not([type=radio]):not([type=checkbox]),select,textarea')||f.querySelector('button')).focus();
+}
+
+// ---------- every click, input and change in the system ----------
+document.addEventListener('click',e=>{
+  const tr=e.target.closest('tr[data-href]');
+  if(tr&&!e.target.closest('a,button')){location.hash=tr.dataset.href.slice(1);return}
+  const b=e.target.closest('[data-act]');if(!b) return;
+  const id=Number(b.dataset.id),s=schools.find(x=>x.id===id);
+  switch(b.dataset.act){
+    case 'play': goFullscreen();location.hash='play/'+b.dataset.i;break;
+    case 'logout': location.hash='login';toast('יצאת מהמערכת.');break;
+    case 'upload': uploadDialog(Number(b.dataset.i));break;
+    case 'restore': restoreDialog(Number(b.dataset.i));break;
+    case 'bulk-book': bulkDialog(false);break;
+    case 'bulk-all': bulkDialog(true);break;
+    case 'chip': cbook=b.dataset.v;document.querySelectorAll('.s-chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawContents();break;
+    case 'add-school': schoolDialog(null);break;
+    case 'edit-school': schoolDialog(s);break;
+    case 'extend': extendDialog(s);break;
+    case 'del-school': deleteDialog(s);break;
+    case 'rm-mail': s.emails=s.emails.filter(m=>m!==b.dataset.m);route();toast(`המייל ${b.dataset.m} הוסר.`);break;
+    case 'convert': schoolDialog(null,leads.find(l=>l.id===id));break;
+  }
+});
+$('#google-btn').addEventListener('click',()=>{location.hash=landing(user())});
+document.addEventListener('input',e=>{
+  if(e.target.id==='c-q'){cq=e.target.value;drawContents()}
+  if(e.target.id==='s-q'){sq=e.target.value;drawSchools()}
+});
+document.addEventListener('change',e=>{
+  const id=e.target.dataset.lead;if(!id) return;
+  const l=leads.find(x=>x.id===Number(id));l.status=e.target.value;
+  $('#chrome').innerHTML=sideNav('leads');
+  const card=e.target.closest('.s-lead');card.classList.toggle('is-new',l.status==='new');
+  card.querySelector('.s-badge').className='s-badge '+LEADC[l.status];card.querySelector('.s-badge').textContent=LEAD[l.status];
+  toast(`הפנייה של ${l.name}: ${LEAD[l.status]}.`);
+});
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('[data-form="add-mail"]');if(!f) return;
+  e.preventDefault();
+  const s=schools.find(x=>x.id===Number(f.dataset.id)),m=f.mail.value.trim().toLowerCase();
+  const err=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)?'המייל לא נראה תקין.':schools.some(x=>x.emails.includes(m))?'המייל הזה כבר רשום.':'';
+  if(err){$('#mail-err').textContent=err;f.mail.setAttribute('aria-invalid','true');f.mail.focus();return}
+  s.emails.push(m);route();toast(`המייל ${m} נוסף.`);document.getElementById('new-mail')?.focus();
+});
+
+route();
+</script>
+</body>
+</html>
