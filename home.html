@@ -154,7 +154,11 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
   box-shadow:0 6px 16px #e3117a55,0 2px 0 #5a0030}
 .lq::before{content:"";position:absolute;top:8%;left:22%;right:22%;height:38%;border-radius:50%;background:linear-gradient(#ffffffb8,#ffffff00)}
 
-.doll{position:absolute;width:auto;pointer-events:none;filter:drop-shadow(0 6px 8px #0009) drop-shadow(0 0 22px #3b6cff33)}
+/* every girl, like the two in the opening: blue light on her edge from the content beside her, a soft drop shadow,
+   and a contact shadow on whatever she stands on */
+.doll{position:absolute;pointer-events:none}
+.doll img{display:block;height:100%;width:auto;position:relative;filter:drop-shadow(var(--lx,8px) -2px 16px #3b6cff40) drop-shadow(0 4px 4px #0008)}
+.doll::before{content:"";position:absolute;left:4%;right:4%;bottom:-4%;height:10%;border-radius:50%;background:radial-gradient(closest-side,#000,#000a 50%,transparent);filter:blur(4px)}
 
 /* how it works */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s;position:relative;z-index:1}
@@ -170,6 +174,7 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
 /* mid widths: the next section steps down a little, so her feet keep clear of the cheering girl */
 @media (min-width:861px) and (max-width:1250px){#why{padding-top:calc(clamp(70px,11vh,110px) + 50px)}}
 .how .doll{left:0;bottom:calc(var(--gh) * var(--h-think) * -.1);height:calc(var(--gh) * var(--h-think));z-index:3}
+.how .doll::before{left:0;right:2%;bottom:-3%;height:8%}
 
 /* why: the list, and the quote on glossy screen-glass */
 .benefits{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
@@ -183,7 +188,14 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
 .quote::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,#ffffff1c 0%,#ffffff08 30%,transparent 30.2%)}
 .quote blockquote{font-size:1.25rem;line-height:1.6;margin:0;position:relative;z-index:1}
 .quote cite{display:block;margin-top:14px;font-style:normal;opacity:.75;position:relative;z-index:1}
-.quote .doll{left:-8px;bottom:0;height:calc(var(--gh) * var(--h-cheer));z-index:2}
+.quote .doll{left:-8px;bottom:calc(-1 * clamp(18px,3vh,30px));height:calc(var(--gh) * var(--h-cheer));z-index:2}
+.quote .doll::before{left:14%;right:14%;bottom:-3%;height:7%}
+/* the section has a floor, like the room in the opening: the card rests on its back edge and the girl stands on it */
+#why{--floor:clamp(70px,11vh,110px);padding-bottom:var(--floor)}
+#why::after{content:"";position:absolute;inset-inline:0;bottom:0;height:var(--floor);pointer-events:none;
+  background:radial-gradient(42% 90% at 30% 0%,#2f5bff24,transparent 70%),linear-gradient(#0d1638,#060a1c);border-top:1px solid #ffffff10}
+#why .wrap{position:relative;z-index:1}
+#why .quote{align-self:end}
 
 /* contact */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
@@ -210,7 +222,7 @@ input[aria-invalid="true"]{border-color:var(--fuchsia-hi)}
   .benefits,.contact{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
   .how-row{grid-template-columns:1fr}
-  .how .doll{position:static;display:block;margin:0 auto calc(-1 * clamp(70px,11vh,110px))}
+  .how .doll{position:relative;display:block;width:max-content;left:auto;bottom:auto;margin:0 auto calc(-1 * clamp(70px,11vh,110px))}
   .quote{min-height:0;padding:28px 28px calc(var(--gh) * var(--h-cheer) + 8px)}
   .quote .doll{left:auto;inset-inline-end:16px}
 }
@@ -271,7 +283,7 @@ input[aria-invalid="true"]{border-color:var(--fuchsia-hi)}
       <div class="step glass-card"><span class="lq" aria-hidden="true">2</span><h3>מקבלות מייל</h3><p>ביום ראשון בבוקר מגיע קישור לתוכן של השבוע.</p></div>
       <div class="step glass-card"><span class="lq" aria-hidden="true">3</span><h3>מקרינות בהפסקה</h3><p>לחיצה אחת, ושם בית הספר מופיע בפינה.</p></div>
     </div>
-    <img class="doll" src="brand/girl/thinking.png?v=2" alt="">
+    <span class="doll"><img src="brand/girl/thinking.png?v=3" alt=""></span>
     </div>
   </div>
 </section>
@@ -288,7 +300,7 @@ input[aria-invalid="true"]{border-color:var(--fuchsia-hi)}
       </ul>
     </div>
     <figure class="quote">
-      <img class="doll" src="brand/girl/cheering.png" alt="">
+      <span class="doll" style="--lx:-8px"><img src="brand/girl/cheering.png?v=2" alt=""></span>
       <blockquote>"התלמידות מחכות להפסקה של יום ראשון. מאז שהתחלנו, הפרשה מדוברת במסדרונות כל השבוע."</blockquote>
       <cite>מנהלת בית ספר לבנות (המלצה בדויה)</cite>
     </figure>
