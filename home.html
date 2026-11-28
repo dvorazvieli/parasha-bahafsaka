@@ -182,20 +182,15 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
 .benefits li{display:flex;gap:12px;align-items:flex-start;color:#c4cdee}
 .benefits li b{color:#fff}
 .benefits li .lq{flex:none;width:28px;height:28px;font-size:.85rem;margin-top:2px}
-.quote{min-height:calc(var(--gh) * var(--h-cheer) * .8);display:flex;flex-direction:column;justify-content:center;margin:0;border-radius:24px;padding:34px 34px 34px calc(var(--gh) * var(--h-cheer) * .5 + 20px);position:relative;overflow:visible;
+.quote{min-height:calc(var(--gh) * var(--h-cheer) * .8);display:flex;flex-direction:column;justify-content:center;margin:0;border-radius:24px;padding:34px calc(var(--gh) * var(--h-cheer) * .5 + 20px) 34px 34px;position:relative;overflow:visible;
   background:radial-gradient(120% 90% at 50% 45%,transparent 55%,#02061ccc 100%),linear-gradient(160deg,var(--navy-hi) 0%,var(--navy) 42%,var(--navy-lo) 100%);
   box-shadow:inset 0 0 0 1px #ffffff1a,0 30px 60px -24px #000d,0 0 80px #2a5bff22}
 .quote::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,#ffffff1c 0%,#ffffff08 30%,transparent 30.2%)}
 .quote blockquote{font-size:1.25rem;line-height:1.6;margin:0;position:relative;z-index:1}
 .quote cite{display:block;margin-top:14px;font-style:normal;opacity:.75;position:relative;z-index:1}
-.quote .doll{left:-8px;bottom:calc(-1 * clamp(18px,3vh,30px));height:calc(var(--gh) * var(--h-cheer));z-index:2}
+/* the cheering girl stands on the bottom edge of the card, on its right side; the quote is on the left */
+.quote .doll{right:-8px;bottom:-2px;height:calc(var(--gh) * var(--h-cheer));z-index:2}
 .quote .doll::before{left:14%;right:14%;bottom:-3%;height:7%}
-/* the section has a floor, like the room in the opening: the card rests on its back edge and the girl stands on it */
-#why{--floor:clamp(70px,11vh,110px);padding-bottom:var(--floor)}
-#why::after{content:"";position:absolute;inset-inline:0;bottom:0;height:var(--floor);pointer-events:none;
-  background:radial-gradient(42% 90% at 30% 0%,#2f5bff24,transparent 70%),linear-gradient(#0d1638,#060a1c);border-top:1px solid #ffffff10}
-#why .wrap{position:relative;z-index:1}
-#why .quote{align-self:end}
 
 /* contact */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
@@ -224,7 +219,7 @@ input[aria-invalid="true"]{border-color:var(--fuchsia-hi)}
   .how-row{grid-template-columns:1fr}
   .how .doll{position:relative;display:block;width:max-content;left:auto;bottom:auto;margin:0 auto calc(-1 * clamp(70px,11vh,110px))}
   .quote{min-height:0;padding:28px 28px calc(var(--gh) * var(--h-cheer) + 8px)}
-  .quote .doll{left:auto;inset-inline-end:16px}
+  .quote .doll{right:16px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -283,7 +278,7 @@ input[aria-invalid="true"]{border-color:var(--fuchsia-hi)}
       <div class="step glass-card"><span class="lq" aria-hidden="true">2</span><h3>מקבלות מייל</h3><p>ביום ראשון בבוקר מגיע קישור לתוכן של השבוע.</p></div>
       <div class="step glass-card"><span class="lq" aria-hidden="true">3</span><h3>מקרינות בהפסקה</h3><p>לחיצה אחת, ושם בית הספר מופיע בפינה.</p></div>
     </div>
-    <span class="doll"><img src="brand/girl/thinking.png?v=3" alt=""></span>
+    <span class="doll"><img src="brand/girl/thinking.png?v=4" alt=""></span>
     </div>
   </div>
 </section>
