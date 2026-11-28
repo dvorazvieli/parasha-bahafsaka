@@ -34,7 +34,7 @@ img{display:block}
   border-top:1px solid #ffffff10}
 
 /* the screen is always exactly video-shaped (16:9): when the window is short, it gets narrower instead of flatter */
-.stage{--ratio:16/9;--gh:clamp(170px,31vh,320px);position:relative;width:min(1080px,100%,calc(100vw - 440px),calc((100svh - var(--floor-h) - 110px) * var(--ratio) + 24px));z-index:1}
+.stage{--ratio:16/9;--gh:clamp(170px,31vh,320px);position:relative;width:min(1240px,100%,calc(100vw - 440px),calc((100svh - var(--floor-h) - 84px) * var(--ratio) + 24px));z-index:1}
 .tv{position:relative}
 
 /* the bezel: thin glossy black, a slightly deeper chin with buttons, like a real panel */
@@ -48,7 +48,7 @@ img{display:block}
 .led{position:absolute;inset-inline-end:22px;width:6px;height:6px;border-radius:50%;background:#5fe0ff;box-shadow:0 0 8px #5fe0ff,0 0 2px #fff}
 
 /* the glass: deep glossy navy, a vignette, and a reflection cut across it */
-.glass{container-type:inline-size;position:relative;aspect-ratio:16/9;max-height:calc(100svh - var(--floor-h) - 110px);width:100%;border-radius:8px;overflow:hidden;isolation:isolate;
+.glass{container-type:inline-size;position:relative;aspect-ratio:16/9;max-height:calc(100svh - var(--floor-h) - 84px);width:100%;border-radius:8px;overflow:hidden;isolation:isolate;
   display:grid;grid-template-rows:auto 1fr auto;padding:clamp(14px,2.2vw,28px) clamp(16px,2.6vw,34px);
   background:
     radial-gradient(120% 90% at 50% 45%,transparent 55%,#02061ccc 100%),
@@ -78,10 +78,12 @@ img{display:block}
 /* centre */
 .mid{align-self:center;text-align:center;position:relative;z-index:6}
 .logo-wrap{position:relative;width:max-content;margin:0 auto clamp(6px,1.4vh,14px)}
-.logo-wrap img{height:max(80px,min(190px,18vh,15cqw));width:auto}
+.logo-wrap img{height:max(80px,min(200px,16cqw));width:auto}
 /* wide screens (a wide enough glass): the logo rises into the empty middle of the top bar, so the button keeps its distance from the progress line */
-@container (min-width:1000px){.logo-wrap{margin-top:calc(-1 * clamp(30px,8vh,80px))}}
-h1{font-family:var(--head);font-weight:700;font-size:clamp(1.9rem,min(4.3vw,5.4cqw),3.8rem);line-height:1.1;text-shadow:0 3px 18px #020a3088}
+@container (min-width:940px){.logo-wrap{margin-top:calc(-1 * clamp(30px,8vh,80px))}}
+/* a smaller glass: a smaller logo and tighter gaps, so the button keeps clear of the progress line */
+@container (max-width:939px){.logo-wrap img{height:max(76px,12.5cqw)}.play{margin-top:1.4cqw}}
+h1{font-family:var(--head);font-weight:700;font-size:clamp(1.9rem,6.3cqw,4.6rem);line-height:1.1;text-shadow:0 3px 18px #020a3088}
 /* lacquer letters: a highlight on top, deep fuchsia below */
 h1 em{position:relative;font-style:normal;background:linear-gradient(180deg,var(--fuchsia-hi) 0%,#ff3d96 30%,var(--fuchsia) 52%,var(--fuchsia-lo) 78%,#c80c68 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #4a0026) drop-shadow(0 6px 14px #e3117a55)}
 /* the lacquer shine, like the play button: a white reflection on the top of the letters, set in from the edges */
