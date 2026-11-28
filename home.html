@@ -162,8 +162,14 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
 .step .lq{width:44px;height:44px;font-size:1.3rem;margin-bottom:14px}
 .step h3{font-family:var(--head);font-weight:600;font-size:1.25rem;margin-bottom:4px}
 .step p{color:#c4cdee}
-.how-row{display:grid;grid-template-columns:1fr auto;gap:clamp(16px,3vw,40px);align-items:end}
-.how .doll{position:static;display:block;height:calc(var(--gh) * var(--h-think));margin-bottom:calc(-1 * clamp(70px,11vh,110px))}
+/* the thinking girl sits against the page edge, so the cut side of her desk is hidden, and her feet step down into the next section.
+   the row keeps room for her only when the free space beside the content is too narrow */
+.how{z-index:2}
+.how{--think-w:calc(var(--gh) * var(--h-think) * .689)}
+.how-row{display:grid;grid-template-columns:1fr max(0px,calc(var(--think-w) + 24px - (100vw - min(100vw,1140px)) / 2 - 20px));gap:0}
+/* mid widths: the next section steps down a little, so her feet keep clear of the cheering girl */
+@media (min-width:861px) and (max-width:1250px){#why{padding-top:calc(clamp(70px,11vh,110px) + 50px)}}
+.how .doll{left:0;bottom:calc(var(--gh) * var(--h-think) * -.1);height:calc(var(--gh) * var(--h-think));z-index:3}
 
 /* why: the list, and the quote on glossy screen-glass */
 .benefits{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
@@ -204,7 +210,7 @@ input[aria-invalid="true"]{border-color:var(--fuchsia-hi)}
   .benefits,.contact{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
   .how-row{grid-template-columns:1fr}
-  .how .doll{margin:0 auto calc(-1 * clamp(70px,11vh,110px))}
+  .how .doll{position:static;display:block;margin:0 auto calc(-1 * clamp(70px,11vh,110px))}
   .quote{min-height:0;padding:28px 28px calc(var(--gh) * var(--h-cheer) + 8px)}
   .quote .doll{left:auto;inset-inline-end:16px}
 }
