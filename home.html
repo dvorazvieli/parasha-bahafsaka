@@ -17,7 +17,7 @@
   --floor-h:clamp(110px,17vh,170px);
   /* every girl on the page has the same head size as the sitting girl. --gh is her height; the others are multiples of it,
      measured from the images (head width: sitting 240px, standing 175, thinking 180, cheering 155, all images 900px tall) */
-  --gh:clamp(170px,31vh,320px); --h-proud:1.37; --h-think:1.34; --h-cheer:1.55;
+  --gh:clamp(170px,31vh,320px); --h-proud:1.37; --h-think:1.34; --h-cheer:1.55; --h-ball:1.75;
 }
 *{box-sizing:border-box;margin:0}
 html{overflow-x:clip}
@@ -195,7 +195,11 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
 .quote .doll::before{left:14%;right:14%;bottom:-3%;height:7%}
 
 /* contact */
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;position:relative}
+/* the ball girl stands right beside the form, reaching toward it with the ball above her hands */
+.contact .doll{left:calc(50% + 4px);bottom:-2px;height:calc(var(--gh) * var(--h-ball));z-index:2}
+.contact .doll::before{left:22%;right:6%;bottom:-3%;height:7%}
+.contact .sec-head{padding-left:calc(var(--gh) * var(--h-ball) * .409)}   /* .409 = image width / height: the heading stays clear of her */
 form{padding:28px;display:grid;gap:14px}
 label{font-weight:600;display:grid;gap:6px;color:#dbe2fa}
 input{font:inherit;color:#fff;padding:10px 14px;min-height:46px;border-radius:12px;border:1px solid #ffffff26;background:#050b26b3;transition:border-color .2s,box-shadow .2s}
@@ -222,6 +226,8 @@ input[aria-invalid="true"]{border-color:var(--fuchsia-hi)}
   .how .doll{position:relative;display:block;width:max-content;left:auto;bottom:auto;margin:0 auto calc(-1 * clamp(70px,11vh,110px))}
   .quote{min-height:0;padding:28px 28px calc(var(--gh) * var(--h-cheer) + 8px)}
   .quote .doll{right:16px}
+  .contact .doll{display:none}
+  .contact .sec-head{padding-left:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -319,6 +325,7 @@ input[aria-invalid="true"]{border-color:var(--fuchsia-hi)}
       <p class="thanks" id="thanks" role="status" hidden></p>
       <p class="small">גרסת קורס: הפנייה עוד לא נשמרת.</p>
     </form>
+    <span class="doll" style="--lx:-8px"><img src="brand/girl/ball.png?v=1" alt=""></span>
   </div>
 </section>
 </main>
