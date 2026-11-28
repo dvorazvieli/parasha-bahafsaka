@@ -103,13 +103,11 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
 .prog{flex:1;height:5px;border-radius:3px;background:#ffffff26;position:relative;overflow:hidden}
 .prog::after{content:"";position:absolute;inset-block:0;right:0;width:38%;border-radius:3px;background:linear-gradient(180deg,var(--fuchsia-hi),var(--fuchsia) 60%,var(--fuchsia-lo));animation:play 40s linear infinite}
 @keyframes play{from{width:0}to{width:100%}}
-.school{background:#00000066;border:1px solid #ffffff1c;padding:2px 10px;border-radius:7px;white-space:nowrap}
-/* a narrow screen has no room for the school name: the progress line is enough */
-@container (max-width:760px){.school{display:none}}
 .login{opacity:.85;text-decoration:none;border-bottom:1px solid #ffffff66;white-space:nowrap}
 
 /* the girl sits on the floor in front of the screen, lit blue from it, with a real contact shadow */
-.girl-spot{position:absolute;z-index:7;right:calc(-1 * min(250px,17vw));bottom:calc(-1 * var(--floor-h) + 48px);height:var(--gh);pointer-events:none}
+/* both girls stand in the middle of the space between the screen and the page edge */
+.girl-spot{position:absolute;z-index:7;right:calc((100vw - 100%) / -4);transform:translateX(50%);bottom:calc(-1 * var(--floor-h) + 48px);height:var(--gh);pointer-events:none}
 .girl-spot img{height:100%;width:auto;position:relative;filter:drop-shadow(-8px -2px 16px #3b6cff38) drop-shadow(0 4px 4px #0008)}
 .girl-spot::before{content:"";position:absolute;left:0;right:-2%;bottom:-7%;height:18%;border-radius:50%;background:radial-gradient(closest-side,#000,#000a 50%,transparent);filter:blur(4px)}
 
@@ -129,7 +127,7 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
   .foot .t,.foot .login{display:none}
   .keys span:nth-child(n+3){display:none}
   .chin .brand{display:none}
-  .girl-spot{height:150px;right:-6px;bottom:-60px}
+  .girl-spot{height:150px;right:-6px;bottom:-60px;transform:none}
   .girl-spot.left{display:none}
 }
 /* ===== BELOW THE SCREEN: the shape of direction 4, in the dark of the screen =====
@@ -233,7 +231,6 @@ input[aria-invalid="true"]{border-color:var(--fuchsia-hi)}
           </div>
           <div class="foot">
             <span class="t">1:12</span><span class="prog" aria-hidden="true"></span><span class="t">3:05</span>
-            <span class="school">בית ספר בית יעקב (דוגמה)</span>
             <a class="login" href="#login">כניסה למערכת</a>
           </div>
         </div>
