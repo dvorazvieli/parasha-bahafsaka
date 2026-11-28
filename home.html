@@ -312,6 +312,7 @@ input[aria-invalid="true"]{border-color:var(--fuchsia-hi)}
       <label for="f-name">שם מלא<input id="f-name" name="fullname" autocomplete="name" required></label>
       <label for="f-school">בית הספר<input id="f-school" name="school" autocomplete="organization" required></label>
       <label for="f-phone">טלפון<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></label>
+      <label for="f-email">מייל<input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required></label>
       <button class="send" type="submit">שלחי</button>
       <p class="thanks" id="thanks" role="status" hidden></p>
       <p class="small">גרסת קורס: הפנייה עוד לא נשמרת.</p>
@@ -340,6 +341,11 @@ form.addEventListener('submit',e=>{
     missing.forEach(i=>i.setAttribute('aria-invalid','true'));
     thanks.textContent='חסר: '+missing.map(i=>form.querySelector('label[for="'+i.id+'"]').textContent).join(', ')+'.';
     missing[0].focus();return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim())){
+    form.email.setAttribute('aria-invalid','true');
+    thanks.textContent='כתובת המייל לא נראית תקינה.';
+    form.email.focus();return;
   }
   thanks.textContent='תודה, '+form.fullname.value.trim()+'! נחזור אלייך בקרוב.';
   form.reset();
