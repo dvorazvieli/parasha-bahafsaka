@@ -1,0 +1,156 @@
+// The public home page, as approved in home.html. "כניסה למערכת" leads into the system
+// (until login with Google is built, straight to the owner's screens). The form saves a real lead.
+import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
+import { EMAIL_RE } from '../lib/schools'
+import { supabase } from '../lib/supabase'
+import './home.css'
+
+export function Home() {
+  const [thanks, setThanks] = useState('')
+  useEffect(() => { document.title = 'פרשה בהפסקה: פרשת השבוע על המסכים בהפסקה' }, [])
+
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const form = e.currentTarget
+    const req = [...form.querySelectorAll<HTMLInputElement>('[required]')]
+    req.forEach((i) => i.removeAttribute('aria-invalid'))
+    const missing = req.filter((i) => !i.value.trim())
+    if (missing.length) {
+      missing.forEach((i) => i.setAttribute('aria-invalid', 'true'))
+      setThanks('חסר: ' + missing.map((i) => form.querySelector(`label[for="${i.id}"]`)?.firstChild?.textContent).join(', ') + '.')
+      missing[0].focus()
+      return
+    }
+    const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim()
+    if (!EMAIL_RE.test(v('email'))) {
+      const m = form.elements.namedItem('email') as HTMLInputElement
+      m.setAttribute('aria-invalid', 'true')
+      setThanks('כתובת המייל לא נראית תקינה.')
+      m.focus()
+      return
+    }
+    // insert only: a visitor may add a lead, never read leads (RLS)
+    const { error } = await supabase.from('leads').insert({ full_name: v('fullname'), school_name: v('school'), phone: v('phone'), email: v('email').toLowerCase() })
+    if (error) {
+      setThanks('ההרשמה לא נשלחה, אפשר לנסות שוב או לכתוב למייל.')
+      return
+    }
+    setThanks('תודה רבה! ההרשמה התקבלה, וניצור קשר בהקדם להשלמת הפרטים.')
+    form.reset()
+  }
+
+  return (
+    <div className="home">
+      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true"><filter id="lacquer"><feMorphology operator="erode" radius="2"/><feGaussianBlur stdDeviation=".7"/></filter></svg>
+      <section className="hero" id="top">
+        <div className="floor" aria-hidden="true"></div>
+        <div className="stage">
+          <div className="tv" id="tv">
+            <div className="bezel">
+              <div className="glass">
+                <div className="light" aria-hidden="true"></div>
+                <div className="bar">
+                  <p className="week"><small>השבוע על המסכים</small><b>פרשת ויצא</b></p>
+                  <nav aria-label="ראשי">
+                    <a className="in" href="#top">בהפסקה</a>
+                    <a href="#how">איך זה עובד</a>
+                    <a href="#why">למה אנחנו</a>
+                    <a href="#contact">יצירת קשר</a>
+                  </nav>
+                </div>
+                <div className="mid">
+                  <div className="logo-wrap"><img src="/brand/logo-transparent.png?v=3" alt="פרשה בהפסקה" /></div>
+                  <h1>פרשת השבוע,<br />על המסכים <em data-t="בהפסקה">בהפסקה</em></h1>
+                  <a className="play" href="#"><i aria-hidden="true"><b></b></i><span>לצפייה בסרטון לדוגמה<span className="sub">שלוש דקות, פרשת ויצא</span></span></a>
+                </div>
+                <div className="foot">
+                  <span className="t">1:12</span><span className="prog" aria-hidden="true"></span><span className="t">3:05</span>
+                  <Link className="login" to="/contents">כניסה למערכת</Link>
+                </div>
+              </div>
+              <div className="chin" aria-hidden="true">
+                <span className="keys"><span>⏻</span><span>+</span><span>−</span><span>≡</span></span>
+                <span className="brand">פרשה בהפסקה</span>
+                <span className="led"></span>
+              </div>
+            </div>
+          </div>
+          <div className="girl-spot"><img id="girl" src="/brand/girl/reading.png?v=2" alt="" /></div>
+          <div className="girl-spot left"><img src="/brand/girl/proud.png?v=2" alt="" /></div>
+        </div>
+        <a className="cue" href="#how">גלילה למטה</a>
+      </section>
+      
+      <main>
+      <section className="sec soft how" id="how" aria-labelledby="how-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 id="how-h">איך זה עובד?</h2>
+            <p>שלושה צעדים פשוטים, והשאר קורה מעצמו.</p>
+          </div>
+          <div className="how-row">
+          <div className="steps">
+            <div className="step glass-card"><span className="lq" aria-hidden="true">1</span><h3>הצטרפות</h3><p>בית הספר מקבל מנוי, והנציגה נכנסת עם חשבון גוגל.</p></div>
+            <div className="step glass-card"><span className="lq" aria-hidden="true">2</span><h3>מייל בתחילת השבוע</h3><p>ביום ראשון בבוקר מגיע קישור לתוכן של השבוע.</p></div>
+            <div className="step glass-card"><span className="lq" aria-hidden="true">3</span><h3>הקרנה בהפסקה</h3><p>לחיצה אחת, ושם בית הספר מופיע בפינה.</p></div>
+          </div>
+          <span className="doll"><img src="/brand/girl/thinking.png?v=5" alt="" /></span>
+          </div>
+        </div>
+      </section>
+      
+      <section className="sec plain" id="why" aria-labelledby="why-h">
+        <div className="wrap benefits">
+          <div>
+            <div className="sec-head"><h2 id="why-h">למה מנהלות בוחרות בנו</h2></div>
+            <ul>
+              <li><span className="lq" aria-hidden="true">✓</span><span><b>תוכן מקורי בכל שבוע</b>, מותאם לבנות ולרוח בית הספר.</span></li>
+              <li><span className="lq" aria-hidden="true">✓</span><span><b>מגיע מוכן</b>: אף אחת לא מחפשת, מורידה או ממירה קבצים.</span></li>
+              <li><span className="lq" aria-hidden="true">✓</span><span><b>מוגן</b>: התוכן מוקרן רק מהאתר, ולא מסתובב בקבצים.</span></li>
+              <li><span className="lq" aria-hidden="true">✓</span><span><b>גם לראש חודש ולמועדים</b>, כשיש.</span></li>
+            </ul>
+          </div>
+          <figure className="quote">
+            <span className="doll" style={{ '--lx': '-8px' } as CSSProperties}><img src="/brand/girl/cheering.png?v=2" alt="" /></span>
+            <blockquote>"התלמידות מחכות להפסקה של יום ראשון. מאז שהתחלנו, הפרשה מדוברת במסדרונות כל השבוע."</blockquote>
+            <cite>מנהלת בית ספר לבנות (המלצה בדויה)</cite>
+          </figure>
+        </div>
+      </section>
+      
+      <section className="sec soft" id="contact" aria-labelledby="contact-h">
+        <div className="wrap contact">
+          <div className="contact-side">
+            <h2 id="contact-h">נשמח להכיר</h2>
+            <p>לשאלות ולפרטים נוספים:</p>
+            <a className="mail" href="mailto:shalom@parasha-bahafsaka.co.il"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>shalom@parasha-bahafsaka.co.il</a>
+            <span className="doll"><img src="/brand/girl/notebook.png?v=1" alt="" /></span>
+          </div>
+          <form id="lead" className="lead-form glass-card" noValidate onSubmit={submit}>
+            <div className="form-head"><h3>הרשמת בית הספר</h3><span>יש למלא את כל השדות</span></div>
+            <div className="fields">
+              <label className="f" htmlFor="f-name">שם מלא<input id="f-name" name="fullname" autoComplete="name" required /></label>
+              <label className="f" htmlFor="f-school">שם בית הספר<input id="f-school" name="school" autoComplete="organization" required /></label>
+              <label className="f" htmlFor="f-phone">טלפון<input id="f-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required /></label>
+              <label className="f" htmlFor="f-email">מייל<input id="f-email" name="email" type="email" inputMode="email" autoComplete="email" dir="ltr" required /></label>
+            </div>
+            <div className="form-foot">
+              <button className="send" type="submit">שליחת ההרשמה</button>
+              <p className="small">גרסת קורס: נתונים בדויים בלבד.</p>
+            </div>
+            <p className="thanks" id="thanks" role="status" hidden={!thanks}>{thanks}</p>
+          </form>
+        </div>
+      </section>
+      </main>
+      
+      <footer className="site-foot">
+        <div className="wrap">
+          <span>פרשה בהפסקה · תוכן בדוי לדוגמה</span>
+          <a href="#">הצהרת נגישות</a>
+        </div>
+      </footer>
+    </div>
+  )
+}
