@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { Icon, type IconName } from './Icon'
-import { ThemeSwitch } from './ThemeSwitch'
+import { ThemeSwitch, useSystemTheme } from './ThemeSwitch'
+import { SkipLink } from './AccessibilityMenu'
 
 const MENU: { to: string; label: string; icon: IconName; soon?: boolean }[] = [
   { to: '/contents', label: 'תכנים', icon: 'film' },
@@ -29,10 +30,14 @@ function useNewLeads() {
 
 export function OwnerShell() {
   const fresh = useNewLeads()
+  const [theme, setTheme] = useSystemTheme()
+  // a logo for each background: the dark-background logo, and the original one for light backgrounds
+  const logo = theme === 'light' ? '/logo-light.png' : '/logo.png'
   return (
     <div className="s-app">
+      <SkipLink />
       <aside className="s-side" aria-label="תפריט המערכת">
-        <NavLink className="s-logo" to="/contents"><img src="/logo.png" alt="פרשה בהפסקה: לתכנים" /></NavLink>
+        <NavLink className="s-logo" to="/contents"><img src={logo} alt="פרשה בהפסקה: לתכנים" /></NavLink>
         <nav className="s-nav" aria-label="ראשי">
           {MENU.map((m) => (
             <NavLink key={m.to} to={m.to}>
@@ -49,9 +54,9 @@ export function OwnerShell() {
             <span className="soon-tag">בקרוב</span>
           </NavLink>
         </nav>
-        <div className="s-who"><ThemeSwitch /><span>גרסת קורס: נתונים בדויים, עוד בלי כניסה</span></div>
+        <div className="s-who"><ThemeSwitch theme={theme} setTheme={setTheme} /><span>גרסת קורס: נתונים בדויים, עוד בלי כניסה</span><NavLink to="/accessibility">הצהרת נגישות</NavLink></div>
       </aside>
-      <main className="s-main">
+      <main id="main" className="s-main" tabIndex={-1}>
         <div className="s-inner"><Outlet /></div>
       </main>
     </div>

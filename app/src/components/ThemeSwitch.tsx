@@ -2,7 +2,7 @@
 // The choice is remembered in this browser (localStorage). Default: dark, like the brand.
 import { useEffect, useState } from 'react'
 
-type Theme = 'dark' | 'light'
+export type Theme = 'dark' | 'light'
 const KEY = 'theme'
 
 export function useSystemTheme() {
@@ -17,8 +17,7 @@ export function useSystemTheme() {
   return [theme, setTheme] as const
 }
 
-export function ThemeSwitch() {
-  const [theme, setTheme] = useSystemTheme()
+export function ThemeSwitch({ theme, setTheme }: { theme: Theme; setTheme: (t: Theme) => void }) {
   const light = theme === 'light'
   return (
     <button type="button" className="s-mode" aria-pressed={light} onClick={() => setTheme(light ? 'dark' : 'light')}>

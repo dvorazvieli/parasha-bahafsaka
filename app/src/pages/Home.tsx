@@ -2,6 +2,7 @@
 // (until login with Google is built, straight to the owner's screens). The form saves a real lead.
 import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
+import { SkipLink } from '../components/AccessibilityMenu'
 import { EMAIL_RE } from '../lib/schools'
 import { supabase } from '../lib/supabase'
 import './home.css'
@@ -42,6 +43,7 @@ export function Home() {
 
   return (
     <div className="home">
+      <SkipLink to="#hero-title" />
       <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true"><filter id="lacquer"><feMorphology operator="erode" radius="2"/><feGaussianBlur stdDeviation=".7"/></filter></svg>
       <section className="hero" id="top">
         <div className="floor" aria-hidden="true"></div>
@@ -61,7 +63,7 @@ export function Home() {
                 </div>
                 <div className="mid">
                   <div className="logo-wrap"><img src="/brand/logo-transparent.png?v=3" alt="פרשה בהפסקה" /></div>
-                  <h1>פרשת השבוע,<br />על המסכים <em data-t="בהפסקה">בהפסקה</em></h1>
+                  <h1 id="hero-title" tabIndex={-1}>פרשת השבוע,<br />על המסכים <em data-t="בהפסקה">בהפסקה</em></h1>
                   <a className="play" href="#"><i aria-hidden="true"><b></b></i><span>לצפייה בסרטון לדוגמה<span className="sub">שלוש דקות, פרשת ויצא</span></span></a>
                 </div>
                 <div className="foot">
@@ -148,7 +150,7 @@ export function Home() {
       <footer className="site-foot">
         <div className="wrap">
           <span>פרשה בהפסקה · תוכן בדוי לדוגמה</span>
-          <a href="#">הצהרת נגישות</a>
+          <Link to="/accessibility">הצהרת נגישות</Link>
         </div>
       </footer>
     </div>
