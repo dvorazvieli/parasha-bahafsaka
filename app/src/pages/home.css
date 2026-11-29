@@ -1,0 +1,236 @@
+/* The home page styles, exactly as home.html (the approved design). */
+:root{
+  /* lacquer: deep, glossy fuchsia like the logo, and deep glossy navy */
+  --fuchsia:#e3117a; --fuchsia-hi:#ff7ab8; --fuchsia-lo:#9e0650;
+  --navy:#0b1d66; --navy-hi:#1d3fb0; --navy-lo:#050d38;
+  --wall:#070c22; --floor:#0a1130; --gold:#ffb81c;
+  --head:"Fredoka","Varela Round",sans-serif; --body:"Assistant",system-ui,sans-serif;
+  --floor-h:clamp(110px,17vh,170px);
+  /* every girl on the page has the same head size as the sitting girl. --gh is her height; the others are multiples of it,
+     measured from the images (head width: sitting 240px, standing 175, thinking 180, cheering 155, all images 900px tall) */
+  --gh:clamp(170px,31vh,320px); --h-proud:1.37; --h-think:1.34; --h-cheer:1.55; --h-note:1.52;
+}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip}
+body{font-family:var(--body);background:var(--wall);color:#fff;line-height:1.6}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+img{display:block}
+
+/* THE ROOM: a dark wall, a floor, and the screen as the only light */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;
+  padding:clamp(26px,4.5vh,56px) clamp(16px,4vw,60px) calc(var(--floor-h) - 10px);
+  background:radial-gradient(55% 50% at 50% 42%,#14318f40,transparent 70%),linear-gradient(#0a1230,var(--wall) 75%)}
+.floor{position:absolute;inset-inline:0;bottom:0;height:calc(var(--floor-h) - 34px);pointer-events:none;
+  background:
+    radial-gradient(42% 70% at 50% 0%,#2f5bff2e,transparent 70%),
+    linear-gradient(#0d1638,#060a1c);
+  border-top:1px solid #ffffff10}
+
+/* the screen is always exactly video-shaped (16:9): when the window is short, it gets narrower instead of flatter */
+.stage{--ratio:16/9;position:relative;width:min(1240px,100%,calc(100vw - 440px),calc((100svh - var(--floor-h) - 84px) * var(--ratio) + 24px));z-index:1}
+.tv{position:relative}
+
+/* the bezel: thin glossy black, a slightly deeper chin with buttons, like a real panel */
+.bezel{position:relative;border-radius:20px;padding:12px 12px 30px;
+  background:linear-gradient(170deg,#2a2f3d 0%,#0d0f17 18%,#07080d 70%,#151924 100%);
+  box-shadow:inset 0 1px 0 #ffffff30,inset 0 0 0 1px #ffffff0a,0 2px 0 #000,0 40px 90px -20px #000e,0 0 120px #2a5bff26}
+.chin{position:absolute;inset-inline:0;bottom:0;height:30px;display:flex;align-items:center;justify-content:center;padding:0 22px}
+.chin .brand{font-family:var(--head);font-size:.7rem;letter-spacing:.08em;color:#6b7187;text-shadow:0 1px 0 #000}
+.keys{position:absolute;inset-inline-end:40px;display:flex;align-items:center;gap:9px}
+.keys span{width:16px;height:16px;border-radius:50%;background:linear-gradient(#1c202b,#0b0d13);box-shadow:inset 0 1px 0 #ffffff1c,0 1px 0 #000;display:grid;place-items:center;color:#7c8297;font-size:10px;line-height:1}
+.led{position:absolute;inset-inline-end:22px;width:6px;height:6px;border-radius:50%;background:#5fe0ff;box-shadow:0 0 8px #5fe0ff,0 0 2px #fff}
+
+/* the glass: deep glossy navy, a vignette, and a reflection cut across it */
+.glass{container-type:inline-size;position:relative;aspect-ratio:16/9;max-height:calc(100svh - var(--floor-h) - 84px);width:100%;border-radius:8px;overflow:hidden;isolation:isolate;
+  display:grid;grid-template-rows:auto 1fr auto;padding:clamp(14px,2.2vw,28px) clamp(16px,2.6vw,34px);
+  background:
+    radial-gradient(120% 90% at 50% 45%,transparent 55%,#02061ccc 100%),
+    linear-gradient(160deg,var(--navy-hi) 0%,var(--navy) 42%,var(--navy-lo) 100%);
+  box-shadow:inset 0 0 0 1px #000}
+/* slow, deep-blue light moving behind everything: the screen is alive, but stays blue */
+.glass .light{position:absolute;inset:-25%;z-index:-2;background:radial-gradient(30% 34% at 30% 40%,#3d6dff55,transparent 70%),radial-gradient(28% 30% at 72% 68%,#2140c455,transparent 70%);filter:blur(20px);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(6%,-4%) rotate(10deg)}}
+/* fixed reflection, like light from a window falling on glossy glass */
+.glass::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+  background:linear-gradient(118deg,#ffffff24 0%,#ffffff0f 26%,transparent 26.2%),linear-gradient(180deg,#ffffff0d,transparent 30%)}
+/* a glare that sweeps across now and then */
+.glass::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
+  background:linear-gradient(110deg,transparent 40%,#ffffff22 48%,#ffffff06 52%,transparent 60%);background-size:260% 100%;background-position:130% 0;animation:glare 8s ease-in-out infinite}
+@keyframes glare{0%,60%{background-position:130% 0}90%,100%{background-position:-70% 0}}
+
+/* player bar */
+.bar{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;font-size:.92rem;position:relative;z-index:6}
+.week{line-height:1.2}
+.week small{display:block;opacity:.7;font-size:.85rem}
+.week b{font-family:var(--head);font-weight:600;font-size:clamp(1.2rem,1.9vw,1.6rem)}
+.bar nav{display:flex;gap:4px;background:#ffffff12;border:1px solid #ffffff1c;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:40px;padding:5px}
+.bar nav a{text-decoration:none;padding:6px 14px;border-radius:30px;font-weight:600;white-space:nowrap}
+.bar nav a:hover{background:#ffffff1c}
+.bar nav a.in{background:#fff;color:var(--navy)}
+
+/* centre */
+.mid{align-self:center;text-align:center;position:relative;z-index:6}
+.logo-wrap{position:relative;width:max-content;margin:0 auto clamp(6px,1.4vh,14px)}
+.logo-wrap img{height:max(80px,min(200px,16cqw));width:auto}
+/* wide screens (a wide enough glass): the logo rises into the empty middle of the top bar, so the button keeps its distance from the progress line */
+@container (min-width:940px){.logo-wrap{margin-top:calc(-1 * clamp(30px,8vh,80px))}}
+/* a smaller glass: a smaller logo and tighter gaps, so the button keeps clear of the progress line */
+@container (max-width:939px){.logo-wrap img{height:max(76px,12.5cqw)}.play{margin-top:1.4cqw}}
+h1{font-family:var(--head);font-weight:700;font-size:clamp(1.9rem,6.3cqw,4.6rem);line-height:1.1;text-shadow:0 3px 18px #020a3088}
+/* lacquer letters: a highlight on top, deep fuchsia below */
+h1 em{position:relative;font-style:normal;background:linear-gradient(180deg,var(--fuchsia-hi) 0%,#ff3d96 30%,var(--fuchsia) 52%,var(--fuchsia-lo) 78%,#c80c68 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #4a0026) drop-shadow(0 6px 14px #e3117a55)}
+/* the lacquer shine, like the play button: a white reflection on the top of the letters, set in from the edges */
+h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gradient(180deg,#ffffff00 34%,#fffffff0 42%,#ffffffa0 52%,#ffffff00 62%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:url(#lacquer)}
+.play{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(12px,2.6vh,26px);text-decoration:none;font-weight:700;font-size:1.08rem}
+/* lacquer button: glossy dome with a white highlight */
+.play i{position:relative;width:62px;height:62px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 120%,#ff4fa0 0%,transparent 45%),radial-gradient(circle at 50% 35%,#f0207f 0%,var(--fuchsia) 45%,var(--fuchsia-lo) 100%);
+  box-shadow:0 10px 26px #e3117a70,0 2px 0 #5a0030,inset 0 -3px 6px #6a0036}
+.play i::before{content:"";position:absolute;top:6px;left:14px;right:14px;height:22px;border-radius:50%;background:linear-gradient(#ffffffcc,#ffffff00)}
+.play i b{width:0;height:0;border-style:solid;border-width:11px 18px 11px 0;border-color:transparent #fff transparent transparent;margin-inline-end:4px;position:relative}
+.play i::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #e3117a99;animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.4);opacity:0}}
+.sub{display:block;font-weight:400;opacity:.7;font-size:.9rem}
+
+.foot{display:flex;align-items:center;gap:14px;font-size:.82rem;font-variant-numeric:tabular-nums;position:relative;z-index:6}
+.prog{flex:1;height:5px;border-radius:3px;background:#ffffff26;position:relative;overflow:hidden}
+.prog::after{content:"";position:absolute;inset-block:0;right:0;width:38%;border-radius:3px;background:linear-gradient(180deg,var(--fuchsia-hi),var(--fuchsia) 60%,var(--fuchsia-lo));animation:play 40s linear infinite}
+@keyframes play{from{width:0}to{width:100%}}
+.login{opacity:.85;text-decoration:none;border-bottom:1px solid #ffffff66;white-space:nowrap}
+
+/* the girl sits on the floor in front of the screen, lit blue from it, with a real contact shadow */
+/* both girls stand in the middle of the space between the screen and the page edge */
+.girl-spot{position:absolute;z-index:7;right:calc((100vw - 100%) / -4);transform:translateX(50%);bottom:calc(-1 * var(--floor-h) + 48px);height:var(--gh);pointer-events:none}
+.girl-spot img{height:100%;width:auto;position:relative;filter:drop-shadow(-8px -2px 16px #3b6cff38) drop-shadow(0 4px 4px #0008)}
+.girl-spot::before{content:"";position:absolute;left:0;right:-2%;bottom:-7%;height:18%;border-radius:50%;background:radial-gradient(closest-side,#000,#000a 50%,transparent);filter:blur(4px)}
+
+/* the standing girl stands exactly in the middle of the space between the screen and the page edge */
+.girl-spot.left{right:auto;left:calc((100vw - 100%) / -4);transform:translateX(-50%);height:calc(var(--gh) * var(--h-proud))}
+.girl-spot.left img{transform:scaleX(-1);filter:drop-shadow(8px -2px 16px #3b6cff38) drop-shadow(0 4px 4px #0008)}
+.girl-spot.left::before{left:8%;right:8%;bottom:-3%;height:9%}
+.cue{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;font-size:.82rem;opacity:.6;text-decoration:none}
+
+@media (max-width:860px){
+  .stage{width:100%}
+  :root{--floor-h:120px;--gh:150px}
+  .glass{aspect-ratio:auto;min-height:66svh;max-height:none}
+  .bar{flex-direction:column;align-items:stretch}
+  .bar nav{display:none}
+  .week{display:flex;justify-content:space-between;align-items:baseline}
+  .foot .t,.foot .login{display:none}
+  .keys span:nth-child(n+3){display:none}
+  .chin .brand{display:none}
+  .girl-spot{height:var(--gh);right:-6px;bottom:-60px;transform:none}
+  .girl-spot.left{display:none}
+}
+/* ===== BELOW THE SCREEN: the shape of direction 4, in the dark of the screen =====
+   glass cards with a thin light edge, lacquer badges, and the girls lit blue like in the hero */
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.sec{padding:clamp(70px,11vh,110px) 0;position:relative;overflow-x:clip}
+.soft{background:radial-gradient(60% 80% at 85% 0%,#1d3fb033,transparent 70%),linear-gradient(180deg,#0b1544,#091238)}
+.plain{background:var(--wall)}
+/* extra room so the cheering girl's raised hands don't crowd the section above */
+#why{padding:calc(clamp(70px,11vh,110px) + 70px) 0 calc(clamp(70px,11vh,110px) + 30px)}
+.sec + .sec{border-top:1px solid #ffffff0f}
+.sec-head{max-width:640px;margin-bottom:36px;position:relative}
+.sec-head h2{font-family:var(--head);font-weight:700;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.2}
+.sec-head p{color:#b9c3ea;margin-top:8px;font-size:1.08rem}
+
+/* glass card: dark, slightly see-through, a thin light line on its top edge */
+.glass-card{position:relative;border-radius:20px;background:linear-gradient(180deg,#ffffff0d,#ffffff05);border:1px solid #ffffff17;box-shadow:0 24px 50px -24px #000c,inset 0 1px 0 #ffffff1f;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.glass-card::before{content:"";position:absolute;top:-1px;inset-inline:22%;height:1px;background:linear-gradient(90deg,transparent,#8fb4ffaa,transparent)}
+
+/* lacquer badge, the same gloss as the play button */
+.lq{position:relative;display:grid;place-items:center;border-radius:50%;color:#fff;font-family:var(--head);font-weight:700;
+  background:radial-gradient(circle at 50% 120%,#ff4fa0 0%,transparent 45%),radial-gradient(circle at 50% 35%,#f0207f 0%,var(--fuchsia) 45%,var(--fuchsia-lo) 100%);
+  box-shadow:0 6px 16px #e3117a55,0 2px 0 #5a0030}
+.lq::before{content:"";position:absolute;top:8%;left:22%;right:22%;height:38%;border-radius:50%;background:linear-gradient(#ffffffb8,#ffffff00)}
+
+/* every girl, like the two in the opening: blue light on her edge from the content beside her, a soft drop shadow,
+   and a contact shadow on whatever she stands on */
+.doll{position:absolute;pointer-events:none}
+.doll img{display:block;height:100%;width:auto;position:relative;filter:drop-shadow(var(--lx,8px) -2px 16px #3b6cff40) drop-shadow(0 4px 4px #0008)}
+.doll::before{content:"";position:absolute;left:4%;right:4%;bottom:-4%;height:10%;border-radius:50%;background:radial-gradient(closest-side,#000,#000a 50%,transparent);filter:blur(4px)}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s;position:relative;z-index:1}
+.step{padding:26px}
+.step .lq{width:44px;height:44px;font-size:1.3rem;margin-bottom:14px}
+.step h3{font-family:var(--head);font-weight:600;font-size:1.25rem;margin-bottom:4px}
+.step p{color:#c4cdee}
+/* the thinking girl sits against the page edge, so the cut side of her desk is hidden, and her feet step down into the next section.
+   the row keeps room for her only when the free space beside the content is too narrow */
+.how{z-index:2}
+.how{--think-w:calc(var(--gh) * var(--h-think) * .689)}
+.how-row{display:grid;grid-template-columns:1fr max(0px,calc(var(--think-w) + 24px - (100vw - min(100vw,1140px)) / 2 - 20px));gap:0}
+/* mid widths: the next section steps down a little, so her feet keep clear of the cheering girl */
+@media (min-width:861px) and (max-width:1250px){#why{padding-top:calc(clamp(70px,11vh,110px) + 50px)}}
+.how .doll{left:0;bottom:calc(var(--gh) * var(--h-think) * -.1);height:calc(var(--gh) * var(--h-think));z-index:3}
+.how .doll::before{left:0;right:2%;bottom:-3%;height:8%}
+
+/* why: the list, and the quote on glossy screen-glass */
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.benefits ul{list-style:none;padding:0;display:grid;gap:16px}
+.benefits li{display:flex;gap:12px;align-items:flex-start;color:#c4cdee}
+.benefits li b{color:#fff}
+.benefits li .lq{flex:none;width:28px;height:28px;font-size:.85rem;margin-top:2px}
+.quote{min-height:calc(var(--gh) * var(--h-cheer) * .8);display:flex;flex-direction:column;justify-content:center;margin:0;border-radius:24px;padding:34px calc(var(--gh) * var(--h-cheer) * .5 + 20px) 34px 34px;position:relative;overflow:visible;
+  background:radial-gradient(120% 90% at 50% 45%,transparent 55%,#02061ccc 100%),linear-gradient(160deg,var(--navy-hi) 0%,var(--navy) 42%,var(--navy-lo) 100%);
+  box-shadow:inset 0 0 0 1px #ffffff1a,0 30px 60px -24px #000d,0 0 80px #2a5bff22}
+.quote::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,#ffffff1c 0%,#ffffff08 30%,transparent 30.2%)}
+.quote blockquote{font-size:1.25rem;line-height:1.6;margin:0;position:relative;z-index:1}
+.quote cite{display:block;margin-top:14px;font-style:normal;opacity:.75;position:relative;z-index:1}
+/* the cheering girl stands on the bottom edge of the card, on its right side; the quote is on the left */
+.quote .doll{right:-8px;bottom:-2px;height:calc(var(--gh) * var(--h-cheer));z-index:2}
+.quote .doll::before{left:14%;right:14%;bottom:-3%;height:7%}
+
+/* contact: on the right the heading, the email for questions, and the girl with the notebook below them; on the left the registration form.
+   the right side is as tall as the form: the heading at its top, the girl's shoes at its bottom */
+#contact{padding:clamp(50px,7vh,70px) 0}
+.contact{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:stretch}
+.contact-side{display:flex;flex-direction:column;align-items:flex-start;position:relative}
+.contact-side h2{font-family:var(--head);font-weight:700;font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.2}
+.contact-side>p{color:#b9c3ea;margin-top:10px;font-size:1.08rem}
+.mail{display:inline-flex;align-items:center;gap:10px;margin-top:14px;color:#fff;font-weight:600;font-size:1.1rem;text-decoration:none;direction:ltr;
+  padding:10px 16px;border-radius:12px;border:1px solid #ffffff26;background:#ffffff0a;transition:border-color .2s,background .2s}
+.mail:hover{border-color:var(--fuchsia-hi);background:#e3117a1a}
+.mail:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mail svg{width:20px;height:20px;flex:none;color:var(--fuchsia-hi)}
+.contact-side .doll{position:absolute;bottom:0;right:12px;height:min(calc(var(--gh) * var(--h-note)),calc(100% - 200px));--lx:-8px}   /* 200px keeps a gap under the email */
+.contact-side .doll::before{left:14%;right:14%;bottom:-3%;height:7%}
+.lead-form{padding:30px 32px;display:grid;gap:20px}
+.form-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid #ffffff17}
+.form-head h3{font-family:var(--head);font-weight:600;font-size:1.3rem}
+.form-head span{font-size:.85rem;color:#8e97bd}
+.fields{display:grid;gap:16px}
+.lead-form label.f{font-weight:600;display:grid;gap:6px;color:#dbe2fa}
+.lead-form input{font:inherit;color:#fff;padding:10px 14px;min-height:46px;border-radius:12px;border:1px solid #ffffff26;background:#050b26b3;transition:border-color .2s,box-shadow .2s}
+.lead-form input:focus{outline:none;border-color:var(--fuchsia-hi);box-shadow:0 0 0 1px var(--fuchsia-hi)}
+.lead-form [aria-invalid="true"]{border-color:var(--fuchsia-hi)}
+.form-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.send{position:relative;font-family:var(--head);font-weight:600;font-size:1.08rem;color:#fff;border:0;cursor:pointer;padding:12px 56px;min-height:46px;border-radius:12px;
+  background:linear-gradient(180deg,#ea1a7b 0%,var(--fuchsia-lo) 100%);
+  box-shadow:0 8px 20px #e3117a40,inset 0 1px 0 #ffffff33;transition:filter .2s}
+.send:hover{filter:brightness(1.08)}
+.send:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.thanks{font-weight:600;color:#ffd1e6}
+.small{font-size:.85rem;color:#8e97bd}
+
+/* footer */
+.site-foot{background:#050a1c;color:#b9c3ea;padding:30px 0;border-top:1px solid #ffffff12}
+.site-foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.site-foot a{color:#fff}
+
+@media (max-width:860px){
+  .benefits{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .how-row{grid-template-columns:1fr}
+  .how .doll{position:relative;display:block;width:max-content;left:auto;bottom:auto;margin:0 auto calc(-1 * clamp(70px,11vh,110px))}
+  .quote{min-height:0;padding:28px 28px calc(var(--gh) * var(--h-cheer) + 8px)}
+  .quote .doll{right:16px}
+  .contact{grid-template-columns:1fr;gap:28px}
+  .contact-side .doll{display:none}
+  .lead-form{padding:24px 20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
