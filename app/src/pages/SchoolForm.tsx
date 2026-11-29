@@ -5,6 +5,9 @@ import type { School, SchoolInput } from '../lib/types'
 
 type Props = {
   school?: School
+  /** Prefill for a new school (e.g. from a lead). */
+  initial?: Partial<SchoolInput> & { emails?: string[] }
+  title?: string
   onClose: () => void
   onSave: (data: SchoolInput, emails: string[]) => Promise<string | void>
 }
@@ -18,9 +21,9 @@ function Field({ id, label, value, type = 'text', ltr }: { id: string; label: st
   )
 }
 
-export function SchoolForm({ school, onClose, onSave }: Props) {
+export function SchoolForm({ school, initial, title, onClose, onSave }: Props) {
   const nextAug = toIso(new Date(today().getMonth() >= 8 ? today().getFullYear() + 1 : today().getFullYear(), 7, 31))
-  const v = school ?? { name: '', city: '', contact_name: '', phone: '', start_date: toIso(today()), end_date: nextAug, is_trial: false, notes: '' }
+  const v = school ?? { name: '', city: '', contact_name: '', phone: '', start_date: toIso(today()), end_date: nextAug, is_trial: false, notes: '', ...initial }
 
   async function submit(f: HTMLFormElement) {
     const req = [...f.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')]
@@ -61,7 +64,7 @@ export function SchoolForm({ school, onClose, onSave }: Props) {
   }
 
   return (
-    <Dialog title={school ? 'עריכת פרטים' : 'הוספת בית ספר'} okText={school ? 'שמירה' : 'הוספה'} onClose={onClose} onSubmit={submit}>
+    <Dialog title={title ?? (school ? 'עריכת פרטים' : 'הוספת בית ספר')} okText={school ? 'שמירה' : 'הוספה'} onClose={onClose} onSubmit={submit}>
       <Field id="name" label="שם בית הספר" value={v.name} />
       <div className="two">
         <Field id="city" label="עיר" value={v.city} />
@@ -71,7 +74,7 @@ export function SchoolForm({ school, onClose, onSave }: Props) {
       {!school && (
         <label className="s-field" htmlFor="d-emails">
           מיילים מורשים לכניסה
-          <textarea id="d-emails" name="emails" dir="ltr" required />
+          <textarea id="d-emails" name="emails" dir="ltr" required defaultValue={initial?.emails?.join('\n') ?? ''} />
           <small>מייל אחד בכל שורה.</small>
         </label>
       )}
