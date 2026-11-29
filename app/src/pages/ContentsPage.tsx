@@ -1,0 +1,259 @@
+// תכנים (owner): every parasha by book, with its active content or "חסר תוכן".
+// On top: this week's parasha and next week's (computed from the Hebrew calendar).
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Dialog } from '../components/Dialog'
+import { Icon } from '../components/Icon'
+import { Poster } from '../components/Poster'
+import { useToast } from '../components/Toast'
+import { kindOf, matchParasha, replaceContent, restorePrevious, signedUrl } from '../lib/contents'
+import { dayMonth, thisAndNext, type Week } from '../lib/parasha'
+import { fmt, today } from '../lib/schools'
+import { supabase } from '../lib/supabase'
+import { BOOKS, type Content, type Parasha } from '../lib/types'
+
+type Modal =
+  | { type: 'upload'; parasha: Parasha }
+  | { type: 'restore'; parasha: Parasha }
+  | { type: 'bulk'; all: boolean }
+  | { type: 'view'; parasha: Parasha; url: string; kind: 'video' | 'image' }
+  | null
+
+const date = (iso: string) => fmt(iso.slice(0, 10))
+
+export function ContentsPage() {
+  const [parashot, setParashot] = useState<Parasha[] | null>(null)
+  const [contents, setContents] = useState<Content[]>([])
+  const [error, setError] = useState('')
+  const [q, setQ] = useState('')
+  const [book, setBook] = useState<string>('all')
+  const [modal, setModal] = useState<Modal>(null)
+  const toast = useToast()
+  const h1 = useRef<HTMLHeadingElement>(null)
+  const [thisWeek, nextWeek] = useMemo(() => thisAndNext(today()), [])
+
+  const load = useCallback(async () => {
+    setError('')
+    const [p, c] = await Promise.all([
+      supabase.from('parashot').select('*').order('id'),
+      supabase.from('contents').select('*').order('uploaded_at', { ascending: false }),
+    ])
+    if (p.error || c.error) return setError((p.error ?? c.error)!.message)
+    setParashot(p.data)
+    setContents(c.data)
+  }, [])
+
+  useEffect(() => {
+    document.title = 'תכנים · פרשה בהפסקה'
+    h1.current?.focus()
+    load()
+  }, [load])
+
+  const active = useMemo(() => new Map(contents.filter((c) => c.is_active).map((c) => [c.parasha_id, c])), [contents])
+  const previous = (id: number) => contents.find((c) => c.parasha_id === id && !c.is_active) // newest first
+  const byId = useMemo(() => new Map((parashot ?? []).map((p) => [p.id, p])), [parashot])
+
+  async function view(p: Parasha) {
+    const c = active.get(p.id)
+    if (!c?.file_path) return
+    try { setModal({ type: 'view', parasha: p, url: await signedUrl(c.file_path), kind: c.kind }) }
+    catch (e) { toast('לא הצלחתי לפתוח את הקובץ: ' + (e as Error).message) }
+  }
+
+  if (error) return (
+    <div className="s-error glass-card" role="alert">
+      <p>לא הצלחתי לטעון את התכנים: {error}</p>
+      <button className="s-btn" onClick={load}>לנסות שוב</button>
+    </div>
+  )
+
+  const head = (
+    <div className="s-head">
+      <div>
+        <h1 className="s-h1" ref={h1} tabIndex={-1}>תכנים</h1>
+        {parashot && <p>{active.size} מתוך {parashot.length} פרשות עם תוכן. המערכת בוחרת לבד את התוכן של כל שבוע.</p>}
+      </div>
+      <div className="s-actions">
+        <button className="s-btn" onClick={() => setModal({ type: 'bulk', all: false })}>החלפת חומש שלם</button>
+        <button className="s-btn" onClick={() => setModal({ type: 'bulk', all: true })}>החלפת כל התכנים</button>
+      </div>
+    </div>
+  )
+  if (!parashot) return <>{head}<p className="s-loading" role="status">טוענת את התכנים…</p></>
+
+  const missingNext = nextWeek.ids.length > 0 && !nextWeek.ids.some((id) => active.has(id))
+  const names = (w: Week) => w.ids.map((id) => byId.get(id)?.name).join('־')
+
+  const weekCard = (w: Week, label: string) => {
+    const p = byId.get(w.ids[0])
+    const c = w.ids.map((id) => active.get(id)).find(Boolean)
+    return (
+      <div className="glass-card" key={label}>
+        {p ? <Poster id={p.id} name={names(w)} content={c} /> : <div className="s-poster none" role="img" aria-label="שבת של חג"><b>חג</b></div>}
+        <div>
+          <div className="lbl">{label} · שבת {dayMonth(w.shabbat)}</div>
+          <h2>{p ? `פרשת ${names(w)}` : 'שבת של חג, בלי פרשה רגילה'}</h2>
+          {p && (
+            <>
+              <div className="meta">{c ? <><span className="s-badge has">יש תוכן</span>{c.description}</> : <span className="s-badge missing">חסר תוכן</span>}</div>
+              <button className={`s-btn small ${c ? '' : 'primary'}`} onClick={() => setModal({ type: 'upload', parasha: p })}>
+                <Icon name="up" />{c ? 'החלפה' : 'העלאת תוכן'}
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+    )
+  }
+
+  const query = q.trim()
+  const books = BOOKS.map((b) => ({ b, rows: parashot.filter((p) => p.book === b && (!query || p.name.includes(query))) }))
+    .filter(({ b, rows }) => (book === 'all' || book === b) && rows.length)
+
+  return (
+    <>
+      {head}
+      {missingNext && (
+        <div className="s-banner"><Icon name="cal" /><span>לפרשת <b>{names(nextWeek)}</b>, בשבוע הבא, עוד אין תוכן.</span></div>
+      )}
+      <div className="s-now">{weekCard(thisWeek, 'השבוע')}{weekCard(nextWeek, 'השבוע הבא')}</div>
+
+      <div className="s-tools">
+        <label className="s-field" htmlFor="c-q">
+          חיפוש פרשה
+          <input id="c-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="למשל: וישב" autoComplete="off" />
+        </label>
+        <fieldset className="s-chips">
+          <legend>סינון לפי חומש</legend>
+          {['all', ...BOOKS].map((b) => (
+            <button key={b} type="button" aria-pressed={book === b} onClick={() => setBook(b)}>{b === 'all' ? 'הכל' : b}</button>
+          ))}
+        </fieldset>
+      </div>
+
+      {books.length === 0 ? (
+        <div className="glass-card s-empty">לא נמצאה פרשה בשם "{query}".</div>
+      ) : books.map(({ b, rows }) => {
+        const miss = rows.filter((p) => !active.has(p.id)).length
+        return (
+          <section className="s-book glass-card" key={b} aria-label={`חומש ${b}`}>
+            <h2>חומש {b}<span>{miss ? `${miss} חסרים` : 'הכל מוכן'}</span></h2>
+            {rows.map((p) => {
+              const c = active.get(p.id)
+              const prev = previous(p.id)
+              const isThis = thisWeek.ids.includes(p.id)
+              return (
+                <div className={`s-row ${isThis ? 'this' : ''}`} key={p.id}>
+                  <Poster id={p.id} name={p.name} content={c} />
+                  <div>
+                    <h3>{p.name} {isThis && <span className="s-badge soon">השבוע</span>}</h3>
+                    <div className="d">
+                      {c ? <>{c.description} · {c.kind === 'image' ? 'תמונה' : `סרטון${c.duration ? ' ' + c.duration : ''}`} · הועלה {date(c.uploaded_at)}</> : 'עוד לא הועלה תוכן'}
+                      {c && prev && <span className="prev"> (יש גרסה קודמת מ־{date(prev.uploaded_at)})</span>}
+                    </div>
+                  </div>
+                  {c ? <span className="s-badge has">יש תוכן</span> : <span className="s-badge missing">חסר תוכן</span>}
+                  <div className="btns">
+                    {c?.file_path && <button className="s-btn small" onClick={() => view(p)} aria-label={`צפייה בתוכן של פרשת ${p.name}`}>צפייה</button>}
+                    {c && prev && <button className="s-btn small" onClick={() => setModal({ type: 'restore', parasha: p })} aria-label={`חזרה לתוכן הקודם של פרשת ${p.name}`}>חזרה לקודם</button>}
+                    <button className={`s-btn small ${c ? '' : 'primary'}`} onClick={() => setModal({ type: 'upload', parasha: p })} aria-label={`${c ? 'החלפת' : 'העלאת'} תוכן לפרשת ${p.name}`}>
+                      <Icon name="up" />{c ? 'החלפה' : 'העלאה'}
+                    </button>
+                  </div>
+                </div>
+              )
+            })}
+          </section>
+        )
+      })}
+
+      {modal?.type === 'upload' && (
+        <UploadDialog parasha={modal.parasha} current={active.get(modal.parasha.id)} onClose={() => setModal(null)}
+          onDone={async () => { await load(); toast(`התוכן של פרשת ${modal.parasha.name} נשמר.`) }} />
+      )}
+      {modal?.type === 'restore' && (() => {
+        const cur = active.get(modal.parasha.id)!, prev = previous(modal.parasha.id)!
+        return (
+          <Dialog title={`חזרה לתוכן הקודם של פרשת ${modal.parasha.name}?`} okText="חזרה לקודם" onClose={() => setModal(null)}
+            onSubmit={async () => { await restorePrevious(cur, prev); await load(); toast(`פרשת ${modal.parasha.name} חזרה לתוכן הקודם.`) }}>
+            <p>יחזור: "{prev.description}" (מ־{date(prev.uploaded_at)}). התוכן הנוכחי יישמר כגרסה קודמת.</p>
+          </Dialog>
+        )
+      })()}
+      {modal?.type === 'bulk' && (
+        <BulkDialog all={modal.all} parashot={parashot} active={active} onClose={() => setModal(null)}
+          onDone={async (msg) => { await load(); toast(msg) }} />
+      )}
+      {modal?.type === 'view' && (
+        <Dialog title={`פרשת ${modal.parasha.name}`} okText="סגירה" noCancel onClose={() => setModal(null)} onSubmit={() => {}}>
+          {modal.kind === 'video'
+            ? <video src={modal.url} controls style={{ width: '100%', borderRadius: 12 }} />
+            : <img src={modal.url} alt={`התוכן של פרשת ${modal.parasha.name}`} style={{ width: '100%', borderRadius: 12 }} />}
+        </Dialog>
+      )}
+    </>
+  )
+}
+
+function UploadDialog({ parasha, current, onClose, onDone }: { parasha: Parasha; current?: Content; onClose: () => void; onDone: () => Promise<void> }) {
+  return (
+    <Dialog title={`${current ? 'החלפת' : 'העלאת'} תוכן: פרשת ${parasha.name}`} okText="שמירה" onClose={onClose}
+      onSubmit={async (f) => {
+        const input = f.elements.namedItem('file') as HTMLInputElement
+        const file = input.files?.[0]
+        if (!file) { input.setAttribute('aria-invalid', 'true'); input.focus(); return 'יש לבחור קובץ.' }
+        if (!kindOf(file)) { input.setAttribute('aria-invalid', 'true'); return 'אפשר להעלות רק סרטון או תמונה.' }
+        const desc = (f.elements.namedItem('desc') as HTMLInputElement).value.trim() || file.name.replace(/\.[^.]+$/, '')
+        await replaceContent(parasha.id, file, desc, current)
+        await onDone()
+      }}>
+      <label className="s-field" htmlFor="u-file">
+        הקובץ
+        <input id="u-file" name="file" type="file" accept="video/*,image/*" />
+        <small>סרטון או תמונה. הסוג נקבע לפי הקובץ.</small>
+      </label>
+      <label className="s-field" htmlFor="u-desc">
+        תיאור קצר
+        <input id="u-desc" name="desc" defaultValue={current?.description ?? ''} placeholder="למשל: יוסף והכתונת" />
+      </label>
+      {current && <p>התוכן הנוכחי נשמר כגרסה קודמת, ואפשר לחזור אליו.</p>}
+    </Dialog>
+  )
+}
+
+function BulkDialog({ all, parashot, active, onClose, onDone }: {
+  all: boolean; parashot: Parasha[]; active: Map<number, Content>; onClose: () => void; onDone: (msg: string) => Promise<void>
+}) {
+  const [progress, setProgress] = useState('')
+  return (
+    <Dialog title={all ? 'החלפת כל התכנים' : 'החלפת חומש שלם'} okText="החלפה" onClose={onClose}
+      onSubmit={async (f) => {
+        const input = f.elements.namedItem('files') as HTMLInputElement
+        const files = [...(input.files ?? [])]
+        if (!files.length) { input.setAttribute('aria-invalid', 'true'); input.focus(); return 'יש לבחור לפחות קובץ אחד.' }
+        const scope = all ? parashot : parashot.filter((p) => p.book === (f.elements.namedItem('book') as HTMLSelectElement).value)
+        const matched = files.map((file) => ({ file, p: matchParasha(file.name, scope) }))
+        const bad = matched.filter((m) => !m.p || !kindOf(m.file)).map((m) => m.file.name)
+        if (bad.length) return `לא מצאתי פרשה${all ? '' : ' בחומש הזה'} לקבצים: ${bad.join(', ')}. שם הקובץ צריך להיות שם הפרשה, למשל "וישב.mp4".`
+        for (const [i, m] of matched.entries()) {
+          setProgress(`מעלה ${i + 1} מתוך ${matched.length}: ${m.p!.name}`)
+          await replaceContent(m.p!.id, m.file, `תוכן חדש לפרשת ${m.p!.name}`, active.get(m.p!.id))
+        }
+        await onDone(`${matched.length} פרשות קיבלו תוכן חדש.`)
+      }}>
+      {all
+        ? <p>כל קובץ מחליף את התוכן של הפרשה שבשם שלו, בכל החומשים. למשל בתחילת שנה.</p>
+        : (
+          <label className="s-field" htmlFor="b-book">
+            חומש
+            <select id="b-book" name="book">{BOOKS.map((b) => <option key={b} value={b}>{b}</option>)}</select>
+          </label>
+        )}
+      <label className="s-field" htmlFor="b-files">
+        הקבצים
+        <input id="b-files" name="files" type="file" accept="video/*,image/*" multiple />
+        <small>שם כל קובץ הוא שם הפרשה, למשל "וישב.mp4". התכנים הנוכחיים נשמרים כגרסה קודמת.</small>
+      </label>
+      <p role="status">{progress}</p>
+    </Dialog>
+  )
+}

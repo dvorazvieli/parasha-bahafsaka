@@ -15,6 +15,7 @@ const PATHS = {
     </>
   ),
   x: <path d="M6 6l12 12M18 6L6 18" />,
+  up: <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />,
   plus: <path d="M12 5v14M5 12h14" />,
   edit: <path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4" />,
   cal: <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />,
