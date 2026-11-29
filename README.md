@@ -30,6 +30,8 @@
 
 - החזרת נתוני הדמה להתחלה: `node scripts/reset-dummy-data.mjs` (מוחק את הקבצים שהועלו, ומריץ את `supabase/seed.sql`).
 
+- **באוויר:** https://parasha-bahafsaka.vercel.app (Vercel, הפרויקט parasha-bahafsaka, תיקיית השורש `app`). בינתיים העלאה מהמחשב עם `vercel deploy --prod`, עד ש־Vercel יקבל גישה לריפו ב־GitHub.
+
 ## מה בדרך
 - התוכן של השבוע וההקרנה לבתי הספר, כניסה עם גוגל והרשאות, ועלייה לאוויר ב־Vercel.
 
