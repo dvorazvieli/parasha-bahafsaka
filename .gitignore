@@ -8,3 +8,7 @@ qa/
 
 .vercel
 בדיקות/
+client_secret*.json
+client-secret*.json
+*.enc
+גיבויים/
