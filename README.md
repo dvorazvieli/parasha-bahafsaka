@@ -17,7 +17,7 @@
 ## מה כבר בנוי
 - התכנון: [system-plan.md](system-plan.md) (המערכת) ו־[tables-plan.md](tables-plan.md) (הטבלאות).
 - מסד נתונים ב־Supabase, עם הטבלאות ונתוני דמה: [supabase/](supabase/) (המבנה ב־migrations, והדמה ב־seed.sql).
-- גיבוי לילי ודופק שלא נותן למסד להירדם: [keep-my-data.yml](.github/workflows/keep-my-data.yml). הגיבויים נשמרים 30 יום, בלשונית Actions.
+- גיבוי: [backup.yml](.github/workflows/backup.yml) שומר כל לילה את כל הטבלאות (אקסל ו־SQL), מוצפנים, בתיקייה בגוגל דרייב, 14 יום אחורה. [keep-alive.yml](.github/workflows/keep-alive.yml) מעירה את המסד כל 3 ימים. מפתח ההצפנה לא בגיט: קובץ במסמכים ודף מודפס.
 
 - דף הבית: בתוך האפליקציה (`app/src/pages/Home.tsx`). טופס ההרשמה שומר פנייה אמיתית, ו"כניסה למערכת" מוביל למסכים של בעלת העסק (עד שתהיה כניסה עם גוגל). [home.html](home.html) נשאר כתיעוד של העיצוב שאושר.
 - סקיל המותג: [brand-parasha-bahafsaka](.claude/skills/brand-parasha-bahafsaka/SKILL.md) (צבעים, גופנים, לוגו, הבובות).
