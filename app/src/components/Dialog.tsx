@@ -5,13 +5,15 @@ type Props = {
   title: string
   okText: string
   danger?: boolean
+  /** Only one button (e.g. a preview that is just closed). */
+  noCancel?: boolean
   onClose: () => void
   /** Return an error message to keep the dialog open, or nothing to close it. */
   onSubmit: (form: HTMLFormElement) => Promise<string | void> | string | void
   children?: ReactNode
 }
 
-export function Dialog({ title, okText, danger, onClose, onSubmit, children }: Props) {
+export function Dialog({ title, okText, danger, noCancel, onClose, onSubmit, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const [error, setError] = useState('')
@@ -47,7 +49,7 @@ export function Dialog({ title, okText, danger, onClose, onSubmit, children }: P
         <p className="err" role="alert">{error}</p>
         <div className="foot-btns">
           <button className={`s-btn ${danger ? 'danger' : 'primary'}`} type="submit" disabled={busy}>{busy ? 'שומרת…' : okText}</button>
-          <button className="s-btn" type="button" onClick={onClose}>ביטול</button>
+          {!noCancel && <button className="s-btn" type="button" onClick={onClose}>ביטול</button>}
         </div>
       </form>
     </dialog>
