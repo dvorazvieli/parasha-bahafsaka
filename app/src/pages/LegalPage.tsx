@@ -2,7 +2,7 @@
 // Same look as the accessibility statement.
 import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { SkipLink } from '../components/AccessibilityMenu'
+import { AccessibilityMenu, SkipLink } from '../components/AccessibilityMenu'
 
 export const CONTACT_EMAIL = 'shalom@parasha-bahafsaka.co.il' // made up, like the home page, until the client gives a real one
 export const LEGAL_UPDATED = '29.11.2026'
@@ -16,6 +16,7 @@ export function LegalPage({ title, children }: { title: string; children: ReactN
   return (
     <div className="a11y-page">
       <SkipLink />
+      <AccessibilityMenu place="float" />
       <main id="main" tabIndex={-1} className="s-inner a11y-doc glass-card legal-doc">
         <Link className="s-back" to="/about">→ אודות פרשה בהפסקה</Link>
         <h1 className="s-h1">{title}</h1>

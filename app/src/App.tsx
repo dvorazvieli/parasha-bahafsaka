@@ -1,7 +1,6 @@
 // The routes. The owner's screens share one frame with the menu.
 // Screens not built yet show "בקרוב" (they can be seen in screens-spec.html).
 import { Route, Routes } from 'react-router-dom'
-import { AccessibilityMenu } from './components/AccessibilityMenu'
 import { CookieNotice } from './components/CookieNotice'
 import { OwnerShell } from './components/OwnerShell'
 import { ToastProvider } from './components/Toast'
@@ -34,7 +33,6 @@ export default function App() {
           <Route path="*" element={<ComingSoon title="המסך לא נמצא" />} />
         </Route>
       </Routes>
-      <AccessibilityMenu />
       <CookieNotice />
     </ToastProvider>
   )
