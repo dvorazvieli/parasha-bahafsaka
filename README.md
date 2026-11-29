@@ -31,6 +31,7 @@
 - החזרת נתוני הדמה להתחלה: `node scripts/reset-dummy-data.mjs` (מוחק את הקבצים שהועלו, ומריץ את `supabase/seed.sql`).
 
 - נגישות: כפתור "נגישות" בכל מסך, "דילוג לתוכן", ודף [הצהרת נגישות](https://parasha-bahafsaka.vercel.app/accessibility) (תקן 5568, AA). בדיקת QA: [docs/qa-report.md](docs/qa-report.md).
+- דפים פתוחים, בלי כניסה: [אודות](https://parasha-bahafsaka.vercel.app/about), [מדיניות פרטיות](https://parasha-bahafsaka.vercel.app/privacy) ו[תנאי שימוש](https://parasha-bahafsaka.vercel.app/terms), והודעת עוגיות. המידע שעליו הם מבוססים: [docs/legal-info.md](docs/legal-info.md).
 - **באוויר:** https://parasha-bahafsaka.vercel.app (Vercel, הפרויקט parasha-bahafsaka, תיקיית השורש `app`). Vercel מחובר לריפו: כל מיזוג ל־main עולה לאוויר לבד, ולכל Pull Request יש כתובת בדיקה זמנית.
 
 ## מה בדרך

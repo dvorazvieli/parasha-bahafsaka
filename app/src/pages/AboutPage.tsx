@@ -38,6 +38,8 @@ export function AboutPage() {
         <p><a href={`mailto:${EMAIL}`}><bdi>{EMAIL}</bdi></a></p>
 
         <nav className="about-links" aria-label="דפים נוספים">
+          <Link to="/privacy">מדיניות פרטיות</Link>
+          <Link to="/terms">תנאי שימוש</Link>
           <Link to="/accessibility">הצהרת נגישות</Link>
         </nav>
         <p className="about-copy">© <bdi>2026</bdi> {NAME}</p>

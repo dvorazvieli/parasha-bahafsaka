@@ -2,6 +2,7 @@
 // Screens not built yet show "בקרוב" (they can be seen in screens-spec.html).
 import { Route, Routes } from 'react-router-dom'
 import { AccessibilityMenu } from './components/AccessibilityMenu'
+import { CookieNotice } from './components/CookieNotice'
 import { OwnerShell } from './components/OwnerShell'
 import { ToastProvider } from './components/Toast'
 import { AboutPage } from './pages/AboutPage'
@@ -10,8 +11,10 @@ import { ComingSoon } from './pages/ComingSoon'
 import { ContentsPage } from './pages/ContentsPage'
 import { Home } from './pages/Home'
 import { LeadsPage } from './pages/LeadsPage'
+import { PrivacyPage } from './pages/PrivacyPage'
 import { SchoolPage } from './pages/SchoolPage'
 import { SchoolsPage } from './pages/SchoolsPage'
+import { TermsPage } from './pages/TermsPage'
 
 export default function App() {
   return (
@@ -20,6 +23,8 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/accessibility" element={<AccessibilityPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
         <Route element={<OwnerShell />}>
           <Route path="/schools" element={<SchoolsPage />} />
           <Route path="/schools/:id" element={<SchoolPage />} />
@@ -30,6 +35,7 @@ export default function App() {
         </Route>
       </Routes>
       <AccessibilityMenu />
+      <CookieNotice />
     </ToastProvider>
   )
 }
