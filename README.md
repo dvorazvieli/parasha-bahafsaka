@@ -16,7 +16,7 @@
 
 ## מה כבר בנוי
 - התכנון: [system-plan.md](system-plan.md) (המערכת) ו־[tables-plan.md](tables-plan.md) (הטבלאות).
-- מסד נתונים ב־Supabase, מחובר.
+- מסד נתונים ב־Supabase, עם הטבלאות ונתוני דמה: [supabase/](supabase/) (המבנה ב־migrations, והדמה ב־seed.sql).
 - גיבוי לילי ודופק שלא נותן למסד להירדם: [keep-my-data.yml](.github/workflows/keep-my-data.yml). הגיבויים נשמרים 30 יום, בלשונית Actions.
 
 - דף הבית: [home.html](home.html). נפתח בדפדפן בלחיצה כפולה. הטופס עוד לא שומר.
