@@ -4,6 +4,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { OwnerShell } from './components/OwnerShell'
 import { ToastProvider } from './components/Toast'
 import { ComingSoon } from './pages/ComingSoon'
+import { LeadsPage } from './pages/LeadsPage'
 import { SchoolPage } from './pages/SchoolPage'
 import { SchoolsPage } from './pages/SchoolsPage'
 
@@ -17,7 +18,7 @@ export default function App() {
           <Route path="/schools" element={<SchoolsPage />} />
           <Route path="/schools/:id" element={<SchoolPage />} />
           <Route path="/contents" element={<ComingSoon title="תכנים" />} />
-          <Route path="/leads" element={<ComingSoon title="פניות" />} />
+          <Route path="/leads" element={<LeadsPage />} />
           <Route path="/weekly" element={<ComingSoon title="תצוגה מקדימה" />} />
           <Route path="*" element={<ComingSoon title="המסך לא נמצא" />} />
         </Route>
