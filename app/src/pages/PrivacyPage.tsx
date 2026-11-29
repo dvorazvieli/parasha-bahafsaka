@@ -1,5 +1,5 @@
 // מדיניות פרטיות, at /privacy. Wording approved 29.11.2026. Source of facts: docs/legal-info.md.
-// Only what happens today: when Google login or the Drive backup are added, update sections 2, 4, 5 and 7.
+// Only what happens today. Drive backup added 29.11.2026 (sections 3, 4, 5). When Google login is added, update sections 2, 4, 5 and 7.
 import { LegalPage, Mail } from './LegalPage'
 
 export function PrivacyPage() {
@@ -17,19 +17,20 @@ export function PrivacyPage() {
       </ul>
 
       <h2>3. למה אנחנו משתמשים במידע</h2>
-      <p>כדי לחזור למי שפנתה, ולנהל את המנויים של בתי הספר. המידע נשמר עד שבעלת העסק מוחקת אותו. אחרי מחיקה, הוא נשאר בעותקי הגיבוי עד <bdi>30</bdi> יום.</p>
+      <p>כדי לחזור למי שפנתה, ולנהל את המנויים של בתי הספר. המידע נשמר עד שבעלת העסק מוחקת אותו. אחרי מחיקה, הוא נשאר בעותקי הגיבוי עד <bdi>14</bdi> יום.</p>
 
       <h2>4. שיתוף עם צדדים שלישיים</h2>
       <p>אנחנו לא מוכרים מידע ולא מעבירים אותו לאחרים. השירותים שהאתר עובד איתם:</p>
       <ul>
         <li><strong><bdi>Supabase</bdi>:</strong> המסד שבו נשמר המידע, בשרתים באירופה.</li>
         <li><strong><bdi>Vercel</bdi>:</strong> מארח את האתר באינטרנט.</li>
-        <li><strong><bdi>GitHub</bdi>:</strong> שומר את הקוד של האתר, ועותק גיבוי של המידע לכל היותר <bdi>30</bdi> יום.</li>
+        <li><strong><bdi>GitHub</bdi>:</strong> שומר את הקוד של האתר.</li>
+        <li><strong><bdi>Google Drive</bdi>:</strong> שומר בכל לילה עותק גיבוי מוצפן של המידע, <bdi>14</bdi> יום אחורה.</li>
         <li><strong><bdi>Google Fonts</bdi>:</strong> הגופנים באתר נטענים מגוגל, ולכן הדפדפן פונה לשרתים של גוגל, וגוגל רואה את כתובת ה־<bdi>IP</bdi>.</li>
       </ul>
 
       <h2>5. אבטחת מידע</h2>
-      <p>התקשורת בין הדפדפן לאתר ולמסד מוצפנת (<bdi>HTTPS</bdi>). כללי הגישה למידע כתובים במסד עצמו.</p>
+      <p>התקשורת בין הדפדפן לאתר ולמסד מוצפנת (<bdi>HTTPS</bdi>), וגם עותקי הגיבוי מוצפנים. כללי הגישה למידע כתובים במסד עצמו.</p>
 
       <h2>6. זכויות המשתמש</h2>
       <p>לפי חוק הגנת הפרטיות, התשמ"א־1981, ולפי ה־<bdi>GDPR</bdi> כשהוא חל, כל מי שמידע עליה נשמר כאן יכולה לבקש לראות אותו, לתקן אותו או למחוק אותו. זה כולל גם אנשי קשר ונציגות של בתי ספר. פונים במייל שבסעיף 9.</p>
