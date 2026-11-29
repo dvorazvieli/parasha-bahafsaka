@@ -2,7 +2,7 @@
 // (until login with Google is built, straight to the owner's screens). The form saves a real lead.
 import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { SkipLink } from '../components/AccessibilityMenu'
+import { AccessibilityMenu, SkipLink } from '../components/AccessibilityMenu'
 import { EMAIL_RE } from '../lib/schools'
 import { supabase } from '../lib/supabase'
 import './home.css'
@@ -60,6 +60,7 @@ export function Home() {
                     <a href="#why">למה אנחנו</a>
                     <a href="#contact">יצירת קשר</a>
                   </nav>
+                  <AccessibilityMenu place="bar" />
                 </div>
                 <div className="mid">
                   <div className="logo-wrap"><img src="/brand/logo-transparent.png?v=3" alt="פרשה בהפסקה" /></div>

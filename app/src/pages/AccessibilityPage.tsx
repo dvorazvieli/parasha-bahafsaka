@@ -2,13 +2,14 @@
 // only what was actually checked and built is written here. Contact details: not known yet, nothing invented.
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { SkipLink } from '../components/AccessibilityMenu'
+import { AccessibilityMenu, SkipLink } from '../components/AccessibilityMenu'
 
 export function AccessibilityPage() {
   useEffect(() => { document.title = 'הצהרת נגישות · פרשה בהפסקה' }, [])
   return (
     <div className="a11y-page">
       <SkipLink />
+      <AccessibilityMenu place="float" />
       <main id="main" tabIndex={-1} className="s-inner a11y-doc glass-card">
         <Link className="s-back" to="/">→ לדף הבית</Link>
         <h1 className="s-h1">הצהרת נגישות</h1>

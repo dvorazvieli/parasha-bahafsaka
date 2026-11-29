@@ -60,7 +60,7 @@ img{display:block}
 @keyframes glare{0%,60%{background-position:130% 0}90%,100%{background-position:-70% 0}}
 
 /* player bar */
-.bar{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;font-size:.92rem;position:relative;z-index:6}
+.bar{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;font-size:.92rem;position:relative;z-index:7}
 .week{line-height:1.2}
 .week small{display:block;opacity:.7;font-size:.85rem}
 .week b{font-family:var(--head);font-weight:600;font-size:clamp(1.2rem,1.9vw,1.6rem)}
@@ -117,6 +117,7 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
   .glass{aspect-ratio:auto;min-height:66svh;max-height:none}
   .bar{flex-direction:column;align-items:stretch}
   .bar nav{display:none}
+  .bar .a11y{align-self:flex-start}
   .week{display:flex;justify-content:space-between;align-items:baseline}
   .foot .t,.foot .login{display:none}
   .keys span:nth-child(n+3){display:none}

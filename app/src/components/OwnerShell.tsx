@@ -5,7 +5,7 @@ import { NavLink, Outlet } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { Icon, type IconName } from './Icon'
 import { ThemeSwitch, useSystemTheme } from './ThemeSwitch'
-import { SkipLink } from './AccessibilityMenu'
+import { AccessibilityMenu, SkipLink } from './AccessibilityMenu'
 
 const MENU: { to: string; label: string; icon: IconName; soon?: boolean }[] = [
   { to: '/contents', label: 'תכנים', icon: 'film' },
@@ -54,7 +54,7 @@ export function OwnerShell() {
             <span className="soon-tag">בקרוב</span>
           </NavLink>
         </nav>
-        <div className="s-who"><ThemeSwitch theme={theme} setTheme={setTheme} /><span>גרסת קורס: נתונים בדויים, עוד בלי כניסה</span><NavLink to="/accessibility">הצהרת נגישות</NavLink></div>
+        <div className="s-who"><div className="s-tools"><ThemeSwitch theme={theme} setTheme={setTheme} /><AccessibilityMenu place="side" /></div><span>גרסת קורס: נתונים בדויים, עוד בלי כניסה</span><NavLink to="/accessibility">הצהרת נגישות</NavLink></div>
       </aside>
       <main id="main" className="s-main" tabIndex={-1}>
         <div className="s-inner"><Outlet /></div>

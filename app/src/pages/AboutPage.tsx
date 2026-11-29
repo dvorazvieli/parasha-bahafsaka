@@ -3,7 +3,7 @@
 // The email is the same made-up one as on the home page, until the client gives a real one.
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { SkipLink } from '../components/AccessibilityMenu'
+import { AccessibilityMenu, SkipLink } from '../components/AccessibilityMenu'
 
 const SITE = 'https://parasha-bahafsaka.vercel.app'
 const NAME = 'פרשה בהפסקה'
@@ -26,6 +26,7 @@ export function AboutPage() {
   return (
     <div className="a11y-page">
       <SkipLink />
+      <AccessibilityMenu place="float" />
       <main id="main" tabIndex={-1} className="about-doc">
         <img className="about-logo" src="/logo-512.png" width={512} height={395} alt="הלוגו של פרשה בהפסקה: פעמון זהב, ענן תכלת וספר פתוח" />
         <h1 className="s-h1">{NAME}</h1>

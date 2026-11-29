@@ -1,4 +1,5 @@
-// The accessibility menu: a fixed "נגישות" button on every screen (home page included).
+// The accessibility menu: a "נגישות" button on every screen. Where it sits depends on the screen:
+// "bar" in the TV bar of the home page, "side" in the owner's side menu, "float" in the top corner of the open pages.
 // It only changes how things look, through classes on <html> and CSS (index.css, "ACCESSIBILITY MENU").
 // It is a comfort tool: the accessibility itself is what was checked and fixed in the screens.
 import { useEffect, useRef, useState } from 'react'
@@ -32,7 +33,7 @@ const TOGGLES: { key: keyof Omit<Prefs, 'size'>; label: string }[] = [
   { key: 'still', label: 'עצירת אנימציות' },
 ]
 
-export function AccessibilityMenu() {
+export function AccessibilityMenu({ place }: { place: 'bar' | 'side' | 'float' }) {
   const [open, setOpen] = useState(false)
   const [prefs, setPrefs] = useState<Prefs>(load)
   const btn = useRef<HTMLButtonElement>(null)
@@ -58,7 +59,7 @@ export function AccessibilityMenu() {
   function close() { setOpen(false); btn.current?.focus() }
 
   return (
-    <div className="a11y" dir="rtl">
+    <div className={`a11y a11y-${place}`} dir="rtl">
       <button ref={btn} type="button" className="a11y-btn" aria-expanded={open} aria-controls="a11y-panel" onClick={() => setOpen(!open)}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <circle cx="12" cy="4.5" r="2" /><path d="M5 8.5l7 1.5 7-1.5M12 10v5M12 15l-3.5 6M12 15l3.5 6" />
