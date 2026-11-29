@@ -698,7 +698,7 @@ h1.s-h1:focus{outline:none}
 <footer class="site-foot">
   <div class="wrap">
     <span>פרשה בהפסקה · תוכן בדוי לדוגמה</span>
-    <a href="#accessibility">הצהרת נגישות</a>
+    <span><a href="#privacy">מדיניות פרטיות</a> · <a href="#terms">תנאי שימוש</a> · <a href="#accessibility">הצהרת נגישות</a></span>
   </div>
 </footer>
 </div><!-- /scr-home -->
@@ -853,7 +853,7 @@ window.addLead=l=>{leads.unshift({id:nextLead++,date:TODAY,status:'new',...l})};
 // ---------- the screens list (also fills the spec strip) ----------
 const SCREENS=[
   ['home','דף הבית'],['login','כניסה'],['weekly','התוכן של השבוע'],['play','הקרנה'],['expired','המנוי הסתיים'],['no-access','אין לך גישה'],
-  ['contents','תכנים'],['schools','בתי ספר'],['school','כרטיס בית ספר'],['leads','פניות'],['accessibility','הצהרת נגישות']];
+  ['contents','תכנים'],['schools','בתי ספר'],['school','כרטיס בית ספר'],['leads','פניות'],['accessibility','הצהרת נגישות'],['about','אודות'],['privacy','מדיניות פרטיות'],['terms','תנאי שימוש']];
 const TITLE=Object.fromEntries(SCREENS);
 const OWNER_ONLY=['contents','schools','school','leads'];
 const HOME_ANCHORS=['top','how','why','contact'];
@@ -891,6 +891,8 @@ function route(){
   fillPick(name);
   document.title=`${TITLE[name]} · אפיון · פרשה בהפסקה`;
   if(name==='home'){show('home');if(!firstRoute) scrollTo(0,0);firstRoute=false;return}
+  if(name==='privacy'||name==='terms'){const pr=name==='privacy';show('app');$('#scr-app').classList.add('rep');$('#chrome').innerHTML='';$('#view').innerHTML=`<div class="s-inner"><div class="s-stop glass-card" style="max-width:760px;text-align:right;justify-items:start"><h1 class="s-h1">${pr?'מדיניות פרטיות':'תנאי שימוש'}</h1><p>${pr?'תשעה סעיפים: מי אנחנו, איזה מידע נאסף (פניות מהטופס ופרטי בתי ספר, ועל התלמידות כלום), למה, שירותים חיצוניים (Supabase, Vercel, GitHub, Google Fonts), אבטחה, זכויות, עוגיות (אין, רק localStorage), שינויים ויצירת קשר.':'תשעה סעיפים: קבלת התנאים, תיאור השירות, אחריות לדיוק הפרטים, הגבלות (בלי הורדה או העברה של התכנים), קניין רוחני, הגבלת אחריות, שינויים, דין ישראלי ויצירת קשר.'}</p><p class="small">הנוסח המלא במערכת, בכתובת /${name}, בלי כניסה. בכניסה הראשונה לאתר מופיעה בתחתית הודעת עוגיות עם "הבנתי".</p><a class="s-btn" href="#home">לדף הבית</a></div></div>`;focusH1('#view');return}
+  if(name==='about'){show('app');$('#scr-app').classList.add('rep');$('#chrome').innerHTML='';$('#view').innerHTML=`<div class="s-inner"><div class="s-stop glass-card" style="max-width:600px"><img src="brand/logo.png" alt="הלוגו של פרשה בהפסקה" style="width:200px;height:auto;justify-self:center"><h1 class="s-h1">פרשה בהפסקה</h1><p>סרטון או תוכן אחר על פרשת השבוע, שבתי ספר בית יעקב מקרינים על המסכים בהפסקה. המערכת יודעת לבד מה הפרשה, ומקרינה רק לבתי ספר עם מנוי בתוקף.</p><h2>של מי המערכת</h2><p>של "פרשה בהפסקה".</p><h2>יצירת קשר</h2><p>shalom@parasha-bahafsaka.co.il (בדוי)</p><p class="small">בכתובת /about, בלי כניסה ובלי קישור מהתפריט. זה דף הבית שגוגל מבקשת.</p></div></div>`;focusH1('#view');return}
   if(name==='accessibility'){show('app');$('#scr-app').classList.add('rep');$('#chrome').innerHTML='';$('#view').innerHTML=`<div class="s-inner"><div class="s-stop glass-card" style="max-width:760px;text-align:right;justify-items:start"><h1 class="s-h1">הצהרת נגישות</h1><p>"פרשה בהפסקה" פועלת להנגיש את האתר והמערכת לפי התקן הישראלי 5568, ברמה AA. בכל מסך יש קישור "דילוג לתוכן" וכפתור "נגישות" (הגדלת טקסט, ניגודיות גבוהה, הדגשת קישורים, גופן קריא, מרווח שורות ועצירת אנימציות). הנוסח המלא נמצא במערכת, בכתובת /accessibility. פרטי הקשר לנגישות יפורסמו בקרוב.</p><a class="s-btn" href="#home">לדף הבית</a></div></div>`;focusH1('#view');return}
   if(name==='login'){show('login');$('#login-as').textContent=`באפיון נכנסים בתור מה שנבחר ב"צפייה בתור". עכשיו: ${$('#as-role').selectedOptions[0].text} (${ROLES[role].email}).`;focusH1('#scr-login');return}
 

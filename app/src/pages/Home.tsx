@@ -150,7 +150,7 @@ export function Home() {
       <footer className="site-foot">
         <div className="wrap">
           <span>פרשה בהפסקה · תוכן בדוי לדוגמה</span>
-          <Link to="/accessibility">הצהרת נגישות</Link>
+          <span className="foot-links"><Link to="/privacy">מדיניות פרטיות</Link><Link to="/terms">תנאי שימוש</Link><Link to="/accessibility">הצהרת נגישות</Link></span>
         </div>
       </footer>
     </div>
