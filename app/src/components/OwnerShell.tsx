@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { Icon, type IconName } from './Icon'
+import { ThemeSwitch } from './ThemeSwitch'
 
 const MENU: { to: string; label: string; icon: IconName; soon?: boolean }[] = [
   { to: '/contents', label: 'תכנים', icon: 'film' },
@@ -48,7 +49,7 @@ export function OwnerShell() {
             <span className="soon-tag">בקרוב</span>
           </NavLink>
         </nav>
-        <div className="s-who"><span>גרסת קורס: נתונים בדויים, עוד בלי כניסה</span></div>
+        <div className="s-who"><ThemeSwitch /><span>גרסת קורס: נתונים בדויים, עוד בלי כניסה</span></div>
       </aside>
       <main className="s-main">
         <div className="s-inner"><Outlet /></div>
