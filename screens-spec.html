@@ -507,6 +507,69 @@ h1.s-h1:focus{outline:none}
   .s-dl dd{margin-bottom:10px}
   .s-add{flex-direction:column;align-items:stretch}
 }
+
+/* ===== LIGHT MODE, for the system screens only (the home page is always dark) =====
+   Turned on by data-theme="light" on <html>. Same brand: navy text, fuchsia for what matters most,
+   gold touches. The content posters stay dark navy, because they are "screens". */
+:root[data-theme="light"]{--muted:#46527f;--muted-2:#56618c;--line:#dfe4f1;--ok:#0b6f8c;color-scheme:light}
+:root[data-theme="light"] body{background:#f3f5fb;color:#18204a}
+:root[data-theme="light"] :focus-visible{outline-color:#1d3fb0}
+:root[data-theme="light"] .s-app{background:radial-gradient(50% 40% at 70% 0%,#d9e2ff80,transparent 70%),#f3f5fb;color:#18204a}
+:root[data-theme="light"] .s-side,:root[data-theme="light"] .s-top{background:#fff;border-color:#e3e7f3;color:#18204a}
+:root[data-theme="light"] .s-nav a{color:#3c4774}
+:root[data-theme="light"] .s-nav a:hover{background:#eef1fa;color:#0b1d66}
+:root[data-theme="light"] .s-nav a[aria-current="page"]{background:#eaf0ff;color:#0b1d66}
+:root[data-theme="light"] .s-nav .soon-tag{color:#56618c;border-color:#cfd5e8}
+:root[data-theme="light"] .s-who b,:root[data-theme="light"] .s-school b{color:#0b1d66}
+:root[data-theme="light"] .glass-card{background:#fff;border-color:#e1e6f2;box-shadow:0 14px 34px -22px #0b1d6640;backdrop-filter:none;-webkit-backdrop-filter:none}
+:root[data-theme="light"] .glass-card::before{background:linear-gradient(90deg,transparent,#e3117a55,transparent)}
+:root[data-theme="light"] h1.s-h1,:root[data-theme="light"] .s-now h2,:root[data-theme="light"] .s-row h3,:root[data-theme="light"] .s-book>h2,
+:root[data-theme="light"] .s-card h2,:root[data-theme="light"] .s-lead h3,:root[data-theme="light"] .s-dlg h2,:root[data-theme="light"] .s-week h2,
+:root[data-theme="light"] .s-sub,:root[data-theme="light"] .s-table a{color:#0b1d66}
+:root[data-theme="light"] .s-btn{color:#0b1d66;background:#fff;border-color:#c9d0e6}
+:root[data-theme="light"] .s-btn:hover{background:#eef1fa;border-color:#9aa6cc}
+:root[data-theme="light"] .s-btn.primary{color:#fff;border:0;background:linear-gradient(180deg,#ea1a7b 0%,var(--fuchsia-lo) 100%);box-shadow:0 8px 18px #e3117a33,inset 0 1px 0 #ffffff33}
+:root[data-theme="light"] .s-btn.danger{color:#a3085a;border-color:#f0a7c9;background:#fff}
+:root[data-theme="light"] .s-btn.danger:hover{background:#fde4f0;border-color:#e3117a}
+:root[data-theme="light"] .s-btn.link{color:#46527f;background:none}
+:root[data-theme="light"] .s-field{color:#2a3462}
+:root[data-theme="light"] .s-field input,:root[data-theme="light"] .s-field select,:root[data-theme="light"] .s-field textarea{color:#18204a;background:#fff;border-color:#c9d0e6}
+:root[data-theme="light"] .s-field input:focus,:root[data-theme="light"] .s-field select:focus,:root[data-theme="light"] .s-field textarea:focus{border-color:#e3117a;box-shadow:0 0 0 1px #e3117a}
+:root[data-theme="light"] .s-field [aria-invalid="true"]{border-color:#e3117a}
+:root[data-theme="light"] .s-field input[type=file]::file-selector-button{color:#0b1d66;background:#eef1fa;border-color:#c9d0e6}
+:root[data-theme="light"] .s-radios label{border-color:#c9d0e6;color:#2a3462}
+:root[data-theme="light"] .s-chips button{color:#3c4774;background:#fff;border-color:#c9d0e6}
+:root[data-theme="light"] .s-chips button[aria-pressed="true"]{background:#0b1d66;color:#fff;border-color:#0b1d66}
+:root[data-theme="light"] .s-badge.ok,:root[data-theme="light"] .s-badge.has{color:#075f78;background:#dff4fa}
+:root[data-theme="light"] .s-badge.trial,:root[data-theme="light"] .s-badge.back{color:#7a4f00;background:#fff1cf}
+:root[data-theme="light"] .s-badge.end,:root[data-theme="light"] .s-badge.done{color:#454b63;background:#eceef5}
+:root[data-theme="light"] .s-badge.soon,:root[data-theme="light"] .s-badge.missing,:root[data-theme="light"] .s-badge.new{color:#9c0754;background:#fde4f0}
+:root[data-theme="light"] .s-banner{border-color:#f2c769;background:#fff7e3;color:#5c3d00}
+:root[data-theme="light"] .s-banner b{color:#0b1d66}
+:root[data-theme="light"] .s-book>h2,:root[data-theme="light"] .s-table th{border-color:#e3e7f3}
+:root[data-theme="light"] .s-row+.s-row,:root[data-theme="light"] .s-table td{border-color:#edf0f7}
+:root[data-theme="light"] .s-row.this{background:#fdf0f6}
+:root[data-theme="light"] .s-table tbody tr:hover{background:#f5f7fd}
+:root[data-theme="light"] .s-mails li{background:#f5f7fd;border-color:#e1e6f2}
+:root[data-theme="light"] .s-x{color:#46527f}
+:root[data-theme="light"] .s-x:hover{background:#fde4f0;color:#9c0754;border-color:#f0a7c9}
+:root[data-theme="light"] .s-back:hover{color:#0b1d66}
+:root[data-theme="light"] .s-zone{border-color:#e3e7f3}
+:root[data-theme="light"] .s-lead .who a,:root[data-theme="light"] .s-lead blockquote{color:#2a3462}
+:root[data-theme="light"] .s-lead blockquote{border-color:#cfd5e8}
+:root[data-theme="light"] .s-lead.is-new{box-shadow:0 14px 34px -22px #0b1d6640,inset -3px 0 0 var(--fuchsia)}
+:root[data-theme="light"] .s-dlg{color:#18204a;background:#fff;border-color:#dfe4f1}
+:root[data-theme="light"] .s-dlg::backdrop{background:#0b1d6640}
+:root[data-theme="light"] .s-dlg .err,:root[data-theme="light"] .s-error{color:#9c0754}
+:root[data-theme="light"] .s-toast{background:#0b1d66;color:#fff}
+:root[data-theme="light"] .s-mode{color:#0b1d66}
+:root[data-theme="light"] .s-poster{color:#fff}
+/* the light/dark switch */
+.s-mode{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border-radius:12px;border:1px solid #ffffff2e;background:#ffffff0d;color:#fff;font:600 .9rem var(--body);cursor:pointer}
+.s-mode:hover{background:#ffffff1a}
+.s-mode svg{width:18px;height:18px}
+:root[data-theme="light"] .s-mode{border-color:#c9d0e6;background:#fff}
+:root[data-theme="light"] .s-mode:hover{background:#eef1fa}
 </style>
 </head>
 <body>
@@ -808,10 +871,16 @@ $('#as-role').addEventListener('change',e=>{
   toast('צפייה בתור: '+e.target.selectedOptions[0].text);
 });
 
+// ---------- light / dark (system screens only; the home page is always dark) ----------
+let theme='dark';
+const applyTheme=on=>{if(on&&theme==='light') document.documentElement.dataset.theme='light'; else delete document.documentElement.dataset.theme};
+const themeBtn=()=>`<button type="button" class="s-mode" data-act="theme" aria-pressed="${theme==='light'}">${theme==='light'?'מצב כהה':'מצב בהיר'}</button>`;
+
 // ---------- router ----------
 let firstRoute=true;
 function show(which){
   ['home','login','app'].forEach(k=>$('#scr-'+k).hidden=k!==which);
+  applyTheme(which!=='home');
   if(which!=='play') stopPlay();
 }
 function route(){
@@ -860,7 +929,7 @@ function sideNav(cur){
       <hr>
       ${a('weekly','תצוגה מקדימה','eye')}
     </nav>
-    <div class="s-who"><span>מחוברת בתור <b>${esc(OWNER)}</b></span><button class="s-btn small" data-act="logout">${ic('out')}יציאה</button></div>
+    <div class="s-who">${themeBtn()}<span>מחוברת בתור <b>${esc(OWNER)}</b></span><button class="s-btn small" data-act="logout">${ic('out')}יציאה</button></div>
   </aside>`;
 }
 function topBar(u){
@@ -1152,6 +1221,7 @@ document.addEventListener('click',e=>{
   const id=Number(b.dataset.id),s=schools.find(x=>x.id===id);
   switch(b.dataset.act){
     case 'play': goFullscreen();location.hash='play/'+b.dataset.i;break;
+    case 'theme': theme=theme==='light'?'dark':'light';route();break;
     case 'logout': location.hash='login';toast('יצאת מהמערכת.');break;
     case 'upload': uploadDialog(Number(b.dataset.i));break;
     case 'restore': restoreDialog(Number(b.dataset.i));break;
