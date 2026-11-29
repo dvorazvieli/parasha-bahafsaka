@@ -698,7 +698,7 @@ h1.s-h1:focus{outline:none}
 <footer class="site-foot">
   <div class="wrap">
     <span>פרשה בהפסקה · תוכן בדוי לדוגמה</span>
-    <a href="#">הצהרת נגישות</a>
+    <a href="#accessibility">הצהרת נגישות</a>
   </div>
 </footer>
 </div><!-- /scr-home -->
@@ -853,7 +853,7 @@ window.addLead=l=>{leads.unshift({id:nextLead++,date:TODAY,status:'new',...l})};
 // ---------- the screens list (also fills the spec strip) ----------
 const SCREENS=[
   ['home','דף הבית'],['login','כניסה'],['weekly','התוכן של השבוע'],['play','הקרנה'],['expired','המנוי הסתיים'],['no-access','אין לך גישה'],
-  ['contents','תכנים'],['schools','בתי ספר'],['school','כרטיס בית ספר'],['leads','פניות']];
+  ['contents','תכנים'],['schools','בתי ספר'],['school','כרטיס בית ספר'],['leads','פניות'],['accessibility','הצהרת נגישות']];
 const TITLE=Object.fromEntries(SCREENS);
 const OWNER_ONLY=['contents','schools','school','leads'];
 const HOME_ANCHORS=['top','how','why','contact'];
@@ -891,6 +891,7 @@ function route(){
   fillPick(name);
   document.title=`${TITLE[name]} · אפיון · פרשה בהפסקה`;
   if(name==='home'){show('home');if(!firstRoute) scrollTo(0,0);firstRoute=false;return}
+  if(name==='accessibility'){show('app');$('#scr-app').classList.add('rep');$('#chrome').innerHTML='';$('#view').innerHTML=`<div class="s-inner"><div class="s-stop glass-card" style="max-width:760px;text-align:right;justify-items:start"><h1 class="s-h1">הצהרת נגישות</h1><p>"פרשה בהפסקה" פועלת להנגיש את האתר והמערכת לפי התקן הישראלי 5568, ברמה AA. בכל מסך יש קישור "דילוג לתוכן" וכפתור "נגישות" (הגדלת טקסט, ניגודיות גבוהה, הדגשת קישורים, גופן קריא, מרווח שורות ועצירת אנימציות). הנוסח המלא נמצא במערכת, בכתובת /accessibility. פרטי הקשר לנגישות יפורסמו בקרוב.</p><a class="s-btn" href="#home">לדף הבית</a></div></div>`;focusH1('#view');return}
   if(name==='login'){show('login');$('#login-as').textContent=`באפיון נכנסים בתור מה שנבחר ב"צפייה בתור". עכשיו: ${$('#as-role').selectedOptions[0].text} (${ROLES[role].email}).`;focusH1('#scr-login');return}
 
   const u=user();
@@ -921,7 +922,7 @@ function sideNav(cur){
   const n=leads.filter(l=>l.status==='new').length;
   const a=(k,label,icon,extra='')=>`<a href="#${k}" ${cur===k||(k==='schools'&&cur==='school')?'aria-current="page"':''}>${ic(icon)}<span>${label}</span>${extra}</a>`;
   return `<aside class="s-side" aria-label="תפריט המערכת">
-    <a class="s-logo" href="#contents"><img src="brand/logo-transparent.png?v=3" alt="פרשה בהפסקה: לתכנים"></a>
+    <a class="s-logo" href="#contents"><img src="${theme==='light'?'brand/logo-light.png':'brand/logo-transparent.png?v=3'}" alt="פרשה בהפסקה: לתכנים"></a>
     <nav class="s-nav" aria-label="ראשי">
       ${a('contents','תכנים','film')}
       ${a('schools','בתי ספר','school')}
