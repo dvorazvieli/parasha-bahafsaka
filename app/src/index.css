@@ -407,3 +407,15 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 /* the home footer leaves room for the accessibility button */
 .home .site-foot{padding-bottom:94px}
 .a11y-doc:focus{outline:none}
+
+/* About page (/about): a short identity page, centered, up to 600px */
+.about-doc{max-width:600px;margin:0 auto;padding-block:clamp(12px,4vw,40px);display:grid;gap:12px;text-align:center;justify-items:center}
+.about-doc:focus{outline:none}
+.about-logo{width:min(240px,60vw);height:auto}
+.about-doc h2{font:600 1.3rem var(--head);margin-top:20px}
+.about-doc p{color:#dbe2fa}
+.about-lead{font-size:1.12rem;line-height:1.7}
+.about-doc a{color:#ff7ab8;font-weight:600;text-underline-offset:3px}
+.about-doc a:hover{color:#fff}
+.about-links{margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.about-copy{color:var(--muted-2)!important;font-size:.9rem}

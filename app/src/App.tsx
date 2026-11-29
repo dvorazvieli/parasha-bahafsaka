@@ -4,6 +4,7 @@ import { Route, Routes } from 'react-router-dom'
 import { AccessibilityMenu } from './components/AccessibilityMenu'
 import { OwnerShell } from './components/OwnerShell'
 import { ToastProvider } from './components/Toast'
+import { AboutPage } from './pages/AboutPage'
 import { AccessibilityPage } from './pages/AccessibilityPage'
 import { ComingSoon } from './pages/ComingSoon'
 import { ContentsPage } from './pages/ContentsPage'
@@ -17,6 +18,7 @@ export default function App() {
     <ToastProvider>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/accessibility" element={<AccessibilityPage />} />
         <Route element={<OwnerShell />}>
           <Route path="/schools" element={<SchoolsPage />} />
