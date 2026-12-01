@@ -124,7 +124,7 @@ export function SchoolPage() {
             <ul className="s-mails">
               {s.school_emails.map((m) => (
                 <li key={m.id}>
-                  <span>{m.email}{m.label ? ` · ${m.label}` : ''}</span>
+                  <span>{m.email}{m.label ? ` · ${m.label}` : ''}{m.is_active === false ? ' · הגישה כבויה' : ''}</span>
                   <button className="s-x" onClick={() => removeMail(m.id, m.email)} aria-label={`הסרת המייל ${m.email}`}><Icon name="x" /></button>
                 </li>
               ))}

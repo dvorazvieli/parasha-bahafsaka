@@ -14,6 +14,7 @@ import { PrivacyPage } from './pages/PrivacyPage'
 import { SchoolPage } from './pages/SchoolPage'
 import { SchoolsPage } from './pages/SchoolsPage'
 import { TermsPage } from './pages/TermsPage'
+import { UsersPage } from './pages/UsersPage'
 
 export default function App() {
   return (
@@ -29,6 +30,7 @@ export default function App() {
           <Route path="/schools/:id" element={<SchoolPage />} />
           <Route path="/contents" element={<ContentsPage />} />
           <Route path="/leads" element={<LeadsPage />} />
+          <Route path="/users" element={<UsersPage />} />
           <Route path="/weekly" element={<ComingSoon title="תצוגה מקדימה" />} />
           <Route path="*" element={<ComingSoon title="המסך לא נמצא" />} />
         </Route>

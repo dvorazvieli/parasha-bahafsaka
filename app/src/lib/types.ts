@@ -18,6 +18,7 @@ export type SchoolEmail = {
   school_id: number
   email: string
   label: string
+  is_active: boolean
 }
 
 export type SchoolWithEmails = School & { school_emails: SchoolEmail[] }

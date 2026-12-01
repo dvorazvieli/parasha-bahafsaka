@@ -15,6 +15,7 @@ const MENU: { to: string; label: string; icon: IconName; soon?: boolean }[] = [
   { to: '/contents', label: 'תכנים', icon: 'film' },
   { to: '/schools', label: 'בתי ספר', icon: 'school' },
   { to: '/leads', label: 'פניות', icon: 'inbox' },
+  { to: '/users', label: 'משתמשות', icon: 'users' },
 ]
 
 /** How many leads are still "new" (refreshes when the leads screen changes something). */
