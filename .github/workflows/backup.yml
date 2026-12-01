@@ -50,3 +50,13 @@ jobs:
           RETENTION_DAYS: "14"
           BACKUP_PREFIX: "parasha-bahafsaka"  # <-- שנה לשם הפרויקט
         run: node backup.mjs
+
+      # The parasha schedule (weekly_parashot): always two years ahead, so a representative always has "this week".
+      - name: Keep the parasha schedule two years ahead
+        working-directory: scripts/calendar
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          npm install --no-audit --no-fund
+          node weekly-parashot.mjs
