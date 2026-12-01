@@ -22,3 +22,25 @@ export async function signOut() {
   const { error } = await supabase.auth.signOut()
   if (error) await supabase.auth.signOut({ scope: 'local' }) // e.g. offline: still sign out in this browser
 }
+
+export type Who =
+  | { role: 'owner'; full_name: string | null }
+  | { role: 'rep'; school_id: number; school_name: string; school_valid: boolean }
+
+/** The role of whoever signed in, from the database (whoami). null: not on the list. Bound to the email, not the session object. */
+export function useWho(email: string | undefined) {
+  const [state, setState] = useState<{ who?: Who | null; error?: boolean }>({})
+  const [n, setN] = useState(0)
+  useEffect(() => {
+    if (!email) return
+    let live = true
+    setState({})
+    supabase.rpc('whoami').then(({ data, error }) => {
+      if (!live) return
+      if (error) setState({ error: true })
+      else setState({ who: (data?.[0] as Who | undefined) ?? null })
+    })
+    return () => { live = false }
+  }, [email, n])
+  return { ...state, retry: () => setN((x) => x + 1) }
+}

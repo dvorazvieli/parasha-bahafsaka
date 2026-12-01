@@ -2,7 +2,9 @@
 // Every screen from the plan is in the menu; a screen not built yet is marked "בקרוב".
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
-import { displayName, signOut, useSession } from '../lib/session'
+import { displayName, signOut, useSession, useWho } from '../lib/session'
+import { NoAccessPage } from '../pages/NoAccessPage'
+import { RepPage } from '../pages/RepPage'
 import { supabase } from '../lib/supabase'
 import { LoginPage } from '../pages/LoginPage'
 import { Icon, type IconName } from './Icon'
@@ -35,7 +37,17 @@ export function OwnerShell() {
   const session = useSession()
   if (session === undefined) return <p className="s-loading" role="status">טוענת…</p>
   if (!session) return <LoginPage />
-  return <Frame name={displayName(session)} />
+  return <ByRole email={session.user.email ?? ''} name={displayName(session)} />
+}
+
+/** After signing in: the role decides. Not on the list: "אין לך גישה". A representative: her own screen. */
+function ByRole({ email, name }: { email: string; name: string }) {
+  const { who, error, retry } = useWho(email)
+  if (error) return <div className="s-error" role="alert"><p>לא הצלחנו לבדוק את הגישה.</p><button className="s-btn" type="button" onClick={retry}>לנסות שוב</button></div>
+  if (who === undefined) return <p className="s-loading" role="status">טוענת…</p>
+  if (who === null) return <NoAccessPage email={email} />
+  if (who.role === 'rep') return <RepPage email={email} school={who.school_name} valid={who.school_valid} />
+  return <Frame name={who.full_name || name} />
 }
 
 function Frame({ name }: { name: string }) {

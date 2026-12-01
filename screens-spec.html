@@ -976,7 +976,7 @@ function viewExpired(u){
 }
 function viewNoAccess(u){
   return `${u.kind==='owner'?`<div class="s-banner">${ic('eye')}<span><b>תצוגה מקדימה:</b> כך רואה מי שנכנסה עם מייל שלא רשום.</span></div>`:''}
-  <div class="s-stop glass-card"><span class="lq" aria-hidden="true">!</span><h1 class="s-h1">אין לך גישה</h1>
+  <div class="s-stop glass-card"><span class="lq" aria-hidden="true">!</span><h1 class="s-h1">אין לך גישה למערכת הזו</h1>
     <p>המייל <bdi dir="ltr">${esc(u.kind==='owner'?'someone@gmail.example':u.email)}</bdi> לא רשום באף בית ספר.</p>
     <p>לפרטים: <a href="tel:${PHONE}" dir="ltr">${PHONE}</a></p>
     <a class="s-btn" href="#login">כניסה עם מייל אחר</a></div>`;
