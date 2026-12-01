@@ -180,4 +180,7 @@ description: סקיל המערכת שלנו, שגדל בכל מפגש. לפני 
   - התיקייה `המותג` ← `brand/`, והתיקייה `בדיקות` ← `qa/`
 - **רספונסיביות:** בודקים גם ברוחבים 1920 ו־2560 (מסך גדול של מחשב נייח), ולא רק 400, 800 ו־1400. התוכן לא נמתח לכל הרוחב.
 - **עיצוב:** בנוסף לסקיל המותג (`brand-parasha-bahafsaka`), טוענים את `my-style` (הטעם שלי, כנקודת פתיחה ולא ככלל).
+- **הפרויקט ב־Google Cloud (לגיבוי ולכניסה) צריך להיות שלם:** בחשבון של העסק; Branding עם שם המערכת, מייל תמיכה, דף הבית הראשי (לא `/about`), פרטיות ותנאי שימוש, ודומיין מורשה; Audience: External ו־In production. כל לקוח (Client) בשם "<שם המערכת> — <למה>", למשל "פרשה בהפסקה — גיבוי". לוגו לא מעלים: הוא מחייב אימות של גוגל.
+- **כניסה למסכי Supabase:** GitHub חוסם כניסה מהחלון של Playwright. ממלאים את Supabase דרך Claude in Chrome (הכרום הרגיל, שבו כבר מחוברים). את הקוד הסודי מעבירים דרך הלוח (Set-Clipboard מהקובץ, ו־Ctrl+V בשדה), בלי לקרוא אותו, ומנקים את הלוח אחר כך.
+- **סינון (נתיב):** חוסם את הדף `<ref>.supabase.co/auth/v1/authorize` (בכל כניסה כתובת אחרת, ולכן אישור אחד לא עוזר). לכן הכניסה עם גוגל היא בחלון של גוגל (Google Identity Services, `renderButton` עם `nonce`, ואז `supabase.auth.signInWithIdToken`), ולא `signInWithOAuth`: הדפדפן לא עוזב את האתר, וצריך שרק `accounts.google.com` יהיה פתוח. בלקוח בגוגל: Authorized JavaScript origins לכתובת בייצור, `http://localhost:5173` ו־`http://localhost`. הכפתור בעברית: `gsi/client?hl=he`. המורה אישרה (1.12.2026). הקוד: `app/src/lib/googleSignIn.ts`.
 - **שאלות פתוחות ושיחות עם הלקוחה:** `docs/client-questions.md`.

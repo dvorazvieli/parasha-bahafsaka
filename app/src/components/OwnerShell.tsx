@@ -2,7 +2,9 @@
 // Every screen from the plan is in the menu; a screen not built yet is marked "בקרוב".
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
+import { displayName, signOut, useSession } from '../lib/session'
 import { supabase } from '../lib/supabase'
+import { LoginPage } from '../pages/LoginPage'
 import { Icon, type IconName } from './Icon'
 import { ThemeSwitch, useSystemTheme } from './ThemeSwitch'
 import { AccessibilityMenu, SkipLink } from './AccessibilityMenu'
@@ -28,7 +30,15 @@ function useNewLeads() {
   return n
 }
 
+/** Inner screens: a loading line during the first check, the login screen without a session, the frame with one. */
 export function OwnerShell() {
+  const session = useSession()
+  if (session === undefined) return <p className="s-loading" role="status">טוענת…</p>
+  if (!session) return <LoginPage />
+  return <Frame name={displayName(session)} />
+}
+
+function Frame({ name }: { name: string }) {
   const fresh = useNewLeads()
   const [theme, setTheme] = useSystemTheme()
   // a logo for each background: the dark-background logo, and the original one for light backgrounds
@@ -54,7 +64,7 @@ export function OwnerShell() {
             <span className="soon-tag">בקרוב</span>
           </NavLink>
         </nav>
-        <div className="s-who"><div className="s-tools"><ThemeSwitch theme={theme} setTheme={setTheme} /><AccessibilityMenu place="side" /></div><span>גרסת קורס: נתונים בדויים, עוד בלי כניסה</span><NavLink to="/accessibility">הצהרת נגישות</NavLink></div>
+        <div className="s-who"><div className="s-tools"><ThemeSwitch theme={theme} setTheme={setTheme} /><AccessibilityMenu place="side" /></div><span>מחוברת בתור <b><bdi>{name}</bdi></b></span><button className="s-btn small" type="button" onClick={signOut}><Icon name="out" />יציאה</button><NavLink to="/accessibility">הצהרת נגישות</NavLink></div>
       </aside>
       <main id="main" className="s-main" tabIndex={-1}>
         <div className="s-inner"><Outlet /></div>
