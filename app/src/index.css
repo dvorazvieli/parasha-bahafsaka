@@ -87,6 +87,7 @@ button{font:inherit}
 .s-login img{height:130px;width:auto}
 .s-login h1{font-family:var(--head);font-size:2rem;line-height:1.2;text-shadow:none}
 .s-login p{color:var(--muted)}
+.s-gbtn{width:100%;min-height:44px;display:flex;justify-content:center}
 .s-google{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:52px;border-radius:12px;border:0;cursor:pointer;background:#fff;color:#1f1f1f;font:700 1.05rem var(--body);box-shadow:0 8px 24px #0006}
 .s-google:hover{background:#f1f3f8}
 .s-google svg{width:22px;height:22px}
