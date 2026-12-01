@@ -1,0 +1,8 @@
+{
+  "name": "weekly-parashot",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@hebcal/core": "^6.16.1"
+  }
+}
