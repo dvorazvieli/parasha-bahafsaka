@@ -25,7 +25,7 @@ export function CookieNotice() {
   if (!open) return null
   return (
     <div ref={bar} className="cookie" role="region" aria-label="הודעת עוגיות" dir="rtl">
-      <p>האתר שומר בדפדפן רק מה שצריך כדי לעבוד: מצב התצוגה ובחירות הנגישות. פרטים ב<Link to="/privacy">מדיניות הפרטיות</Link>.</p>
+      <p>האתר שומר בדפדפן רק מה שצריך כדי לעבוד: סימן הכניסה למערכת, מצב התצוגה ובחירות הנגישות. פרטים ב<Link to="/privacy">מדיניות הפרטיות</Link>.</p>
       <button type="button" className="cookie-ok" onClick={() => { localStorage.setItem(KEY, 'seen'); setOpen(false) }}>הבנתי</button>
     </div>
   )

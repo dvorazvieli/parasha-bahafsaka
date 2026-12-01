@@ -1,5 +1,6 @@
 // The same small line icons as in screens-spec.html.
 const PATHS = {
+  out: <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l-5-5 5-5M5 12h12" />,
   film: <path d="M3 4h18v16H3zM7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4" />,
   school: <path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5" />,
   inbox: (
