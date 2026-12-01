@@ -25,7 +25,7 @@ export async function signOut() {
 
 export type Who =
   | { role: 'owner'; full_name: string | null }
-  | { role: 'rep'; school_id: number; school_name: string; school_valid: boolean }
+  | { role: 'rep'; school_id: number; school_name: string; school_valid: boolean; school_end: string }
 
 /** The role of whoever signed in, from the database (whoami). null: not on the list. Bound to the email, not the session object. */
 export function useWho(email: string | undefined) {

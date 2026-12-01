@@ -47,7 +47,7 @@ function ByRole({ email, name }: { email: string; name: string }) {
   if (error) return <div className="s-error" role="alert"><p>לא הצלחנו לבדוק את הגישה.</p><button className="s-btn" type="button" onClick={retry}>לנסות שוב</button></div>
   if (who === undefined) return <p className="s-loading" role="status">טוענת…</p>
   if (who === null) return <NoAccessPage email={email} />
-  if (who.role === 'rep') return <RepPage email={email} school={who.school_name} valid={who.school_valid} />
+  if (who.role === 'rep') return <RepPage email={email} school={who.school_name} valid={who.school_valid} end={who.school_end} />
   return <Frame name={who.full_name || name} />
 }
 

@@ -963,10 +963,7 @@ function viewWeekly(u){
         <button class="s-projbtn" data-act="play" data-i="${THIS}"><i aria-hidden="true"><b></b></i><span>הקרנה<span class="sub">מסך מלא, וחוזר על עצמו עד שעוצרים</span></span></button>
       </div></section>`
     :`<div class="glass-card s-empty">התוכן של פרשת ${esc(p.name)} יעלה בקרוב.</div>`}
-  <h2 class="s-sub">מהשבועות הקודמים</h2>
-  ${past.length?`<div class="s-grid">${past.map(i=>`<div class="s-tile glass-card">${poster(i)}<div class="row"><div><b>${esc(PARASHOT[i].name)}</b><div class="when">שבת ${fmt(shabbatOf(i))}</div></div>
-      <button class="s-btn small" data-act="play" data-i="${i}" aria-label="הקרנה: פרשת ${esc(PARASHOT[i].name)}">הקרנה</button></div></div>`).join('')}</div>`
-    :`<div class="glass-card s-empty">עוד אין תכנים קודמים בתקופת המנוי.</div>`}`;
+  <p class="small" style="color:var(--muted-2)">רק התוכן של השבוע: המסד לא נותן לנציגה תכנים של שבועות אחרים.</p>`;
 }
 function viewExpired(u){
   const s=u.school||schools.find(x=>!valid(x));
