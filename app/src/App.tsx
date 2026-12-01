@@ -6,11 +6,11 @@ import { OwnerShell } from './components/OwnerShell'
 import { ToastProvider } from './components/Toast'
 import { AboutPage } from './pages/AboutPage'
 import { AccessibilityPage } from './pages/AccessibilityPage'
-import { ComingSoon } from './pages/ComingSoon'
 import { ContentsPage } from './pages/ContentsPage'
 import { Home } from './pages/Home'
 import { LeadsPage } from './pages/LeadsPage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { PreviewPage } from './pages/PreviewPage'
 import { PrivacyPage } from './pages/PrivacyPage'
 import { SchoolPage } from './pages/SchoolPage'
 import { SchoolsPage } from './pages/SchoolsPage'
@@ -32,7 +32,7 @@ export default function App() {
           <Route path="/contents" element={<ContentsPage />} />
           <Route path="/leads" element={<LeadsPage />} />
           <Route path="/users" element={<UsersPage />} />
-          <Route path="/weekly" element={<ComingSoon title="תצוגה מקדימה" />} />
+          <Route path="/weekly" element={<PreviewPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
