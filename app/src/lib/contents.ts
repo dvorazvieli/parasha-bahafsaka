@@ -61,8 +61,8 @@ export async function restorePrevious(current: Content, previous: Content) {
 }
 
 /** A short-lived link to watch a file (the bucket is private). */
-export async function signedUrl(path: string): Promise<string> {
-  const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(path, 300)
+export async function signedUrl(path: string, seconds = 300): Promise<string> {
+  const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(path, seconds)
   if (error) throw new Error(error.message)
   return data.signedUrl
 }
