@@ -2,6 +2,7 @@
 // The database gives her only this week's content (the coming Shabbat's parasha), and only while the subscription is valid,
 // so there is no "previous weeks" list: a representative can't take the whole year's content.
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { AccessibilityMenu, SkipLink } from '../components/AccessibilityMenu'
 import { Icon } from '../components/Icon'
 import { Poster } from '../components/Poster'
@@ -28,7 +29,7 @@ export function RepPage({ email, school, valid, end }: Props) {
     <div className="s-app rep">
       <SkipLink />
       <header className="s-top">
-        <span className="s-logo"><img src="/brand/logo-transparent.png" alt="פרשה בהפסקה" /></span>
+        <Link className="s-logo" to="/"><img src="/brand/logo-transparent.png" alt="פרשה בהפסקה: לדף הבית" /></Link>
         <div className="s-school"><small>מקרינות עבור</small><b><bdi>{school}</bdi></b></div>
         <div className="s-user">
           <bdi dir="ltr">{email}</bdi>

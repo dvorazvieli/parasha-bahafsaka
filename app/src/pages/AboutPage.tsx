@@ -28,6 +28,7 @@ export function AboutPage() {
       <SkipLink />
       <AccessibilityMenu place="float" />
       <main id="main" tabIndex={-1} className="about-doc">
+        <Link className="s-back" to="/">→ לדף הבית</Link>
         <img className="about-logo" src="/logo-512.png" width={512} height={395} alt="הלוגו של פרשה בהפסקה: פעמון זהב, ענן תכלת וספר פתוח" />
         <h1 className="s-h1">{NAME}</h1>
         <p className="about-lead">{DESCRIPTION}</p>
@@ -39,6 +40,7 @@ export function AboutPage() {
         <p><a href={`mailto:${EMAIL}`}><bdi>{EMAIL}</bdi></a></p>
 
         <nav className="about-links" aria-label="דפים נוספים">
+          <Link to="/">דף הבית</Link>
           <Link to="/privacy">מדיניות פרטיות</Link>
           <Link to="/terms">תנאי שימוש</Link>
           <Link to="/accessibility">הצהרת נגישות</Link>

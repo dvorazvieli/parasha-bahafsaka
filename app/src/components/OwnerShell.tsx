@@ -1,7 +1,7 @@
 // The owner's frame: the menu on the right (a top bar on narrow screens), like screens-spec.html.
 // Every screen from the plan is in the menu; a screen not built yet is marked "בקרוב".
 import { useEffect, useState } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet } from 'react-router-dom'
 import { displayName, signOut, useSession, useWho } from '../lib/session'
 import { NoAccessPage } from '../pages/NoAccessPage'
 import { RepPage } from '../pages/RepPage'
@@ -77,7 +77,7 @@ function Frame({ name }: { name: string }) {
             <span className="soon-tag">בקרוב</span>
           </NavLink>
         </nav>
-        <div className="s-who"><div className="s-tools"><ThemeSwitch theme={theme} setTheme={setTheme} /><AccessibilityMenu place="side" /></div><span>מחוברת בתור <b><bdi>{name}</bdi></b></span><button className="s-btn small" type="button" onClick={signOut}><Icon name="out" />יציאה</button><NavLink to="/accessibility">הצהרת נגישות</NavLink></div>
+        <div className="s-who"><div className="s-tools"><ThemeSwitch theme={theme} setTheme={setTheme} /><AccessibilityMenu place="side" /></div><span>מחוברת בתור <b><bdi>{name}</bdi></b></span><button className="s-btn small" type="button" onClick={signOut}><Icon name="out" />יציאה</button><span className="s-links"><Link to="/">לדף הבית של האתר</Link> · <NavLink to="/accessibility">הצהרת נגישות</NavLink></span></div>
       </aside>
       <main id="main" className="s-main" tabIndex={-1}>
         <div className="s-inner"><Outlet /></div>

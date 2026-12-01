@@ -1,14 +1,16 @@
-// The public home page, as approved in home.html. "כניסה למערכת" leads into the system
-// (until login with Google is built, straight to the owner's screens). The form saves a real lead.
+// The public home page, as approved in home.html. "כניסה למערכת" leads into the system (the login screen,
+// or straight in when already signed in: then it reads "למערכת"). The form saves a real lead.
 import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { AccessibilityMenu, SkipLink } from '../components/AccessibilityMenu'
 import { EMAIL_RE } from '../lib/schools'
+import { useSession } from '../lib/session'
 import { supabase } from '../lib/supabase'
 import './home.css'
 
 export function Home() {
   const [thanks, setThanks] = useState('')
+  const session = useSession()
   useEffect(() => { document.title = 'פרשה בהפסקה: פרשת השבוע על המסכים בהפסקה' }, [])
 
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -69,7 +71,7 @@ export function Home() {
                 </div>
                 <div className="foot">
                   <span className="t">1:12</span><span className="prog" aria-hidden="true"></span><span className="t">3:05</span>
-                  <Link className="login" to="/contents">כניסה למערכת</Link>
+                  <Link className="login" to="/contents">{session ? 'למערכת' : 'כניסה למערכת'}</Link>
                 </div>
               </div>
               <div className="chin" aria-hidden="true">

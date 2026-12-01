@@ -10,6 +10,7 @@ import { ComingSoon } from './pages/ComingSoon'
 import { ContentsPage } from './pages/ContentsPage'
 import { Home } from './pages/Home'
 import { LeadsPage } from './pages/LeadsPage'
+import { NotFoundPage } from './pages/NotFoundPage'
 import { PrivacyPage } from './pages/PrivacyPage'
 import { SchoolPage } from './pages/SchoolPage'
 import { SchoolsPage } from './pages/SchoolsPage'
@@ -32,8 +33,8 @@ export default function App() {
           <Route path="/leads" element={<LeadsPage />} />
           <Route path="/users" element={<UsersPage />} />
           <Route path="/weekly" element={<ComingSoon title="תצוגה מקדימה" />} />
-          <Route path="*" element={<ComingSoon title="המסך לא נמצא" />} />
         </Route>
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <CookieNotice />
     </ToastProvider>

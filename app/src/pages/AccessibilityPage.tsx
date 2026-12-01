@@ -44,6 +44,12 @@ export function AccessibilityPage() {
         <p className="a11y-todo">פרטי הקשר לנגישות (שם, טלפון ומייל) יפורסמו כאן בקרוב.</p>
 
         <p className="small">תאריך עדכון אחרון: 29.11.2026</p>
+        <nav className="about-links" aria-label="דפים נוספים">
+          <Link to="/">דף הבית</Link>
+          <Link to="/about">אודות</Link>
+          <Link to="/privacy">מדיניות פרטיות</Link>
+          <Link to="/terms">תנאי שימוש</Link>
+        </nav>
       </main>
     </div>
   )

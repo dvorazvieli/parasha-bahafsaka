@@ -18,11 +18,13 @@ export function LegalPage({ title, children }: { title: string; children: ReactN
       <SkipLink />
       <AccessibilityMenu place="float" />
       <main id="main" tabIndex={-1} className="s-inner a11y-doc glass-card legal-doc">
-        <Link className="s-back" to="/about">→ אודות פרשה בהפסקה</Link>
+        <Link className="s-back" to="/">→ לדף הבית</Link>
         <h1 className="s-h1">{title}</h1>
         <p className="small">עודכן לאחרונה: <bdi>{LEGAL_UPDATED}</bdi></p>
         {children}
         <nav className="about-links" aria-label="דפים נוספים">
+          <Link to="/">דף הבית</Link>
+          <Link to="/about">אודות</Link>
           <Link to="/privacy">מדיניות פרטיות</Link>
           <Link to="/terms">תנאי שימוש</Link>
           <Link to="/accessibility">הצהרת נגישות</Link>

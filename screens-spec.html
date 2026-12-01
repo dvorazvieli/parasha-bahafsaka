@@ -934,12 +934,12 @@ function sideNav(cur){
       <hr>
       ${a('weekly','תצוגה מקדימה','eye')}
     </nav>
-    <div class="s-who">${themeBtn()}<span>מחוברת בתור <b>${esc(OWNER)}</b></span><button class="s-btn small" data-act="logout">${ic('out')}יציאה</button></div>
+    <div class="s-who">${themeBtn()}<span>מחוברת בתור <b>${esc(OWNER)}</b></span><button class="s-btn small" data-act="logout">${ic('out')}יציאה</button><a href="#home">לדף הבית של האתר</a></div>
   </aside>`;
 }
 function topBar(u){
   return `<header class="s-top">
-    <a class="s-logo" href="#weekly"><img src="brand/logo-transparent.png?v=3" alt="פרשה בהפסקה: לתוכן של השבוע"></a>
+    <a class="s-logo" href="#home"><img src="brand/logo-transparent.png?v=3" alt="פרשה בהפסקה: לדף הבית"></a>
     ${u.school?`<div class="s-school"><small>מקרינות עבור</small><b>${esc(u.school.name)}</b></div>`:''}
     <div class="s-user"><span dir="ltr">${esc(u.email)}</span><button class="s-btn small" data-act="logout">${ic('out')}יציאה</button></div>
   </header>`;
@@ -978,7 +978,7 @@ function viewNoAccess(u){
   <div class="s-stop glass-card"><span class="lq" aria-hidden="true">!</span><h1 class="s-h1">אין לך גישה למערכת הזו</h1>
     <p>המייל <bdi dir="ltr">${esc(u.kind==='owner'?'someone@gmail.example':u.email)}</bdi> לא רשום באף בית ספר.</p>
     <p>לפרטים: <a href="tel:${PHONE}" dir="ltr">${PHONE}</a></p>
-    <a class="s-btn" href="#login">כניסה עם מייל אחר</a></div>`;
+    <a class="s-btn" href="#login">כניסה עם מייל אחר</a><a class="s-btn link" href="#home">חזרה לדף הבית</a></div>`;
 }
 
 // projection
