@@ -833,6 +833,7 @@ const kind=c=>c.type==='image'?'תמונה':'סרטון';
 const ICON={
   film:'<path d="M3 4h18v16H3zM7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
   school:'<path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
   inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',
   eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   out:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l-5-5 5-5M5 12h12"/>',
@@ -853,9 +854,9 @@ window.addLead=l=>{leads.unshift({id:nextLead++,date:TODAY,status:'new',...l})};
 // ---------- the screens list (also fills the spec strip) ----------
 const SCREENS=[
   ['home','דף הבית'],['login','כניסה'],['weekly','התוכן של השבוע'],['play','הקרנה'],['expired','המנוי הסתיים'],['no-access','אין לך גישה'],
-  ['contents','תכנים'],['schools','בתי ספר'],['school','כרטיס בית ספר'],['leads','פניות'],['accessibility','הצהרת נגישות'],['about','אודות'],['privacy','מדיניות פרטיות'],['terms','תנאי שימוש']];
+  ['contents','תכנים'],['schools','בתי ספר'],['school','כרטיס בית ספר'],['leads','פניות'],['users','משתמשות'],['accessibility','הצהרת נגישות'],['about','אודות'],['privacy','מדיניות פרטיות'],['terms','תנאי שימוש']];
 const TITLE=Object.fromEntries(SCREENS);
-const OWNER_ONLY=['contents','schools','school','leads'];
+const OWNER_ONLY=['contents','schools','school','leads','users'];
 const HOME_ANCHORS=['top','how','why','contact'];
 const pick=$('#as-screen');$('#as-role').value=role;
 function fillPick(cur){
@@ -909,7 +910,7 @@ function route(){
   $('#chrome').innerHTML=ownerShell?sideNav(name):topBar(u);
   let html;
   if(OWNER_ONLY.includes(name)&&u.kind!=='owner') html=denied(u);
-  else html={weekly:viewWeekly,expired:viewExpired,'no-access':viewNoAccess,contents:viewContents,schools:viewSchools,school:viewSchool,leads:viewLeads}[name](u,arg);
+  else html={weekly:viewWeekly,expired:viewExpired,'no-access':viewNoAccess,contents:viewContents,schools:viewSchools,school:viewSchool,leads:viewLeads,users:viewUsers}[name](u,arg);
   $('#view').innerHTML=`<div class="s-inner">${html}</div>`;
   if($('#c-list')) drawContents();
   if($('#s-list')) drawSchools();
@@ -929,6 +930,7 @@ function sideNav(cur){
       ${a('contents','תכנים','film')}
       ${a('schools','בתי ספר','school')}
       ${a('leads','פניות','inbox',n?`<span class="count" aria-label="${n} חדשות">${n}</span>`:'')}
+      ${a('users','משתמשות','users')}
       <hr>
       ${a('weekly','תצוגה מקדימה','eye')}
     </nav>
@@ -1191,6 +1193,15 @@ function deleteDialog(s){
 }
 
 // ---------- owner: leads ----------
+function viewUsers(){
+  const rows=[{email:OWNER,kind:'בעלת העסק',detail:'',on:true},...schools.flatMap(s=>s.emails.map((m,i)=>({email:m,kind:'נציגת בית ספר',detail:s.name,on:!(i===1)})))];
+  return `<div class="s-head"><div><h1 class="s-h1">משתמשות</h1><p>מי נכנסת למערכת. נציגה רואה רק את התוכן, וכשהמנוי של בית הספר שלה בתוקף.</p></div>
+    <button class="s-btn primary" type="button" onclick="toast('בחלון: מייל, סוג (נציגה או בעלת העסק), בית ספר, שם. אחרי ההוספה: קישור למערכת עם כפתור העתקה.')">${ic('plus')}הוספת משתמשת</button></div>
+  <div class="glass-card"><table class="s-table"><caption class="s-sr">רשימת המשתמשות</caption>
+    <thead><tr><th scope="col">מייל</th><th scope="col">סוג</th><th scope="col">מצב</th><th scope="col"><span class="s-sr">פעולה</span></th></tr></thead>
+    <tbody>${rows.map(r=>`<tr><td><bdi dir="ltr">${esc(r.email)}</bdi>${r.detail?`<span class="sub">${esc(r.detail)}</span>`:''}</td><td data-l="סוג">${r.kind}</td>
+      <td><span class="s-badge ${r.on?'ok':'end'}">${r.on?'פעילה':'כבויה'}</span></td><td><button class="s-btn small" type="button">${r.on?'הורדת גישה':'החזרת גישה'}</button></td></tr>`).join('')}</tbody></table></div>`;
+}
 function viewLeads(){
   const list=[...leads].sort((a,b)=>b.date-a.date||b.id-a.id),n=leads.filter(l=>l.status==='new').length;
   return `<div class="s-head"><div><h1 class="s-h1">פניות</h1><p>מהטופס בדף הבית, מהחדשה לישנה. ${n?n+' חדשות.':'אין פניות חדשות.'}</p></div></div>
