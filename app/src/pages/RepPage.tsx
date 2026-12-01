@@ -39,22 +39,30 @@ export function RepPage({ email, school, valid, end }: Props) {
       </header>
       <main id="main" className="s-main" tabIndex={-1}>
         <div className="s-inner">
-          {valid ? <Weekly h1={h1} school={school} end={end} playing={playing} setPlaying={setPlaying} /> : (
-            <div className="s-stop glass-card">
-              <span className="lq" aria-hidden="true">!</span>
-              <h1 className="s-h1" tabIndex={-1} ref={h1}>המנוי הסתיים</h1>
-              <p>המנוי של <bdi>{school}</bdi> הסתיים ב־{fmt(end)}. לכן התוכן לא מוצג.</p>
-              <p>לחידוש המנוי אפשר לפנות אלינו: <Mail /></p>
-            </div>
-          )}
+          {valid ? <Weekly h1={h1} school={school} end={end} playing={playing} setPlaying={setPlaying} /> : <Expired h1={h1} school={school} end={end} />}
         </div>
       </main>
     </div>
   )
 }
 
-function Weekly({ h1, school, end, playing, setPlaying }: {
-  h1: React.RefObject<HTMLHeadingElement | null>; school: string; end: string; playing: boolean; setPlaying: (b: boolean) => void
+type H1 = React.RefObject<HTMLHeadingElement | null>
+
+/** "המנוי הסתיים". Also used by the owner's preview. */
+export function Expired({ h1, school, end }: { h1?: H1; school: string; end: string }) {
+  return (
+    <div className="s-stop glass-card">
+      <span className="lq" aria-hidden="true">!</span>
+      <h1 className="s-h1" tabIndex={-1} ref={h1}>המנוי הסתיים</h1>
+      <p>המנוי של <bdi>{school}</bdi> הסתיים ב־{fmt(end)}. לכן התוכן לא מוצג.</p>
+      <p>לחידוש המנוי אפשר לפנות אלינו: <Mail /></p>
+    </div>
+  )
+}
+
+/** "התוכן של השבוע", with the projection. Also used by the owner's preview (school = "תצוגה מקדימה"). */
+export function Weekly({ h1, school, end, playing, setPlaying }: {
+  h1?: H1; school: string; end?: string; playing: boolean; setPlaying: (b: boolean) => void
 }) {
   const week = weekOf(today())
   const [names, setNames] = useState<Parasha[] | null>(null)
@@ -88,7 +96,7 @@ function Weekly({ h1, school, end, playing, setPlaying }: {
           <h1 className="s-h1" tabIndex={-1} ref={h1}>התוכן של השבוע</h1>
           <p>{week.ids.length ? `שבוע פרשת ${name} · ` : ''}שבת {dayMonth(week.shabbat)}</p>
         </div>
-        {endsSoon({ end_date: end, is_trial: false }) && <span className="s-badge soon">המנוי מסתיים ב־{fmt(end)}</span>}
+        {end && endsSoon({ end_date: end, is_trial: false }) && <span className="s-badge soon">המנוי מסתיים ב־{fmt(end)}</span>}
       </div>
 
       {error ? (

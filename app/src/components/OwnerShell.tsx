@@ -74,7 +74,7 @@ function Frame({ name }: { name: string }) {
           <NavLink to="/weekly">
             <Icon name="eye" />
             <span>תצוגה מקדימה</span>
-            <span className="soon-tag">בקרוב</span>
+            
           </NavLink>
         </nav>
         <div className="s-who"><div className="s-tools"><ThemeSwitch theme={theme} setTheme={setTheme} /><AccessibilityMenu place="side" /></div><span>מחוברת בתור <b><bdi>{name}</bdi></b></span><button className="s-btn small" type="button" onClick={signOut}><Icon name="out" />יציאה</button><span className="s-links"><Link to="/">לדף הבית של האתר</Link> · <NavLink to="/accessibility">הצהרת נגישות</NavLink></span></div>
