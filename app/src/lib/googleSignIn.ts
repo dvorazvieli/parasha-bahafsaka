@@ -47,7 +47,7 @@ export async function renderGoogleButton(el: HTMLElement, onBusy: (b: boolean) =
     client_id: GOOGLE_CLIENT_ID,
     nonce: nonce.hashed,
     ux_mode: 'popup',
-    use_fedcm_for_button: true,
+    use_fedcm_for_button: false, // a regular popup window: works in every browser, and can be checked with Playwright
     callback: async ({ credential }) => {
       onBusy(true)
       const { error } = await supabase.auth.signInWithIdToken({ provider: 'google', token: credential, nonce: nonce.raw })
