@@ -264,6 +264,8 @@ h1.s-h1:focus{outline:none}
 }
 @media (max-width:640px){
   .s-top{justify-content:center}
+  .s-top .s-user{flex-wrap:wrap;justify-content:center;text-align:center}
+  .s-top .s-user bdi{flex-basis:100%;overflow-wrap:anywhere}
   .s-now .glass-card{grid-template-columns:1fr}
   .s-row{grid-template-columns:84px minmax(0,1fr)}
   .s-row .s-badge,.s-row .btns{grid-column:1/-1;justify-self:start}
