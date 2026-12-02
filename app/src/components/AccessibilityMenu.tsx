@@ -4,6 +4,7 @@
 // It is a comfort tool: the accessibility itself is what was checked and fixed in the screens.
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Icon } from './Icon'
 
 type Prefs = { size: 0 | 1 | 2; contrast: boolean; links: boolean; font: boolean; spacing: boolean; still: boolean }
 const NONE: Prefs = { size: 0, contrast: false, links: false, font: false, spacing: false, still: false }
@@ -61,9 +62,7 @@ export function AccessibilityMenu({ place }: { place: 'bar' | 'side' | 'float' }
   return (
     <div className={`a11y a11y-${place}`} dir="rtl">
       <button ref={btn} type="button" className="a11y-btn" aria-label="נגישות" title="נגישות" aria-expanded={open} aria-controls="a11y-panel" onClick={() => setOpen(!open)}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="12" cy="4.5" r="2" /><path d="M5 8.5l7 1.5 7-1.5M12 10v5M12 15l-3.5 6M12 15l3.5 6" />
-        </svg>
+        <Icon name="a11y" />
       </button>
       {open && (
         <div ref={panel} id="a11y-panel" className="a11y-panel" role="dialog" aria-label="תפריט נגישות">

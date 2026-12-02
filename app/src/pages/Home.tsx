@@ -3,6 +3,7 @@
 import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { AccessibilityMenu, SkipLink } from '../components/AccessibilityMenu'
+import { Icon } from '../components/Icon'
 import { EMAIL_RE } from '../lib/schools'
 import { useSession } from '../lib/session'
 import { supabase } from '../lib/supabase'
@@ -131,7 +132,7 @@ export function Home() {
           <div className="contact-side">
             <h2 id="contact-h">נשמח להכיר</h2>
             <p>לשאלות ולפרטים נוספים:</p>
-            <a className="mail" href="mailto:shalom@parasha-bahafsaka.co.il"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>shalom@parasha-bahafsaka.co.il</a>
+            <a className="mail" href="mailto:shalom@parasha-bahafsaka.co.il"><Icon name="mail" />shalom@parasha-bahafsaka.co.il</a>
             <span className="doll"><img src="/brand/girl/notebook.png?v=1" alt="" /></span>
           </div>
           <form id="lead" className="lead-form glass-card" noValidate onSubmit={submit}>
