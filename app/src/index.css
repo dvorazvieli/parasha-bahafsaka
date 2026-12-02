@@ -356,8 +356,8 @@ h1.s-h1:focus{outline:none}
 .a11y-skip{position:fixed;top:8px;right:8px;z-index:300;padding:10px 18px;border-radius:12px;background:#fff;color:#0b1d66;font:700 1rem var(--body);text-decoration:none;transform:translateY(-200%);transition:transform .15s}
 .a11y-skip:focus{transform:none;outline:3px solid var(--gold);outline-offset:2px}
 .a11y{position:relative;z-index:150}
-.a11y-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 14px;border-radius:30px;border:1px solid #ffffff2e;background:#ffffff12;color:#fff;font:600 .95rem var(--body);cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.a11y-btn svg{width:20px;height:20px}
+.a11y-btn{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #ffffff2e;background:#ffffff12;color:#fff;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.a11y-btn svg{width:22px;height:22px}
 .a11y-btn:hover{background:#ffffff24}
 .a11y-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .a11y-panel{position:absolute;top:calc(100% + 8px);left:0;width:min(320px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;padding:18px;border-radius:18px;background:#fff;color:#18204a;box-shadow:0 30px 70px -10px #000c;display:grid;gap:8px;text-align:right}
@@ -445,7 +445,7 @@ body{padding-bottom:var(--cookie-h,0px)}
 .a11y-bar .a11y-panel{position:fixed;top:16px;left:16px;max-height:calc(100vh - 32px)}
 .a11y-side .a11y-panel{top:auto;bottom:calc(100% + 8px);left:auto;inset-inline-start:0}
 .s-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.s-tools .a11y-btn{min-height:40px;padding:5px 12px}
+.s-tools .a11y-btn{width:40px;height:40px}
 @media (max-width:900px){.a11y-side .a11y-panel{bottom:auto;top:calc(100% + 8px)}}
 :root[data-theme="light"] .s-tools .a11y-btn{background:#fff;color:#0b1d66;border-color:#c9d0e6}
 @media (max-width:640px){.a11y .a11y-panel{position:fixed;inset:auto 16px 16px 16px;width:auto;max-height:calc(100vh - 32px)}}
