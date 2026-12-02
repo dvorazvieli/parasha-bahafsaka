@@ -1,9 +1,9 @@
-// The site's icons: Phosphor, duotone (a thin line with a soft fill behind it).
+// The site's icons: Phosphor, regular weight (a thin line, no fill).
 // Three are our own drawing (users, inbox, moon), chosen over Phosphor's, with the same thin line (1.5).
 // Phosphor comes from the app's own bundle (@phosphor-icons/react), not from an outside server.
 import type { ReactNode } from 'react'
 import {
-  CalendarDots, EnvelopeSimple, Eye, FilmStrip, GraduationCap, PencilSimple,
+  CalendarDots, EnvelopeSimple, FilmStrip, MonitorPlay, GraduationCap, PencilSimple,
   PersonArmsSpread, Plus, SignOut, Sun, UploadSimple, X,
 } from '@phosphor-icons/react'
 
@@ -11,7 +11,7 @@ const PHOSPHOR = {
   out: SignOut,
   film: FilmStrip,
   school: GraduationCap,
-  eye: Eye,
+  preview: MonitorPlay, // a screen with play: what the school sees (no eye icons)
   x: X,
   up: UploadSimple,
   plus: Plus,
@@ -44,5 +44,5 @@ export function Icon({ name }: { name: IconName }) {
     )
   }
   const P = PHOSPHOR[name as keyof typeof PHOSPHOR]
-  return <P weight="duotone" aria-hidden="true" />
+  return <P aria-hidden="true" />
 }
