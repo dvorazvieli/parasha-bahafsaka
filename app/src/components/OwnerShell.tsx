@@ -72,7 +72,7 @@ function Frame({ name }: { name: string }) {
           ))}
           <hr />
           <NavLink to="/weekly">
-            <Icon name="eye" />
+            <Icon name="preview" />
             <span>תצוגה מקדימה</span>
             
           </NavLink>

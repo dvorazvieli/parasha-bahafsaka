@@ -24,7 +24,7 @@ export function PreviewPage() {
 
   return (
     <>
-      <div className="s-banner" role="note"><Icon name="eye" /><span><b>תצוגה מקדימה:</b> {banner}</span></div>
+      <div className="s-banner" role="note"><Icon name="preview" /><span><b>תצוגה מקדימה:</b> {banner}</span></div>
       <div className="s-tools" role="group" aria-label="מה להציג" style={{ justifyContent: "flex-start", gap: 8 }}>
         {VIEWS.map((v) => (
           <button key={v.id} type="button" className={`s-btn small${view === v.id ? ' primary' : ''}`} aria-pressed={view === v.id}
