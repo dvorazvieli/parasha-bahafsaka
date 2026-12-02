@@ -1,34 +1,48 @@
-// The same small line icons as in screens-spec.html.
-const PATHS = {
-  out: <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l-5-5 5-5M5 12h12" />,
+// The site's icons: Phosphor, duotone (a thin line with a soft fill behind it).
+// Three are our own drawing (users, inbox, moon), chosen over Phosphor's, with the same thin line (1.5).
+// Phosphor comes from the app's own bundle (@phosphor-icons/react), not from an outside server.
+import type { ReactNode } from 'react'
+import {
+  CalendarDots, EnvelopeSimple, Eye, FilmStrip, GraduationCap, PencilSimple,
+  PersonArmsSpread, Plus, SignOut, Sun, UploadSimple, X,
+} from '@phosphor-icons/react'
+
+const PHOSPHOR = {
+  out: SignOut,
+  film: FilmStrip,
+  school: GraduationCap,
+  eye: Eye,
+  x: X,
+  up: UploadSimple,
+  plus: Plus,
+  edit: PencilSimple,
+  cal: CalendarDots,
+  sun: Sun,
+  mail: EnvelopeSimple,
+  a11y: PersonArmsSpread,
+}
+
+const OWN: Record<'users' | 'inbox' | 'moon', ReactNode> = {
   users: <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" />,
-  film: <path d="M3 4h18v16H3zM7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4" />,
-  school: <path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5" />,
   inbox: (
     <>
       <path d="M22 12h-6l-2 3h-4l-2-3H2" />
       <path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z" />
     </>
   ),
-  eye: (
-    <>
-      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
-      <circle cx="12" cy="12" r="3" />
-    </>
-  ),
-  x: <path d="M6 6l12 12M18 6L6 18" />,
-  up: <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />,
-  plus: <path d="M12 5v14M5 12h14" />,
-  edit: <path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4" />,
-  cal: <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />,
+  moon: <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />,
 }
 
-export type IconName = keyof typeof PATHS
+export type IconName = keyof typeof PHOSPHOR | keyof typeof OWN
 
 export function Icon({ name }: { name: IconName }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {PATHS[name]}
-    </svg>
-  )
+  if (name in OWN) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        {OWN[name as keyof typeof OWN]}
+      </svg>
+    )
+  }
+  const P = PHOSPHOR[name as keyof typeof PHOSPHOR]
+  return <P weight="duotone" aria-hidden="true" />
 }
