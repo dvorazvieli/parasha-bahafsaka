@@ -56,13 +56,15 @@ export function Home() {
                 <div className="light" aria-hidden="true"></div>
                 <div className="bar">
                   <p className="week"><small>השבוע על המסכים</small><b>פרשת ויצא</b></p>
-                  <nav aria-label="ראשי">
-                    <a className="in" href="#top">בהפסקה</a>
-                    <a href="#how">איך זה עובד</a>
-                    <a href="#why">למה אנחנו</a>
-                    <a href="#contact">יצירת קשר</a>
-                  </nav>
-                  <AccessibilityMenu place="bar" />
+                  <div className="menu">
+                    <nav aria-label="ראשי">
+                      <a className="in" href="#top">בהפסקה</a>
+                      <a href="#how">איך זה עובד</a>
+                      <a href="#why">למה אנחנו</a>
+                      <a href="#contact">יצירת קשר</a>
+                    </nav>
+                    <AccessibilityMenu place="bar" />
+                  </div>
                 </div>
                 <div className="mid">
                   <div className="logo-wrap"><img src="/brand/logo-transparent.png?v=3" alt="פרשה בהפסקה" /></div>

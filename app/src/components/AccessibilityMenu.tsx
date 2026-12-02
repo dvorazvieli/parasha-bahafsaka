@@ -1,5 +1,5 @@
-// The accessibility menu: a "נגישות" button on every screen. Where it sits depends on the screen:
-// "bar" in the TV bar of the home page, "side" in the owner's side menu, "float" in the top corner of the open pages.
+// The accessibility menu: a small round button with the accessibility icon (named "נגישות" for screen readers) on every screen.
+// Where it sits depends on the screen: "bar" at the end of the menu pill on the home page (and the rep's top bar), "side" in the owner's side menu, "float" in the top corner of the open pages.
 // It only changes how things look, through classes on <html> and CSS (index.css, "ACCESSIBILITY MENU").
 // It is a comfort tool: the accessibility itself is what was checked and fixed in the screens.
 import { useEffect, useRef, useState } from 'react'
@@ -60,11 +60,10 @@ export function AccessibilityMenu({ place }: { place: 'bar' | 'side' | 'float' }
 
   return (
     <div className={`a11y a11y-${place}`} dir="rtl">
-      <button ref={btn} type="button" className="a11y-btn" aria-expanded={open} aria-controls="a11y-panel" onClick={() => setOpen(!open)}>
+      <button ref={btn} type="button" className="a11y-btn" aria-label="נגישות" title="נגישות" aria-expanded={open} aria-controls="a11y-panel" onClick={() => setOpen(!open)}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <circle cx="12" cy="4.5" r="2" /><path d="M5 8.5l7 1.5 7-1.5M12 10v5M12 15l-3.5 6M12 15l3.5 6" />
         </svg>
-        <span>נגישות</span>
       </button>
       {open && (
         <div ref={panel} id="a11y-panel" className="a11y-panel" role="dialog" aria-label="תפריט נגישות">
