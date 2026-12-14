@@ -1,42 +1,74 @@
-# פרשה בהפסקה
+# Parasha Bahafsaka – Weekly Content Platform for Schools
 
-מערכת לעסק של מורה למולטימדיה. בכל שבוע יש סרטון או תמונה על פרשת השבוע, ובתי ספר חרדיים לבנות מקרינים אותם במסכים בשעת ההפסקה.
+A subscription platform for a small business that produces a short weekly video about the Torah portion. Schools subscribe, and during the break they screen that week's content on the classroom screens.
 
-## מה המערכת עושה
-- **יודעת לבד מה הפרשה השבוע**, ומציגה את התוכן הנכון בלי שבעלת העסק תצטרך להיכנס כל שבוע.
-- **מקרינה רק לבתי ספר עם מנוי בתוקף.** ההקרנה רק דרך האתר, אחרי כניסה עם גוגל, ועם שם בית הספר בפינה, כדי שהתוכן לא יעבור הלאה.
-- **דף בית ציבורי** שמסביר למנהלות מה מקבלים, עם טופס להשארת פרטים.
+The system knows by itself which portion is read each week, shows each school only that week's content, and only while its subscription is valid.
 
-## למי
-| מי | מה היא עושה |
+**Live site:** https://parasha-bahafsaka.vercel.app
+
+> **Status:** in active development. The public home page and the management screens are live; this version runs on demo data only. See [Status](#status).
+
+![Home page](docs/screenshots/home-live.png)
+
+## What it does
+
+| Who | What they can do |
 |---|---|
-| בעלת העסק | מעלה את התכנים פעם אחת, מנהלת בתי ספר ומנויים, רואה פניות |
-| נציגת בית ספר | נכנסת ומקרינה את התוכן של השבוע |
-| מנהלת שמתעניינת | רואה את דף הבית ומשאירה פרטים |
+| Business owner | Uploads content once, manages schools, subscriptions and authorized emails, handles sign-up requests |
+| School representative | Signs in with Google and screens this week's content in full screen, with the school's name in the corner |
+| School principal (visitor) | Reads the public home page and leaves contact details |
 
-## מה כבר בנוי
-- התכנון: [system-plan.md](system-plan.md) (המערכת) ו־[tables-plan.md](tables-plan.md) (הטבלאות).
-- מסד נתונים ב־Supabase, עם הטבלאות ונתוני דמה: [supabase/](supabase/) (המבנה ב־migrations, והדמה ב־seed.sql).
-- גיבוי: [backup.yml](.github/workflows/backup.yml) שומר כל לילה את כל הטבלאות (אקסל ו־SQL), מוצפנים, בתיקייה בגוגל דרייב, 14 יום אחורה. [keep-alive.yml](.github/workflows/keep-alive.yml) מעירה את המסד כל 3 ימים. מפתח ההצפנה לא בגיט: קובץ במסמכים ודף מודפס.
+## Highlights
 
-- דף הבית: בתוך האפליקציה (`app/src/pages/Home.tsx`). טופס ההרשמה שומר פנייה אמיתית, ו"כניסה למערכת" מוביל לכניסה עם גוגל. [home.html](home.html) נשאר כתיעוד של העיצוב שאושר.
-- סקיל המותג: [brand-parasha-bahafsaka](.claude/skills/brand-parasha-bahafsaka/SKILL.md) (צבעים, גופנים, לוגו, הבובות).
-- אפיון המסכים: [screens-spec.html](screens-spec.html). כל המסכים עם נתונים בדויים, נפתח בלחיצה כפולה. למעלה בוחרים "צפייה בתור" (בעלת העסק, נציגה, מייל לא רשום) ועוברים בין המסכים. שינויים נשמרים רק עד רענון.
+- **Role-based access, enforced in the database.** Every table is protected by PostgreSQL Row Level Security policies, so permissions are checked on the server and not only in the UI. A representative can read only her own school's content for the current week, and only while the subscription is active.
+- **Google sign-in.** Only emails that the owner authorized can enter.
+- **Automatic weekly schedule.** The weekly Torah portion is calculated from the Hebrew calendar (`@hebcal/core`) and stored in a schedule table up to 2031. A nightly job keeps it two years ahead.
+- **Protected media.** Videos are kept in a private storage bucket and served through short-lived signed URLs.
+- **Nightly encrypted backups.** A GitHub Actions workflow exports all tables (Excel and SQL), encrypts them and saves them to Google Drive, keeping 14 days back.
+- **Continuous deployment.** Every merge to `main` deploys to Vercel automatically, and every pull request gets its own preview URL.
+- **Accessibility.** Accessibility menu, skip-to-content link and an accessibility statement, built to the Israeli standard (IS 5568, level AA). Light and dark modes.
 
-- טבלת בדיקות: [test-table.md](test-table.md). מה כבר רואים באפיון, ומה יחכה למסד הנתונים.
+## Screens
 
-- המערכת ב־React: [app/](app/). כבר בנוי: בתי ספר וכרטיס בית ספר (הוספה, עריכה, מיילים מורשים, הארכה ומחיקה), ופניות (שינוי מצב, והפיכת פנייה לבית ספר), ותכנים (פרשת השבוע לפי הלוח העברי, העלאה והחלפה של סרטון או תמונה, החלפת חומש שלם, וחזרה לתוכן קודם). מחובר ל־Supabase, והקבצים באחסון סגור. שאר המסכים בתפריט מסומנים "בקרוב". במסכי המערכת אפשר לבחור מצב בהיר או כהה (דף הבית תמיד כהה).
-  - הפעלה במחשב: `npm install` ואז `npm run dev` בתיקייה `app`. צריך קובץ `app/.env.local` עם השמות שב־`app/.env.example`.
+Management screens, shown with demo data:
 
-- החזרת נתוני הדמה להתחלה: `node scripts/reset-dummy-data.mjs` (מוחק את הקבצים שהועלו, ומריץ את `supabase/seed.sql`).
+| Schools and subscriptions | School card |
+|---|---|
+| ![Schools](docs/screenshots/schools.png) | ![School card](docs/screenshots/school-card.png) |
 
-- נגישות: כפתור "נגישות" בכל מסך, "דילוג לתוכן", ודף [הצהרת נגישות](https://parasha-bahafsaka.vercel.app/accessibility) (תקן 5568, AA). בדיקת QA: [docs/qa-report.md](docs/qa-report.md).
-- דפים פתוחים, בלי כניסה: [אודות](https://parasha-bahafsaka.vercel.app/about), [מדיניות פרטיות](https://parasha-bahafsaka.vercel.app/privacy) ו[תנאי שימוש](https://parasha-bahafsaka.vercel.app/terms), והודעת עוגיות. המידע שעליו הם מבוססים: [docs/legal-info.md](docs/legal-info.md).
-- **באוויר:** https://parasha-bahafsaka.vercel.app (Vercel, הפרויקט parasha-bahafsaka, תיקיית השורש `app`). Vercel מחובר לריפו: כל מיזוג ל־main עולה לאוויר לבד, ולכל Pull Request יש כתובת בדיקה זמנית.
+| Weekly content management | Leads from the home page |
+|---|---|
+| ![Contents](docs/screenshots/contents.png) | ![Leads](docs/screenshots/leads.png) |
 
-## מה בדרך
-- התוכן של השבוע וההקרנה לבתי הספר.
+What a school representative sees:
 
-## הערות
-- זה גם פרויקט הגמר שלי בקורס "פיתוח בעזרת AI". בגרסת הקורס יש רק נתונים בדויים, ואין תשלומים אמיתיים.
-- סודות (מפתחות וסיסמאות) נשמרים רק בקובץ `.env`, שלא עולה ל־GitHub.
+![This week's content](docs/screenshots/weekly-rep.png)
+
+## Tech stack
+
+- **Frontend:** React, TypeScript, Vite
+- **Backend:** Supabase (PostgreSQL, Row Level Security, SQL functions, Storage, Auth)
+- **Infrastructure:** Vercel, GitHub Actions
+- **Development:** built with AI-assisted development (Claude Code), from planning documents through code and QA
+
+## Process
+
+The project started with written planning before any code: the business needs, the users, the [database tables](tables-plan.md), a clickable [specification of every screen](screens-spec.html) and a [test table](test-table.md). Each feature was then built in its own branch and pull request, and checked against the plan.
+
+## Status
+
+**Done:** public home page, Google sign-in and permissions, schools and subscriptions, leads, content management by weekly portion, the representative's weekly screen and full-screen playback, backups, accessibility, legal pages.
+
+**Next:** approval from the content filters used by the schools, so videos can play on school networks; then launch with real schools.
+
+## Running locally
+
+```bash
+cd app
+npm install
+npm run dev
+```
+
+Requires `app/.env.local` with the variables listed in `app/.env.example`.
+
+Development notes in Hebrew: [README.he.md](README.he.md).
