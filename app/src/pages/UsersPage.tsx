@@ -5,7 +5,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Dialog } from '../components/Dialog'
 import { Icon } from '../components/Icon'
 import { useToast } from '../components/Toast'
-import { EMAIL_RE } from '../lib/schools'
+import { FieldError, focusFirst, invalid } from '../components/FieldError'
+import { hasErrors, validateUser, type Errors } from '../lib/validation'
 import { logEvent } from '../lib/log-event'
 import { supabase } from '../lib/supabase'
 
@@ -26,6 +27,7 @@ export function UsersPage() {
   const [error, setError] = useState('')
   const [adding, setAdding] = useState(false)
   const [invite, setInvite] = useState('')
+  const [errs, setErrs] = useState<Errors<'email' | 'school' | 'name'>>({})
   const toast = useToast()
   const h1 = useRef<HTMLHeadingElement>(null)
 
@@ -68,9 +70,12 @@ export function UsersPage() {
   async function add(f: HTMLFormElement) {
     const v = (n: string) => ((f.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement | null)?.value ?? '').trim()
     const email = v('email').toLowerCase()
-    if (!EMAIL_RE.test(email)) return 'צריך מייל תקין.'
-    const same = rows?.find((r) => r.email.toLowerCase() === email)
-    if (same) return same.active ? 'המייל הזה כבר ברשימה.' : 'המייל הזה כבר ברשימה, והגישה שלו כבויה. אפשר להחזיר אותה בשורה שלו.'
+    const e = validateUser({ email, kind: v('kind'), school: v('school'), name: v('name') }, rows ?? [])
+    setErrs(e)
+    if (hasErrors(e)) {
+      focusFirst(f, e)
+      return false
+    }
     const res = v('kind') === 'owner'
       ? await supabase.from('allowed_users').insert({ email, full_name: v('name') || null, role: 'owner' })
       : await supabase.from('school_emails').insert({ email, school_id: Number(v('school')), label: v('name') })
@@ -87,7 +92,7 @@ export function UsersPage() {
           <h1 className="s-h1" tabIndex={-1} ref={h1}>משתמשות</h1>
           <p>מי נכנסת למערכת. נציגה רואה רק את התוכן, וכשהמנוי של בית הספר שלה בתוקף.</p>
         </div>
-        <button className="s-btn primary" onClick={() => setAdding(true)}><Icon name="plus" />הוספת משתמשת</button>
+        <button className="s-btn primary" onClick={() => { setErrs({}); setAdding(true) }}><Icon name="plus" />הוספת משתמשת</button>
       </div>
 
       <div className="glass-card">
@@ -124,7 +129,7 @@ export function UsersPage() {
 
       {adding && (
         <Dialog title="הוספת משתמשת" okText="הוספה" onClose={() => setAdding(false)} onSubmit={add}>
-          <label className="s-field" htmlFor="u-email">מייל (של חשבון גוגל)<input id="u-email" name="email" type="email" dir="ltr" required autoComplete="off" /></label>
+          <label className="s-field" htmlFor="u-email">מייל (של חשבון גוגל)<input id="u-email" name="email" type="email" dir="ltr" required autoComplete="off" {...invalid('u-email', errs.email)} /><FieldError id="u-email" msg={errs.email} /></label>
           <label className="s-field" htmlFor="u-kind">סוג
             <select id="u-kind" name="kind" defaultValue="rep">
               <option value="rep">נציגת בית ספר</option>
@@ -132,9 +137,10 @@ export function UsersPage() {
             </select>
           </label>
           <label className="s-field" htmlFor="u-school">בית הספר (לנציגה)
-            <select id="u-school" name="school">{schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
+            <select id="u-school" name="school" {...invalid('u-school', errs.school)}>{schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
+            <FieldError id="u-school" msg={errs.school} />
           </label>
-          <label className="s-field" htmlFor="u-name">שם או תפקיד (לא חובה)<input id="u-name" name="name" autoComplete="off" /></label>
+          <label className="s-field" htmlFor="u-name">שם או תפקיד (לא חובה)<input id="u-name" name="name" autoComplete="off" {...invalid('u-name', errs.name)} /><FieldError id="u-name" msg={errs.name} /></label>
         </Dialog>
       )}
 

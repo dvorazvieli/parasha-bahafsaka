@@ -4,6 +4,7 @@ import { friendlyErrorText } from '../lib/error-logging/friendly-error'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Dialog } from '../components/Dialog'
 import { Icon } from '../components/Icon'
+import { FieldError, focusFirst, invalid } from '../components/FieldError'
 import { Poster } from '../components/Poster'
 import { useToast } from '../components/Toast'
 import { kindOf, matchParasha, replaceContent, restorePrevious, signedUrl } from '../lib/contents'
@@ -11,6 +12,7 @@ import { dayMonth, thisAndNext, type Week } from '../lib/parasha'
 import { fmt, today } from '../lib/schools'
 import { supabase } from '../lib/supabase'
 import { BOOKS, type Content, type Parasha } from '../lib/types'
+import { hasErrors, LIMITS, validateBulk, validateUpload, type Errors } from '../lib/validation'
 
 type Modal =
   | { type: 'upload'; parasha: Parasha }
@@ -196,25 +198,30 @@ export function ContentsPage() {
 }
 
 function UploadDialog({ parasha, current, onClose, onDone }: { parasha: Parasha; current?: Content; onClose: () => void; onDone: () => Promise<void> }) {
+  const [errs, setErrs] = useState<Errors<'file' | 'desc'>>({})
   return (
     <Dialog title={`${current ? 'החלפת' : 'העלאת'} תוכן: פרשת ${parasha.name}`} okText="שמירה" onClose={onClose}
       onSubmit={async (f) => {
         const input = f.elements.namedItem('file') as HTMLInputElement
         const file = input.files?.[0]
-        if (!file) { input.setAttribute('aria-invalid', 'true'); input.focus(); return 'יש לבחור קובץ.' }
-        if (!kindOf(file)) { input.setAttribute('aria-invalid', 'true'); return 'אפשר להעלות רק סרטון או תמונה.' }
-        const desc = (f.elements.namedItem('desc') as HTMLInputElement).value.trim() || file.name.replace(/\.[^.]+$/, '')
+        const typed = (f.elements.namedItem('desc') as HTMLInputElement).value.trim()
+        const e = validateUpload({ file, desc: typed })
+        setErrs(e)
+        if (hasErrors(e) || !file) { focusFirst(f, e); return false }
+        const desc = typed || file.name.replace(/\.[^.]+$/, '').slice(0, LIMITS.desc)
         await replaceContent(parasha.id, file, desc, current)
         await onDone()
       }}>
       <label className="s-field" htmlFor="u-file">
         הקובץ
-        <input id="u-file" name="file" type="file" accept="video/*,image/*" />
+        <input id="u-file" name="file" type="file" accept="video/*,image/*" {...invalid('u-file', errs.file)} />
+        <FieldError id="u-file" msg={errs.file} />
         <small>סרטון או תמונה. הסוג נקבע לפי הקובץ.</small>
       </label>
       <label className="s-field" htmlFor="u-desc">
         תיאור קצר
-        <input id="u-desc" name="desc" defaultValue={current?.description ?? ''} placeholder="למשל: יוסף והכתונת" />
+        <input id="u-desc" name="desc" defaultValue={current?.description ?? ''} placeholder="למשל: יוסף והכתונת" {...invalid('u-desc', errs.desc)} />
+        <FieldError id="u-desc" msg={errs.desc} />
       </label>
       {current && <p>התוכן הנוכחי נשמר כגרסה קודמת, ואפשר לחזור אליו.</p>}
     </Dialog>
@@ -225,16 +232,18 @@ function BulkDialog({ all, parashot, active, onClose, onDone }: {
   all: boolean; parashot: Parasha[]; active: Map<number, Content>; onClose: () => void; onDone: (msg: string) => Promise<void>
 }) {
   const [progress, setProgress] = useState('')
+  const [err, setErr] = useState('')
   return (
     <Dialog title={all ? 'החלפת כל התכנים' : 'החלפת חומש שלם'} okText="החלפה" onClose={onClose}
       onSubmit={async (f) => {
         const input = f.elements.namedItem('files') as HTMLInputElement
         const files = [...(input.files ?? [])]
-        if (!files.length) { input.setAttribute('aria-invalid', 'true'); input.focus(); return 'יש לבחור לפחות קובץ אחד.' }
         const scope = all ? parashot : parashot.filter((p) => p.book === (f.elements.namedItem('book') as HTMLSelectElement).value)
         const matched = files.map((file) => ({ file, p: matchParasha(file.name, scope) }))
         const bad = matched.filter((m) => !m.p || !kindOf(m.file)).map((m) => m.file.name)
-        if (bad.length) return `לא מצאתי פרשה${all ? '' : ' בחומש הזה'} לקבצים: ${bad.join(', ')}. שם הקובץ צריך להיות שם הפרשה, למשל "וישב.mp4".`
+        const msg = validateBulk(files.length, bad, all).files ?? ''
+        setErr(msg)
+        if (msg) { input.focus(); return false }
         for (const [i, m] of matched.entries()) {
           setProgress(`מעלה ${i + 1} מתוך ${matched.length}: ${m.p!.name}`)
           await replaceContent(m.p!.id, m.file, `תוכן חדש לפרשת ${m.p!.name}`, active.get(m.p!.id))
@@ -251,7 +260,8 @@ function BulkDialog({ all, parashot, active, onClose, onDone }: {
         )}
       <label className="s-field" htmlFor="b-files">
         הקבצים
-        <input id="b-files" name="files" type="file" accept="video/*,image/*" multiple />
+        <input id="b-files" name="files" type="file" accept="video/*,image/*" multiple {...invalid('b-files', err)} />
+        <FieldError id="b-files" msg={err} />
         <small>שם כל קובץ הוא שם הפרשה, למשל "וישב.mp4". התכנים הנוכחיים נשמרים כגרסה קודמת.</small>
       </label>
       <p role="status">{progress}</p>

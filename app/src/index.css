@@ -52,6 +52,7 @@ button{font:inherit}
 .s-field textarea{min-height:90px;resize:vertical}
 .s-field input:focus,.s-field select:focus,.s-field textarea:focus{outline:none;border-color:var(--fuchsia-hi);box-shadow:0 0 0 1px var(--fuchsia-hi)}
 .s-field [aria-invalid="true"]{border-color:var(--fuchsia-hi)}
+.s-ferr{display:block;color:#ffb3d4;font-weight:600;font-size:.9rem}
 .s-field input[type=file]{padding:8px}
 .s-field input[type=file]::file-selector-button{font:inherit;color:#fff;background:#ffffff14;border:1px solid #ffffff2e;border-radius:8px;padding:4px 12px;margin-inline-end:10px;cursor:pointer}
 .s-radios{display:flex;gap:10px;flex-wrap:wrap;border:0;padding:0;margin:0}
@@ -353,7 +354,7 @@ h1.s-h1:focus{outline:none}
 :root[data-theme="light"] .s-lead.is-new{box-shadow:0 14px 34px -22px #0b1d6640,inset -3px 0 0 var(--fuchsia)}
 :root[data-theme="light"] .s-dlg{color:#18204a;background:#fff;border-color:#dfe4f1}
 :root[data-theme="light"] .s-dlg::backdrop{background:#0b1d6640}
-:root[data-theme="light"] .s-dlg .err,:root[data-theme="light"] .s-error{color:#9c0754}
+:root[data-theme="light"] .s-ferr,:root[data-theme="light"] .s-dlg .err,:root[data-theme="light"] .s-error{color:#9c0754}
 :root[data-theme="light"] .s-toast{background:#0b1d66;color:#fff}
 :root[data-theme="light"] .s-mode{color:#0b1d66}
 :root[data-theme="light"] .s-poster{color:#fff}

@@ -219,6 +219,7 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
 .lead-form input{font:inherit;color:#fff;padding:10px 14px;min-height:46px;border-radius:12px;border:1px solid #ffffff26;background:#050b26b3;transition:border-color .2s,box-shadow .2s}
 .lead-form input:focus{outline:none;border-color:var(--fuchsia-hi);box-shadow:0 0 0 1px var(--fuchsia-hi)}
 .lead-form [aria-invalid="true"]{border-color:var(--fuchsia-hi)}
+.lead-form .s-ferr{color:#ffb3d4;font-size:.9rem;font-weight:600}
 .form-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .send{position:relative;font-family:var(--head);font-weight:600;font-size:1.08rem;color:#fff;border:0;cursor:pointer;padding:12px 56px;min-height:46px;border-radius:12px;
   background:linear-gradient(180deg,#ea1a7b 0%,var(--fuchsia-lo) 100%);
@@ -742,22 +743,26 @@ h1.s-h1:focus{outline:none}
 <script>
 // home page form (as in home.html). In the spec, a sent form becomes a new lead in "פניות".
 const form=document.getElementById('lead'),thanks=document.getElementById('thanks');
+// Input rules (P-06): a message under each field, the same rules as app/src/lib/validation.ts.
+// In the system every form works this way; in the spec only this one shows it.
 form.addEventListener('submit',e=>{
   e.preventDefault();
-  const req=[...form.querySelectorAll('[required]')];
-  req.forEach(i=>i.removeAttribute('aria-invalid'));
-  const missing=req.filter(i=>!i.value.trim());
+  const v=n=>form[n].value.trim(),errs={};
+  if(!v('fullname'))errs.fullname='יש לכתוב שם מלא.';
+  if(!v('school'))errs.school='יש לכתוב את שם בית הספר.';
+  if(!v('phone'))errs.phone='יש לכתוב מספר טלפון.';
+  else if(!/^0\d{8,9}$/.test(v('phone').replace(/[\s-]/g,'')))errs.phone='מספר טלפון לא תקין, למשל 052-1234567.';
+  if(!v('email'))errs.email='יש לכתוב כתובת מייל.';
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')))errs.email='כתובת המייל לא נראית תקינה.';
+  form.querySelectorAll('.s-ferr').forEach(x=>x.remove());
+  ['fullname','school','phone','email'].forEach(n=>{
+    const i=form[n];i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby');
+    if(errs[n]){const m=document.createElement('small');m.className='s-ferr';m.id=i.id+'-err';m.textContent=errs[n];
+      i.after(m);i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby',m.id)}
+  });
+  const first=Object.keys(errs)[0];
+  if(first){thanks.hidden=true;form[first].focus();return}
   thanks.hidden=false;
-  if(missing.length){
-    missing.forEach(i=>i.setAttribute('aria-invalid','true'));
-    thanks.textContent='חסר: '+missing.map(i=>form.querySelector('label[for="'+i.id+'"]').textContent).join(', ')+'.';
-    missing[0].focus();return;
-  }
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim())){
-    form.email.setAttribute('aria-invalid','true');
-    thanks.textContent='כתובת המייל לא נראית תקינה.';
-    form.email.focus();return;
-  }
   addLead({name:form.fullname.value.trim(),school:form.school.value.trim(),phone:form.phone.value.trim(),email:form.email.value.trim(),msg:''});
   thanks.textContent='תודה רבה! ההרשמה התקבלה, וניצור קשר בהקדם להשלמת הפרטים.';
   form.reset();

@@ -6,7 +6,9 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Dialog } from '../components/Dialog'
 import { Icon } from '../components/Icon'
 import { useToast } from '../components/Toast'
-import { EMAIL_RE, fmt, fromIso, toIso } from '../lib/schools'
+import { FieldError, invalid } from '../components/FieldError'
+import { fmt, fromIso, toIso } from '../lib/schools'
+import { validateExtend, validateNewEmail } from '../lib/validation'
 import { logEvent } from '../lib/log-event'
 import { supabase } from '../lib/supabase'
 import type { SchoolInput, SchoolWithEmails } from '../lib/types'
@@ -55,7 +57,8 @@ export function SchoolPage() {
   async function addMail(e: FormEvent) {
     e.preventDefault()
     const m = mail.trim().toLowerCase()
-    if (!EMAIL_RE.test(m)) return setMailErr('המייל לא נראה תקין.')
+    const bad = validateNewEmail(m, school?.school_emails.map((x) => x.email) ?? []).email
+    if (bad) return setMailErr(bad)
     const { error } = await supabase.from('school_emails').insert({ school_id: id, email: m })
     if (error) return setMailErr(error.message.includes('duplicate') ? 'המייל הזה כבר רשום, כאן או בבית ספר אחר.' : friendlyErrorText(error, { source: 'school_card', action: 'save', what: 'את המייל' }))
     void logEvent('record_created', { table: 'school_emails', record_id: id, what: `מייל של נציגה נוסף ל${school?.name ?? ''}` })
@@ -140,12 +143,12 @@ export function SchoolPage() {
           <form className="s-add" onSubmit={addMail} noValidate>
             <label className="s-field" htmlFor="new-mail">
               מייל חדש
-              <input id="new-mail" type="email" dir="ltr" autoComplete="off" value={mail} aria-invalid={mailErr ? true : undefined}
+              <input id="new-mail" type="email" dir="ltr" autoComplete="off" value={mail} {...invalid('new-mail', mailErr)}
                 onChange={(e) => { setMail(e.target.value); setMailErr('') }} />
             </label>
             <button className="s-btn" type="submit"><Icon name="plus" />הוספה</button>
           </form>
-          <p role="alert" style={{ color: '#ffb3d4', marginTop: 8, fontSize: '.9rem' }}>{mailErr}</p>
+          <p id="new-mail-err" role="alert" style={{ color: '#ffb3d4', marginTop: 8, fontSize: '.9rem' }}>{mailErr}</p>
         </section>
       </div>
 
@@ -179,22 +182,23 @@ export function SchoolPage() {
 }
 
 function ExtendDialog({ end, trial, onClose, onSave }: { end: string; trial: boolean; onClose: () => void; onSave: (end: string, endTrial: boolean) => Promise<string | void> }) {
+  const [err, setErr] = useState('')
   const next = fromIso(end)
   next.setFullYear(next.getFullYear() + 1)
   return (
     <Dialog title="הארכת מנוי" okText="הארכה" onClose={onClose}
       onSubmit={(f) => {
         const input = f.elements.namedItem('end') as HTMLInputElement
-        if (!input.value || fromIso(input.value) <= fromIso(end)) {
-          input.setAttribute('aria-invalid', 'true')
-          return 'התאריך החדש צריך להיות אחרי הסיום הנוכחי.'
-        }
+        const bad = validateExtend(input.value, end).end ?? ''
+        setErr(bad)
+        if (bad) { input.focus(); return false }
         return onSave(input.value, !!(f.elements.namedItem('paid') as HTMLInputElement | null)?.checked)
       }}>
       <p>המנוי מסתיים עכשיו ב־{fmt(end)}.</p>
       <label className="s-field" htmlFor="e-end">
         סיום המנוי החדש
-        <input id="e-end" name="end" type="date" defaultValue={toIso(next)} required />
+        <input id="e-end" name="end" type="date" defaultValue={toIso(next)} required {...invalid('e-end', err)} />
+        <FieldError id="e-end" msg={err} />
       </label>
       {trial && <div className="s-radios"><label htmlFor="e-paid"><input id="e-paid" type="checkbox" name="paid" defaultChecked /> הניסיון הסתיים, וזה מנוי רגיל</label></div>}
     </Dialog>
