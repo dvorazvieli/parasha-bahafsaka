@@ -127,7 +127,7 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
   .bar .menu{align-self:flex-start;padding:0}
   .bar .menu .a11y-btn{width:44px;height:44px;border:1px solid #ffffff2e;background:#ffffff12}
   .week{display:flex;justify-content:space-between;align-items:baseline}
-  .foot .t,.foot .login{display:none}
+  .foot .t{display:none}
   .keys span:nth-child(n+3){display:none}
   .chin .brand{display:none}
   .girl-spot{height:var(--gh);right:-6px;bottom:-60px;transform:none}
