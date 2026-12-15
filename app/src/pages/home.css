@@ -217,6 +217,7 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
 .lead-form input{font:inherit;color:#fff;padding:10px 14px;min-height:46px;border-radius:12px;border:1px solid #ffffff26;background:#050b26b3;transition:border-color .2s,box-shadow .2s}
 .lead-form input:focus{outline:none;border-color:var(--fuchsia-hi);box-shadow:0 0 0 1px var(--fuchsia-hi)}
 .lead-form [aria-invalid="true"]{border-color:var(--fuchsia-hi)}
+.lead-form .s-ferr{color:#ffb3d4;font-size:.9rem;font-weight:600}
 .form-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .send{position:relative;font-family:var(--head);font-weight:600;font-size:1.08rem;color:#fff;border:0;cursor:pointer;padding:12px 56px;min-height:46px;border-radius:12px;
   background:linear-gradient(180deg,#ea1a7b 0%,var(--fuchsia-lo) 100%);

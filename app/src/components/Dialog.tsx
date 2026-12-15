@@ -9,8 +9,9 @@ type Props = {
   /** Only one button (e.g. a preview that is just closed). */
   noCancel?: boolean
   onClose: () => void
-  /** Return an error message to keep the dialog open, or nothing to close it. */
-  onSubmit: (form: HTMLFormElement) => Promise<string | void> | string | void
+  /** Return an error message to keep the dialog open, false to keep it open without one
+   *  (the messages are next to the fields), or nothing to close it. */
+  onSubmit: (form: HTMLFormElement) => Promise<string | false | void> | string | false | void
   children?: ReactNode
 }
 
@@ -32,7 +33,9 @@ export function Dialog({ title, okText, danger, noCancel, onClose, onSubmit, chi
     e.preventDefault()
     setBusy(true)
     try {
+      setError('')
       const err = await onSubmit(e.currentTarget)
+      if (err === false) return
       if (err) setError(err)
       else onClose()
     } catch (x) {

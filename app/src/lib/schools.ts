@@ -37,4 +37,3 @@ export function endsSoon(s: Pick<School, 'end_date' | 'is_trial'>): boolean {
   return status(s) !== 'end' && (fromIso(s.end_date).getTime() - today().getTime()) / DAY <= 31
 }
 
-export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/

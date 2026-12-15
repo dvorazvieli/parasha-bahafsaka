@@ -5,7 +5,8 @@ import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { AccessibilityMenu, SkipLink } from '../components/AccessibilityMenu'
 import { Icon } from '../components/Icon'
-import { EMAIL_RE } from '../lib/schools'
+import { FieldError, focusFirst, invalid } from '../components/FieldError'
+import { hasErrors, validateLead, type Errors } from '../lib/validation'
 import { useSession } from '../lib/session'
 import { logEvent } from '../lib/log-event'
 import { supabase } from '../lib/supabase'
@@ -13,27 +14,19 @@ import './home.css'
 
 export function Home() {
   const [thanks, setThanks] = useState('')
+  const [errs, setErrs] = useState<Errors<'fullname' | 'school' | 'phone' | 'email'>>({})
   const session = useSession()
   useEffect(() => { document.title = 'פרשה בהפסקה: פרשת השבוע על המסכים בהפסקה' }, [])
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const form = e.currentTarget
-    const req = [...form.querySelectorAll<HTMLInputElement>('[required]')]
-    req.forEach((i) => i.removeAttribute('aria-invalid'))
-    const missing = req.filter((i) => !i.value.trim())
-    if (missing.length) {
-      missing.forEach((i) => i.setAttribute('aria-invalid', 'true'))
-      setThanks('חסר: ' + missing.map((i) => form.querySelector(`label[for="${i.id}"]`)?.firstChild?.textContent).join(', ') + '.')
-      missing[0].focus()
-      return
-    }
     const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim()
-    if (!EMAIL_RE.test(v('email'))) {
-      const m = form.elements.namedItem('email') as HTMLInputElement
-      m.setAttribute('aria-invalid', 'true')
-      setThanks('כתובת המייל לא נראית תקינה.')
-      m.focus()
+    const bad = validateLead({ fullname: v('fullname'), school: v('school'), phone: v('phone'), email: v('email') })
+    setErrs(bad)
+    setThanks('')
+    if (hasErrors(bad)) {
+      focusFirst(form, bad)
       return
     }
     // insert only: a visitor may add a lead, never read leads (RLS)
@@ -142,10 +135,10 @@ export function Home() {
           <form id="lead" className="lead-form glass-card" noValidate onSubmit={submit}>
             <div className="form-head"><h3>הרשמת בית הספר</h3><span>יש למלא את כל השדות</span></div>
             <div className="fields">
-              <label className="f" htmlFor="f-name">שם מלא<input id="f-name" name="fullname" autoComplete="name" required /></label>
-              <label className="f" htmlFor="f-school">שם בית הספר<input id="f-school" name="school" autoComplete="organization" required /></label>
-              <label className="f" htmlFor="f-phone">טלפון<input id="f-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required /></label>
-              <label className="f" htmlFor="f-email">מייל<input id="f-email" name="email" type="email" inputMode="email" autoComplete="email" dir="ltr" required /></label>
+              <label className="f" htmlFor="f-name">שם מלא<input id="f-name" name="fullname" autoComplete="name" required {...invalid('f-name', errs.fullname)} /><FieldError id="f-name" msg={errs.fullname} /></label>
+              <label className="f" htmlFor="f-school">שם בית הספר<input id="f-school" name="school" autoComplete="organization" required {...invalid('f-school', errs.school)} /><FieldError id="f-school" msg={errs.school} /></label>
+              <label className="f" htmlFor="f-phone">טלפון<input id="f-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required {...invalid('f-phone', errs.phone)} /><FieldError id="f-phone" msg={errs.phone} /></label>
+              <label className="f" htmlFor="f-email">מייל<input id="f-email" name="email" type="email" inputMode="email" autoComplete="email" dir="ltr" required {...invalid('f-email', errs.email)} /><FieldError id="f-email" msg={errs.email} /></label>
             </div>
             <div className="form-foot">
               <button className="send" type="submit">שליחת ההרשמה</button>
