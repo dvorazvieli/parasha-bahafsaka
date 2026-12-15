@@ -1,5 +1,6 @@
 // The projection (screens-spec.html "play"): full screen, the school's name in the corner, a video loops until stopped.
 // The controls hide after a moment without the mouse; Esc (outside full screen) ends the projection.
+import { logError } from '../lib/error-logging/log-error'
 import { useEffect, useRef, useState } from 'react'
 import { Poster } from '../components/Poster'
 import type { Content } from '../lib/types'
@@ -23,7 +24,7 @@ export function Projection({ content, name, pid, school, getUrl, onClose }: Prop
   // the file: a long-lived signed link, opened only now (the bucket is private)
   useEffect(() => {
     if (!content.file_path) { setMissing(true); return }
-    getUrl(content.file_path).then(setUrl).catch(() => setMissing(true))
+    getUrl(content.file_path).then(setUrl).catch((e) => { void logError({ source: 'projection', error: e, context: { content_id: content.id } }); setMissing(true) })
   }, [content.file_path, getUrl])
 
   // full screen on start, and back out on close

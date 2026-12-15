@@ -1,5 +1,6 @@
 // משתמשות (owner only): who may enter. Owners are in allowed_users; a representative is an email registered on a school.
 // Adding, removing access and giving it back. No deleting. The invitation is a link the owner copies and sends herself.
+import { friendlyErrorText } from '../lib/error-logging/friendly-error'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Dialog } from '../components/Dialog'
 import { Icon } from '../components/Icon'
@@ -13,10 +14,10 @@ type SchoolOpt = { id: number; name: string }
 
 const LINK = `${window.location.origin}/contents`
 
-function errText(message: string) {
-  if (message.includes('last_owner')) return 'צריך להישאר לפחות בעלת עסק אחת פעילה.'
-  if (message.includes('duplicate')) return 'המייל הזה כבר ברשימה.'
-  return 'לא נשמר: ' + message
+function errText(error: { message: string }) {
+  if (error.message.includes('last_owner')) return 'צריך להישאר לפחות בעלת עסק אחת פעילה.'
+  if (error.message.includes('duplicate')) return 'המייל הזה כבר ברשימה.'
+  return friendlyErrorText(error, { source: 'users_screen', action: 'save' })
 }
 
 export function UsersPage() {
@@ -36,7 +37,7 @@ export function UsersPage() {
       supabase.from('schools').select('id, name').order('name'),
     ])
     const err = o.error ?? r.error ?? s.error
-    if (err) return setError(err.message)
+    if (err) return setError(friendlyErrorText(err, { source: 'users_screen', action: 'load', what: 'את המשתמשות' }))
     setSchools(s.data ?? [])
     setRows([
       ...(o.data ?? []).map((u) => ({
@@ -57,7 +58,7 @@ export function UsersPage() {
 
   async function toggle(r: Row) {
     const { data, error } = await supabase.from(r.table).update({ is_active: !r.active }).eq('id', r.id).select('id')
-    if (error) return toast(errText(error.message))
+    if (error) return toast(errText(error))
     if (!data?.length) return toast('אין לך הרשאה לפעולה הזו.')
     void logEvent('admin_action', { table: r.table, record_id: r.id, what: r.active ? `הורדת גישה: ${r.kind}` : `החזרת גישה: ${r.kind}`, fields: ['is_active'] })
     toast(r.active ? `הגישה של ${r.email} הורדה.` : `הגישה של ${r.email} חזרה.`)
@@ -73,7 +74,7 @@ export function UsersPage() {
     const res = v('kind') === 'owner'
       ? await supabase.from('allowed_users').insert({ email, full_name: v('name') || null, role: 'owner' })
       : await supabase.from('school_emails').insert({ email, school_id: Number(v('school')), label: v('name') })
-    if (res.error) return errText(res.error.message)
+    if (res.error) return errText(res.error)
     void logEvent('admin_action', { table: v('kind') === 'owner' ? 'allowed_users' : 'school_emails', what: v('kind') === 'owner' ? 'הוספת משתמשת: בעלת העסק' : 'הוספת משתמשת: נציגת בית ספר' })
     setInvite(email)
     load()
@@ -92,7 +93,7 @@ export function UsersPage() {
       <div className="glass-card">
         {error ? (
           <div className="s-error" role="alert">
-            <p>לא הצלחתי לטעון את המשתמשות: {error}</p>
+            <p>{error}</p>
             <button className="s-btn" onClick={load}>לנסות שוב</button>
           </div>
         ) : !rows ? (

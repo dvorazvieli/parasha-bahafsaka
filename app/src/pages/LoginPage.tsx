@@ -1,6 +1,7 @@
 // The login screen, as in screens-spec.html. The button is Google's own (it opens Google's small window),
 // so the browser never leaves the site: see lib/googleSignIn.ts. Every inner screen shows this screen when nobody is signed in;
 // after signing in she stays on the screen she asked for.
+import { logError } from '../lib/error-logging/log-error'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AccessibilityMenu, SkipLink } from '../components/AccessibilityMenu'
@@ -18,7 +19,7 @@ export function LoginPage() {
     h1.current?.focus()
     renderGoogleButton(btn.current!, setBusy, setError)
       .then(() => setReady(true))
-      .catch(() => setError('הכפתור של גוגל לא נטען. ייתכן שסינון חוסם את accounts.google.com. כדאי לרענן, או לבקש מהסינון לאשר אותו.'))
+      .catch((e) => { void logError({ source: 'google_button', level: 'warning', error: e }); setError('הכפתור של גוגל לא נטען. ייתכן שסינון חוסם את accounts.google.com. כדאי לרענן, או לבקש מהסינון לאשר אותו.') })
   }, [])
 
   return (

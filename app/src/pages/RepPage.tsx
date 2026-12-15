@@ -1,6 +1,7 @@
 // A school representative (screens-spec.html: weekly, expired, play). A top bar only, one screen.
 // The database gives her only this week's content (the coming Shabbat's parasha), and only while the subscription is valid,
 // so there is no "previous weeks" list: a representative can't take the whole year's content.
+import { friendlyErrorText } from '../lib/error-logging/friendly-error'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AccessibilityMenu, SkipLink } from '../components/AccessibilityMenu'
@@ -80,7 +81,7 @@ export function Weekly({ h1, school, end, playing, setPlaying, logPlays }: {
       // the rules return only this week's active content; the filter here only keeps the screen honest
       supabase.from('contents').select('*').eq('is_active', true).in('parasha_id', week.ids.length ? week.ids : [0]),
     ])
-    if (p.error || c.error) return setError((p.error ?? c.error)!.message)
+    if (p.error || c.error) return setError(friendlyErrorText(p.error ?? c.error, { source: 'rep_weekly', action: 'load', what: 'את התוכן' }))
     setNames(p.data)
     setContent(c.data?.[0] ?? null)
   }, [week.ids.join(',')]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -106,7 +107,7 @@ export function Weekly({ h1, school, end, playing, setPlaying, logPlays }: {
 
       {error ? (
         <div className="s-error" role="alert">
-          <p>לא הצלחתי לטעון את התוכן: {error}</p>
+          <p>{error}</p>
           <button className="s-btn" onClick={load}>לנסות שוב</button>
         </div>
       ) : content === undefined ? (

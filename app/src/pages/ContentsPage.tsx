@@ -1,5 +1,6 @@
 // תכנים (owner): every parasha by book, with its active content or "חסר תוכן".
 // On top: this week's parasha and next week's (computed from the Hebrew calendar).
+import { friendlyErrorText } from '../lib/error-logging/friendly-error'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Dialog } from '../components/Dialog'
 import { Icon } from '../components/Icon'
@@ -37,7 +38,7 @@ export function ContentsPage() {
       supabase.from('parashot').select('*').order('id'),
       supabase.from('contents').select('*').order('uploaded_at', { ascending: false }),
     ])
-    if (p.error || c.error) return setError((p.error ?? c.error)!.message)
+    if (p.error || c.error) return setError(friendlyErrorText(p.error ?? c.error, { source: 'contents_screen', action: 'load', what: 'את התכנים' }))
     setParashot(p.data)
     setContents(c.data)
   }, [])
@@ -56,12 +57,12 @@ export function ContentsPage() {
     const c = active.get(p.id)
     if (!c?.file_path) return
     try { setModal({ type: 'view', parasha: p, url: await signedUrl(c.file_path), kind: c.kind }) }
-    catch (e) { toast('לא הצלחתי לפתוח את הקובץ: ' + (e as Error).message) }
+    catch (e) { toast(friendlyErrorText(e, { source: 'contents_screen', action: 'load', what: 'את הקובץ' })) }
   }
 
   if (error) return (
     <div className="s-error glass-card" role="alert">
-      <p>לא הצלחתי לטעון את התכנים: {error}</p>
+      <p>{error}</p>
       <button className="s-btn" onClick={load}>לנסות שוב</button>
     </div>
   )

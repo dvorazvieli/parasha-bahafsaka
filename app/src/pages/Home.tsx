@@ -1,5 +1,6 @@
 // The public home page, as approved in home.html. "כניסה למערכת" leads into the system (the login screen,
 // or straight in when already signed in: then it reads "למערכת"). The form saves a real lead.
+import { logError } from '../lib/error-logging/log-error'
 import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { AccessibilityMenu, SkipLink } from '../components/AccessibilityMenu'
@@ -38,6 +39,7 @@ export function Home() {
     // insert only: a visitor may add a lead, never read leads (RLS)
     const { error } = await supabase.from('leads').insert({ full_name: v('fullname'), school_name: v('school'), phone: v('phone'), email: v('email').toLowerCase() })
     if (error) {
+      void logError({ source: 'home_lead_form', error })
       setThanks('ההרשמה לא נשלחה, אפשר לנסות שוב או לכתוב למייל.')
       return
     }
