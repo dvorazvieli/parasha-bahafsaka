@@ -3,7 +3,7 @@
 // Phosphor comes from the app's own bundle (@phosphor-icons/react), not from an outside server.
 import type { ReactNode } from 'react'
 import {
-  CalendarDots, EnvelopeSimple, FilmStrip, MonitorPlay, GraduationCap, PencilSimple,
+  CalendarDots, ClockCounterClockwise, EnvelopeSimple, FilmStrip, MonitorPlay, GraduationCap, PencilSimple,
   PersonArmsSpread, Plus, SignOut, Sun, UploadSimple, X,
 } from '@phosphor-icons/react'
 
@@ -20,6 +20,7 @@ const PHOSPHOR = {
   sun: Sun,
   mail: EnvelopeSimple,
   a11y: PersonArmsSpread,
+  log: ClockCounterClockwise,
 }
 
 const OWN: Record<'users' | 'inbox' | 'moon', ReactNode> = {

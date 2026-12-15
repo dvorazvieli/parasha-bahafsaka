@@ -19,6 +19,10 @@ const MENU: { to: string; label: string; icon: IconName; soon?: boolean }[] = [
   { to: '/schools', label: 'בתי ספר', icon: 'school' },
   { to: '/leads', label: 'פניות', icon: 'inbox' },
   { to: '/users', label: 'משתמשות', icon: 'users' },
+  { to: '/admin/logs', label: 'יומן פעולות', icon: 'log' },
+  // ⚠️ "/admin/errors" נמצא כאן במכוון **לא**: יומן השגיאות הוא מסך תחזוקה של
+  // בעלת המערכת, לא של המשתמשות. המסלול עצמו חי ונגיש בהקלדה ידנית (רק לבעלת העסק,
+  // ובמסד has_role('owner')). את היומן Claude קורא ישר מהמסד.
 ]
 
 /** How many leads are still "new" (refreshes when the leads screen changes something). */

@@ -11,6 +11,7 @@ import { AccessibilityPage } from './pages/AccessibilityPage'
 import { ContentsPage } from './pages/ContentsPage'
 import { Home } from './pages/Home'
 import { LeadsPage } from './pages/LeadsPage'
+import { ActionLogPage, ErrorLogPage } from './pages/LogPages'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PreviewPage } from './pages/PreviewPage'
 import { PrivacyPage } from './pages/PrivacyPage'
@@ -36,6 +37,8 @@ export default function App() {
           <Route path="/leads" element={<LeadsPage />} />
           <Route path="/users" element={<UsersPage />} />
           <Route path="/weekly" element={<PreviewPage />} />
+          <Route path="/admin/logs" element={<ActionLogPage />} />
+          <Route path="/admin/errors" element={<ErrorLogPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
