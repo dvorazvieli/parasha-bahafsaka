@@ -1,6 +1,8 @@
 // Who is signed in: read once on load, then follow every change (sign-in, renewal, sign-out).
 import type { Session } from '@supabase/supabase-js'
 import { useEffect, useState } from 'react'
+import { logError, setErrorLogUser } from './error-logging/log-error'
+import { logEvent } from './log-event'
 import { supabase } from './supabase'
 
 /** undefined while the first check runs, null when nobody is signed in. */
@@ -19,6 +21,8 @@ export function displayName(s: Session) {
 }
 
 export async function signOut() {
+  await logEvent('user_logout', { what: 'יציאה מהמערכת' }) // await: written before the session is gone
+  setErrorLogUser(null)
   const { error } = await supabase.auth.signOut()
   if (error) await supabase.auth.signOut({ scope: 'local' }) // e.g. offline: still sign out in this browser
 }
@@ -37,7 +41,7 @@ export function useWho(email: string | undefined) {
     setState({})
     supabase.rpc('whoami').then(({ data, error }) => {
       if (!live) return
-      if (error) setState({ error: true })
+      if (error) { void logError({ source: 'whoami', error }); setState({ error: true }) }
       else setState({ who: (data?.[0] as Who | undefined) ?? null })
     })
     return () => { live = false }

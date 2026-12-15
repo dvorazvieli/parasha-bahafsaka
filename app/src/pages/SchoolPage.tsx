@@ -6,6 +6,7 @@ import { Dialog } from '../components/Dialog'
 import { Icon } from '../components/Icon'
 import { useToast } from '../components/Toast'
 import { EMAIL_RE, fmt, fromIso, toIso } from '../lib/schools'
+import { logEvent } from '../lib/log-event'
 import { supabase } from '../lib/supabase'
 import type { SchoolInput, SchoolWithEmails } from '../lib/types'
 import { SchoolForm } from './SchoolForm'
@@ -45,6 +46,7 @@ export function SchoolPage() {
   async function save(data: SchoolInput) {
     const { error } = await supabase.from('schools').update(data).eq('id', id)
     if (error) return 'לא נשמר: ' + error.message
+    void logEvent('record_updated', { table: 'schools', record_id: id, what: `עריכת פרטים: ${school?.name ?? ''}`, fields: Object.keys(data) })
     await load()
     toast('הפרטים נשמרו.')
   }
@@ -55,6 +57,7 @@ export function SchoolPage() {
     if (!EMAIL_RE.test(m)) return setMailErr('המייל לא נראה תקין.')
     const { error } = await supabase.from('school_emails').insert({ school_id: id, email: m })
     if (error) return setMailErr(error.message.includes('duplicate') ? 'המייל הזה כבר רשום, כאן או בבית ספר אחר.' : 'לא נשמר: ' + error.message)
+    void logEvent('record_created', { table: 'school_emails', record_id: id, what: `מייל של נציגה נוסף ל${school?.name ?? ''}` })
     setMail('')
     setMailErr('')
     await load()
@@ -64,6 +67,7 @@ export function SchoolPage() {
   async function removeMail(mailId: number, m: string) {
     const { error } = await supabase.from('school_emails').delete().eq('id', mailId)
     if (error) return toast('לא הוסר: ' + error.message)
+    void logEvent('record_deleted', { table: 'school_emails', record_id: mailId, what: `מייל של נציגה הוסר מ${school?.name ?? ''}` })
     await load()
     toast(`המייל ${m} הוסר.`)
   }
@@ -151,6 +155,7 @@ export function SchoolPage() {
           onSave={async (end, endTrial) => {
             const { error } = await supabase.from('schools').update({ end_date: end, is_trial: endTrial ? false : s.is_trial }).eq('id', id)
             if (error) return 'לא נשמר: ' + error.message
+            void logEvent('record_updated', { table: 'schools', record_id: id, what: `המנוי של ${s.name} הוארך עד ${fmt(end)}`, fields: ['end_date', 'is_trial'] })
             await load()
             toast(`המנוי הוארך עד ${fmt(end)}.`)
           }} />
@@ -161,6 +166,7 @@ export function SchoolPage() {
           onSubmit={async () => {
             const { error } = await supabase.from('schools').delete().eq('id', id)
             if (error) return 'לא נמחק: ' + error.message
+            void logEvent('record_deleted', { table: 'schools', record_id: id, what: `בית ספר נמחק: ${s.name}` })
             toast(`${s.name} נמחק.`)
             navigate('/schools')
           }}>

@@ -5,6 +5,7 @@ import { Dialog } from '../components/Dialog'
 import { Icon } from '../components/Icon'
 import { useToast } from '../components/Toast'
 import { EMAIL_RE } from '../lib/schools'
+import { logEvent } from '../lib/log-event'
 import { supabase } from '../lib/supabase'
 
 type Row = { key: string; table: 'allowed_users' | 'school_emails'; id: number; email: string; kind: string; detail: string; active: boolean }
@@ -58,6 +59,7 @@ export function UsersPage() {
     const { data, error } = await supabase.from(r.table).update({ is_active: !r.active }).eq('id', r.id).select('id')
     if (error) return toast(errText(error.message))
     if (!data?.length) return toast('אין לך הרשאה לפעולה הזו.')
+    void logEvent('admin_action', { table: r.table, record_id: r.id, what: r.active ? `הורדת גישה: ${r.kind}` : `החזרת גישה: ${r.kind}`, fields: ['is_active'] })
     toast(r.active ? `הגישה של ${r.email} הורדה.` : `הגישה של ${r.email} חזרה.`)
     load()
   }
@@ -72,6 +74,7 @@ export function UsersPage() {
       ? await supabase.from('allowed_users').insert({ email, full_name: v('name') || null, role: 'owner' })
       : await supabase.from('school_emails').insert({ email, school_id: Number(v('school')), label: v('name') })
     if (res.error) return errText(res.error.message)
+    void logEvent('admin_action', { table: v('kind') === 'owner' ? 'allowed_users' : 'school_emails', what: v('kind') === 'owner' ? 'הוספת משתמשת: בעלת העסק' : 'הוספת משתמשת: נציגת בית ספר' })
     setInvite(email)
     load()
   }

@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { useToast } from '../components/Toast'
 import { endsSoon, fmt, status } from '../lib/schools'
+import { logEvent } from '../lib/log-event'
 import { supabase } from '../lib/supabase'
 import type { School, SchoolInput } from '../lib/types'
 import { SchoolForm } from './SchoolForm'
@@ -34,6 +35,7 @@ export function SchoolsPage() {
   async function add(data: SchoolInput, emails: string[]) {
     const { data: row, error } = await supabase.from('schools').insert(data).select().single()
     if (error) return 'לא נשמר: ' + error.message
+    void logEvent('record_created', { table: 'schools', record_id: row.id, what: `בית ספר חדש: ${row.name}` })
     if (emails.length) {
       const { error: e2 } = await supabase.from('school_emails').insert(emails.map((email) => ({ school_id: row.id, email })))
       if (e2) {
@@ -41,6 +43,7 @@ export function SchoolsPage() {
         navigate(`/schools/${row.id}`)
         return
       }
+      void logEvent('record_created', { table: 'school_emails', record_id: row.id, what: `${emails.length} מיילים של נציגות ל${row.name}` })
     }
     toast(`${row.name} נוסף לרשימה.`)
     navigate(`/schools/${row.id}`)

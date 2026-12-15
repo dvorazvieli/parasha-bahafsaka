@@ -1,6 +1,8 @@
 // The routes. The owner's screens share one frame with the menu.
 // Screens not built yet show "בקרוב" (they can be seen in screens-spec.html).
+import { useEffect } from 'react'
 import { Route, Routes } from 'react-router-dom'
+import { installGlobalErrorHandlers } from './lib/error-logging/install-global-handlers'
 import { CookieNotice } from './components/CookieNotice'
 import { OwnerShell } from './components/OwnerShell'
 import { ToastProvider } from './components/Toast'
@@ -18,6 +20,7 @@ import { TermsPage } from './pages/TermsPage'
 import { UsersPage } from './pages/UsersPage'
 
 export default function App() {
+  useEffect(() => { installGlobalErrorHandlers() }, [])
   return (
     <ToastProvider>
       <Routes>

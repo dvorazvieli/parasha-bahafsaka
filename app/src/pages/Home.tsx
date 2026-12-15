@@ -6,6 +6,7 @@ import { AccessibilityMenu, SkipLink } from '../components/AccessibilityMenu'
 import { Icon } from '../components/Icon'
 import { EMAIL_RE } from '../lib/schools'
 import { useSession } from '../lib/session'
+import { logEvent } from '../lib/log-event'
 import { supabase } from '../lib/supabase'
 import './home.css'
 
@@ -40,6 +41,7 @@ export function Home() {
       setThanks('ההרשמה לא נשלחה, אפשר לנסות שוב או לכתוב למייל.')
       return
     }
+    void logEvent('record_created', { table: 'leads', what: `פנייה חדשה מהאתר: ${v('school')}` })
     setThanks('תודה רבה! ההרשמה התקבלה, וניצור קשר בהקדם להשלמת הפרטים.')
     form.reset()
   }

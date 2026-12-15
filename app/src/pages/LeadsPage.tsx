@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { useToast } from '../components/Toast'
 import { fmt, toIso, today } from '../lib/schools'
+import { logEvent } from '../lib/log-event'
 import { supabase } from '../lib/supabase'
 import type { Lead, LeadStatus, SchoolInput } from '../lib/types'
 import { SchoolForm } from './SchoolForm'
@@ -43,6 +44,7 @@ export function LeadsPage() {
   async function setStatus(lead: Lead, st: LeadStatus) {
     const { error } = await supabase.from('leads').update({ status: st }).eq('id', lead.id)
     if (error) return toast('לא נשמר: ' + error.message)
+    void logEvent('record_updated', { table: 'leads', record_id: lead.id, what: `פנייה של ${lead.full_name}: ${LABEL[st]}`, fields: ['status'] })
     setLeads((ls) => ls!.map((x) => (x.id === lead.id ? { ...x, status: st } : x)))
     leadsChanged()
     toast(`הפנייה של ${lead.full_name}: ${LABEL[st]}.`)
@@ -51,8 +53,10 @@ export function LeadsPage() {
   async function convert(lead: Lead, data: SchoolInput, emails: string[]) {
     const { data: row, error } = await supabase.from('schools').insert(data).select().single()
     if (error) return 'לא נשמר: ' + error.message
+    void logEvent('record_created', { table: 'schools', record_id: row.id, what: `בית ספר מפנייה: ${row.name}`, lead_id: lead.id })
     if (emails.length) {
       const { error: e2 } = await supabase.from('school_emails').insert(emails.map((email) => ({ school_id: row.id, email })))
+      if (!e2) void logEvent('record_created', { table: 'school_emails', record_id: row.id, what: `${emails.length} מיילים של נציגות ל${row.name}` })
       if (e2) toast(`בית הספר נוצר, אבל המיילים לא נשמרו: ${e2.message.includes('duplicate') ? 'אחד מהם כבר רשום' : e2.message}`)
     }
     await supabase.from('leads').update({ status: 'closed', school_id: row.id }).eq('id', lead.id)

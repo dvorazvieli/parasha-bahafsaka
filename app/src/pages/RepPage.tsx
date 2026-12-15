@@ -14,6 +14,7 @@ import { supabase } from '../lib/supabase'
 import type { Content, Parasha } from '../lib/types'
 import { Mail } from './LegalPage'
 import { Projection } from './Projection'
+import { logEvent } from '../lib/log-event'
 
 type Props = { email: string; school: string; valid: boolean; end: string }
 
@@ -39,7 +40,7 @@ export function RepPage({ email, school, valid, end }: Props) {
       </header>
       <main id="main" className="s-main" tabIndex={-1}>
         <div className="s-inner">
-          {valid ? <Weekly h1={h1} school={school} end={end} playing={playing} setPlaying={setPlaying} /> : <Expired h1={h1} school={school} end={end} />}
+          {valid ? <Weekly h1={h1} school={school} end={end} playing={playing} setPlaying={setPlaying} logPlays /> : <Expired h1={h1} school={school} end={end} />}
         </div>
       </main>
     </div>
@@ -61,8 +62,8 @@ export function Expired({ h1, school, end }: { h1?: H1; school: string; end: str
 }
 
 /** "התוכן של השבוע", with the projection. Also used by the owner's preview (school = "תצוגה מקדימה"). */
-export function Weekly({ h1, school, end, playing, setPlaying }: {
-  h1?: H1; school: string; end?: string; playing: boolean; setPlaying: (b: boolean) => void
+export function Weekly({ h1, school, end, playing, setPlaying, logPlays }: {
+  h1?: H1; school: string; end?: string; playing: boolean; setPlaying: (b: boolean) => void; logPlays?: boolean
 }) {
   const week = weekOf(today())
   const [names, setNames] = useState<Parasha[] | null>(null)
@@ -85,6 +86,10 @@ export function Weekly({ h1, school, end, playing, setPlaying }: {
   }, [week.ids.join(',')]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { load() }, [load])
+  // one row each time a representative opens the projection
+  useEffect(() => {
+    if (playing && logPlays && content) void logEvent('content_projected', { table: 'contents', record_id: content.id, what: `הקרנה: ${school}`, school })
+  }, [playing]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const name = names?.map((n) => n.name).join('־') ?? ''
   const pid = week.ids[0] ?? 0
