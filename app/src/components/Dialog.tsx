@@ -1,4 +1,5 @@
 // A modal for short actions (the style choice in the skill). Native <dialog>: focus, Esc and backdrop for free.
+import { friendlyErrorText } from '../lib/error-logging/friendly-error'
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 
 type Props = {
@@ -35,7 +36,7 @@ export function Dialog({ title, okText, danger, noCancel, onClose, onSubmit, chi
       if (err) setError(err)
       else onClose()
     } catch (x) {
-      setError('משהו השתבש: ' + (x instanceof Error ? x.message : String(x)))
+      setError(friendlyErrorText(x, { source: 'dialog', action: 'save', context: { dialog: title } }))
     } finally {
       setBusy(false)
     }

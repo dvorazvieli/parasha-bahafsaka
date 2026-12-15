@@ -67,6 +67,12 @@ button{font:inherit}
 .s-badge.has{color:var(--ok);background:#5fe0ff12}
 .s-badge.done{color:#b4bbd6;background:#ffffff12}
 .s-badge.back{color:var(--gold);background:#ffb81c1c}
+.s-badge.ev-in{color:#8fb4ff;background:#5b8cff1f}
+.s-badge.ev-add{color:#7be3a4;background:#2fd17a1c}
+.s-badge.ev-upd{color:var(--gold);background:#ffb81c1c}
+.s-badge.ev-del{color:#ffb38a;background:#ff7a3a22}
+.s-badge.ev-mail{color:#d3b3ff;background:#9b5cff22}
+.s-badge.ev-other{color:#b4bbd6;background:#ffffff12}
 .s-empty{padding:34px;text-align:center;color:var(--muted)}
 
 /* a content poster: the "screen" of each parasha, the same deep glossy navy as the hero */
@@ -324,6 +330,13 @@ h1.s-h1:focus{outline:none}
 :root[data-theme="light"] .s-badge.trial,:root[data-theme="light"] .s-badge.back{color:#7a4f00;background:#fff1cf}
 :root[data-theme="light"] .s-badge.end,:root[data-theme="light"] .s-badge.done{color:#454b63;background:#eceef5}
 :root[data-theme="light"] .s-badge.soon,:root[data-theme="light"] .s-badge.missing,:root[data-theme="light"] .s-badge.new{color:#9c0754;background:#fde4f0}
+:root[data-theme="light"] .s-badge.ev-in{color:#1d3fb0;background:#e3ebff}
+:root[data-theme="light"] .s-badge.ev-add{color:#0b6b3a;background:#dcf5e7}
+:root[data-theme="light"] .s-badge.ev-upd{color:#7a4f00;background:#fff1cf}
+:root[data-theme="light"] .s-badge.ev-del{color:#9a3a06;background:#ffe6d8}
+:root[data-theme="light"] .s-badge.ev-mail{color:#5b2aa8;background:#efe5ff}
+:root[data-theme="light"] .s-badge.ev-other{color:#454b63;background:#eceef5}
+:root[data-theme="light"] .s-logmore pre{background:#f3f5fb;color:#18204a}
 :root[data-theme="light"] .s-banner{border-color:#f2c769;background:#fff7e3;color:#5c3d00}
 :root[data-theme="light"] .s-banner b{color:#0b1d66}
 :root[data-theme="light"] .s-book>h2,:root[data-theme="light"] .s-table th{border-color:#e3e7f3}
@@ -449,3 +462,14 @@ body{padding-bottom:var(--cookie-h,0px)}
 @media (max-width:900px){.a11y-side .a11y-panel{bottom:auto;top:calc(100% + 8px)}}
 :root[data-theme="light"] .s-tools .a11y-btn{background:#fff;color:#0b1d66;border-color:#c9d0e6}
 @media (max-width:640px){.a11y .a11y-panel{position:fixed;inset:auto 16px 16px 16px;width:auto;max-height:calc(100vh - 32px)}}
+
+/* the two logs: an expandable row, and pages */
+.s-tools .s-date{flex:0 1 170px}
+.s-rowbtn{all:unset;cursor:pointer;text-align:start;overflow-wrap:anywhere}
+.s-rowbtn:hover{text-decoration:underline}
+.s-rowbtn:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+.s-log tr.s-logmore{cursor:default}
+.s-log tr.s-logmore:hover{background:none}
+.s-logmore pre{margin:0;padding:14px;border-radius:12px;background:#00000033;font-size:.82rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto}
+.s-pager{display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap;padding:14px 18px 4px;color:var(--muted-2);font-size:.9rem}
+.s-pager>span:first-child{margin-inline-end:auto}

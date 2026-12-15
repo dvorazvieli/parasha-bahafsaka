@@ -1,11 +1,13 @@
 // כרטיס בית ספר (owner), a separate screen with its own address: details, authorized emails,
 // edit, extend the subscription, delete (asks first).
+import { friendlyErrorText } from '../lib/error-logging/friendly-error'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Dialog } from '../components/Dialog'
 import { Icon } from '../components/Icon'
 import { useToast } from '../components/Toast'
 import { EMAIL_RE, fmt, fromIso, toIso } from '../lib/schools'
+import { logEvent } from '../lib/log-event'
 import { supabase } from '../lib/supabase'
 import type { SchoolInput, SchoolWithEmails } from '../lib/types'
 import { SchoolForm } from './SchoolForm'
@@ -27,7 +29,7 @@ export function SchoolPage() {
   const load = useCallback(async () => {
     setError('')
     const { data, error } = await supabase.from('schools').select('*, school_emails(*)').eq('id', id).maybeSingle()
-    if (error) setError(error.message)
+    if (error) setError(friendlyErrorText(error, { source: 'school_card', action: 'load', what: 'את בית הספר' }))
     else {
       if (data) data.school_emails.sort((a: { id: number }, b: { id: number }) => a.id - b.id)
       setSchool(data)
@@ -44,7 +46,8 @@ export function SchoolPage() {
 
   async function save(data: SchoolInput) {
     const { error } = await supabase.from('schools').update(data).eq('id', id)
-    if (error) return 'לא נשמר: ' + error.message
+    if (error) return friendlyErrorText(error, { source: 'school_card', action: 'save', what: 'את הפרטים' })
+    void logEvent('record_updated', { table: 'schools', record_id: id, what: `עריכת פרטים: ${school?.name ?? ''}`, fields: Object.keys(data) })
     await load()
     toast('הפרטים נשמרו.')
   }
@@ -54,7 +57,8 @@ export function SchoolPage() {
     const m = mail.trim().toLowerCase()
     if (!EMAIL_RE.test(m)) return setMailErr('המייל לא נראה תקין.')
     const { error } = await supabase.from('school_emails').insert({ school_id: id, email: m })
-    if (error) return setMailErr(error.message.includes('duplicate') ? 'המייל הזה כבר רשום, כאן או בבית ספר אחר.' : 'לא נשמר: ' + error.message)
+    if (error) return setMailErr(error.message.includes('duplicate') ? 'המייל הזה כבר רשום, כאן או בבית ספר אחר.' : friendlyErrorText(error, { source: 'school_card', action: 'save', what: 'את המייל' }))
+    void logEvent('record_created', { table: 'school_emails', record_id: id, what: `מייל של נציגה נוסף ל${school?.name ?? ''}` })
     setMail('')
     setMailErr('')
     await load()
@@ -63,14 +67,15 @@ export function SchoolPage() {
 
   async function removeMail(mailId: number, m: string) {
     const { error } = await supabase.from('school_emails').delete().eq('id', mailId)
-    if (error) return toast('לא הוסר: ' + error.message)
+    if (error) return toast(friendlyErrorText(error, { source: 'school_card', action: 'delete', what: 'את המייל' }))
+    void logEvent('record_deleted', { table: 'school_emails', record_id: mailId, what: `מייל של נציגה הוסר מ${school?.name ?? ''}` })
     await load()
     toast(`המייל ${m} הוסר.`)
   }
 
   if (error) return (
     <div className="s-error glass-card" role="alert">
-      <p>לא הצלחתי לטעון את בית הספר: {error}</p>
+      <p>{error}</p>
       <button className="s-btn" onClick={load}>לנסות שוב</button>
     </div>
   )
@@ -150,7 +155,8 @@ export function SchoolPage() {
         <ExtendDialog end={s.end_date} trial={s.is_trial} onClose={() => setModal(null)}
           onSave={async (end, endTrial) => {
             const { error } = await supabase.from('schools').update({ end_date: end, is_trial: endTrial ? false : s.is_trial }).eq('id', id)
-            if (error) return 'לא נשמר: ' + error.message
+            if (error) return friendlyErrorText(error, { source: 'school_card', action: 'save', what: 'את המנוי' })
+            void logEvent('record_updated', { table: 'schools', record_id: id, what: `המנוי של ${s.name} הוארך עד ${fmt(end)}`, fields: ['end_date', 'is_trial'] })
             await load()
             toast(`המנוי הוארך עד ${fmt(end)}.`)
           }} />
@@ -160,7 +166,8 @@ export function SchoolPage() {
         <Dialog title={`למחוק את ${s.name}?`} okText="מחיקה" danger onClose={() => setModal(null)}
           onSubmit={async () => {
             const { error } = await supabase.from('schools').delete().eq('id', id)
-            if (error) return 'לא נמחק: ' + error.message
+            if (error) return friendlyErrorText(error, { source: 'school_card', action: 'delete', what: 'את בית הספר' })
+            void logEvent('record_deleted', { table: 'schools', record_id: id, what: `בית ספר נמחק: ${s.name}` })
             toast(`${s.name} נמחק.`)
             navigate('/schools')
           }}>

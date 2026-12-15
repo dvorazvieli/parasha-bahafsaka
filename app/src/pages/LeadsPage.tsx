@@ -1,9 +1,12 @@
 // פניות (owner): leads from the home page form, newest first. Change status, or turn a lead into a school.
+import { friendlyErrorText } from '../lib/error-logging/friendly-error'
+import { logError } from '../lib/error-logging/log-error'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { useToast } from '../components/Toast'
 import { fmt, toIso, today } from '../lib/schools'
+import { logEvent } from '../lib/log-event'
 import { supabase } from '../lib/supabase'
 import type { Lead, LeadStatus, SchoolInput } from '../lib/types'
 import { SchoolForm } from './SchoolForm'
@@ -29,7 +32,7 @@ export function LeadsPage() {
       supabase.from('leads').select('*').order('created_at', { ascending: false }).order('id', { ascending: false }),
       supabase.from('schools').select('id'),
     ])
-    if (l.error || s.error) return setError((l.error ?? s.error)!.message)
+    if (l.error || s.error) return setError(friendlyErrorText(l.error ?? s.error, { source: 'leads_screen', action: 'load', what: 'את הפניות' }))
     setLeads(l.data)
     setSchoolIds(new Set(s.data.map((x: { id: number }) => x.id)))
   }, [])
@@ -42,7 +45,8 @@ export function LeadsPage() {
 
   async function setStatus(lead: Lead, st: LeadStatus) {
     const { error } = await supabase.from('leads').update({ status: st }).eq('id', lead.id)
-    if (error) return toast('לא נשמר: ' + error.message)
+    if (error) return toast(friendlyErrorText(error, { source: 'leads_screen', action: 'save', what: 'את הסטטוס' }))
+    void logEvent('record_updated', { table: 'leads', record_id: lead.id, what: `פנייה של ${lead.full_name}: ${LABEL[st]}`, fields: ['status'] })
     setLeads((ls) => ls!.map((x) => (x.id === lead.id ? { ...x, status: st } : x)))
     leadsChanged()
     toast(`הפנייה של ${lead.full_name}: ${LABEL[st]}.`)
@@ -50,12 +54,16 @@ export function LeadsPage() {
 
   async function convert(lead: Lead, data: SchoolInput, emails: string[]) {
     const { data: row, error } = await supabase.from('schools').insert(data).select().single()
-    if (error) return 'לא נשמר: ' + error.message
+    if (error) return friendlyErrorText(error, { source: 'leads_convert', action: 'save', what: 'את בית הספר' })
+    void logEvent('record_created', { table: 'schools', record_id: row.id, what: `בית ספר מפנייה: ${row.name}`, lead_id: lead.id })
     if (emails.length) {
       const { error: e2 } = await supabase.from('school_emails').insert(emails.map((email) => ({ school_id: row.id, email })))
-      if (e2) toast(`בית הספר נוצר, אבל המיילים לא נשמרו: ${e2.message.includes('duplicate') ? 'אחד מהם כבר רשום' : e2.message}`)
+      if (!e2) void logEvent('record_created', { table: 'school_emails', record_id: row.id, what: `${emails.length} מיילים של נציגות ל${row.name}` })
+      if (e2) toast(`בית הספר נוצר, אבל המיילים לא נשמרו: ${e2.message.includes('duplicate') ? 'אחד מהם כבר רשום' : friendlyErrorText(e2, { source: 'leads_convert', action: 'save', what: 'את המיילים' })}`)
     }
-    await supabase.from('leads').update({ status: 'closed', school_id: row.id }).eq('id', lead.id)
+    const closed = await supabase.from('leads').update({ status: 'closed', school_id: row.id }).eq('id', lead.id)
+    if (closed.error) void logError({ source: 'leads_convert', error: closed.error, context: { lead_id: lead.id } })
+    else void logEvent('record_updated', { table: 'leads', record_id: lead.id, what: `פנייה של ${lead.full_name}: נסגרה`, fields: ['status', 'school_id'] })
     leadsChanged()
     if (!emails.length) toast(`${row.name} נוסף לבתי הספר.`)
     navigate(`/schools/${row.id}`)
@@ -74,7 +82,7 @@ export function LeadsPage() {
 
       {error ? (
         <div className="s-error glass-card" role="alert">
-          <p>לא הצלחתי לטעון את הפניות: {error}</p>
+          <p>{error}</p>
           <button className="s-btn" onClick={load}>לנסות שוב</button>
         </div>
       ) : !leads ? (

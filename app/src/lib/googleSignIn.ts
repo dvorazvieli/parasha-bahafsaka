@@ -1,6 +1,7 @@
 // Google sign-in in Google's own small window (Google Identity Services), then the signed token goes to Supabase
 // in the background (signInWithIdToken). The browser never leaves the site for a supabase.co page:
 // filters like Netiv block that page, and most schools are behind such filters. Approved by the course teacher, 1.12.2026.
+import { LOGIN_PENDING } from './log-event'
 import { supabase } from './supabase'
 
 // The OAuth client "פרשה בהפסקה — כניסה עם Google". A client ID is public (it is in every Google button); the secret is only in Supabase.
@@ -50,8 +51,10 @@ export async function renderGoogleButton(el: HTMLElement, onBusy: (b: boolean) =
     use_fedcm_for_button: false, // a regular popup window: works in every browser, and can be checked with Playwright
     callback: async ({ credential }) => {
       onBusy(true)
+      sessionStorage.setItem(LOGIN_PENDING, '1') // the sign-in is logged once, when her role is known
       const { error } = await supabase.auth.signInWithIdToken({ provider: 'google', token: credential, nonce: nonce.raw })
       onBusy(false)
+      if (error) sessionStorage.removeItem(LOGIN_PENDING)
       if (error) onError('הכניסה לא הצליחה. כדאי לנסות שוב בעוד רגע.')
       // success: onAuthStateChange (useSession) moves her into the system
     },

@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 import { AccessibilityMenu, SkipLink } from '../components/AccessibilityMenu'
 
 export const CONTACT_EMAIL = 'shalom@parasha-bahafsaka.co.il' // made up, like the home page, until the client gives a real one
-export const LEGAL_UPDATED = '1.12.2026'
+export const LEGAL_UPDATED = '15.12.2026'
 
 export function Mail() {
   return <a href={`mailto:${CONTACT_EMAIL}`}><bdi>{CONTACT_EMAIL}</bdi></a>

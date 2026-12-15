@@ -295,6 +295,15 @@ h1 em::after{content:attr(data-t);position:absolute;inset:0;background:linear-gr
 .s-badge.has{color:var(--ok);background:#5fe0ff12}
 .s-badge.done{color:#b4bbd6;background:#ffffff12}
 .s-badge.back{color:var(--gold);background:#ffb81c1c}
+.s-badge.ev-in{color:#8fb4ff;background:#5b8cff1f}
+.s-badge.ev-add{color:#7be3a4;background:#2fd17a1c}
+.s-badge.ev-upd{color:var(--gold);background:#ffb81c1c}
+.s-badge.ev-del{color:#ffb38a;background:#ff7a3a22}
+.s-badge.ev-mail{color:#d3b3ff;background:#9b5cff22}
+.s-badge.ev-other{color:#b4bbd6;background:#ffffff12}
+.s-tools .s-date{flex:0 1 170px}
+.s-pager{display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap;padding:14px 18px 4px;color:var(--muted-2);font-size:.9rem}
+.s-pager>span:first-child{margin-inline-end:auto}
 .s-empty{padding:34px;text-align:center;color:var(--muted)}
 
 /* a content poster: the "screen" of each parasha, the same deep glossy navy as the hero */
@@ -837,6 +846,7 @@ const PH={
   preview:'<path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8Zm-48,48a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,224Zm-3.56-110.66-48-32A8,8,0,0,0,104,88v64a8,8,0,0,0,12.44,6.66l48-32a8,8,0,0,0,0-13.32ZM120,137.05V103l25.58,17Z"/>',
   out:'<path d="M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L204.69,120H112a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,229.66,122.34Z"/>',
   x:'<path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/>',
+  log:'<path d="M136,80v43.47l36.12,21.67a8,8,0,0,1-8.24,13.72l-40-24A8,8,0,0,1,120,128V80a8,8,0,0,1,16,0Zm-8-48A95.44,95.44,0,0,0,60.08,60.15C52.81,67.51,46.35,74.59,40,82V64a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16H49c7.15-8.42,14.27-16.35,22.39-24.57a80,80,0,1,1,1.66,114.75,8,8,0,1,0-11,11.64A96,96,0,1,0,128,32Z"/>',
   up:'<path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z"/>',
   plus:'<path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/>',
   edit:'<path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"/>',
@@ -857,9 +867,9 @@ window.addLead=l=>{leads.unshift({id:nextLead++,date:TODAY,status:'new',...l})};
 // ---------- the screens list (also fills the spec strip) ----------
 const SCREENS=[
   ['home','דף הבית'],['login','כניסה'],['weekly','התוכן של השבוע'],['play','הקרנה'],['expired','המנוי הסתיים'],['no-access','אין לך גישה'],
-  ['contents','תכנים'],['schools','בתי ספר'],['school','כרטיס בית ספר'],['leads','פניות'],['users','משתמשות'],['accessibility','הצהרת נגישות'],['about','אודות'],['privacy','מדיניות פרטיות'],['terms','תנאי שימוש']];
+  ['contents','תכנים'],['schools','בתי ספר'],['school','כרטיס בית ספר'],['leads','פניות'],['users','משתמשות'],['logs','יומן פעולות'],['errors','יומן שגיאות (לא בתפריט)'],['accessibility','הצהרת נגישות'],['about','אודות'],['privacy','מדיניות פרטיות'],['terms','תנאי שימוש']];
 const TITLE=Object.fromEntries(SCREENS);
-const OWNER_ONLY=['contents','schools','school','leads','users'];
+const OWNER_ONLY=['contents','schools','school','leads','users','logs','errors'];
 const HOME_ANCHORS=['top','how','why','contact'];
 const pick=$('#as-screen');$('#as-role').value=role;
 function fillPick(cur){
@@ -913,7 +923,7 @@ function route(){
   $('#chrome').innerHTML=ownerShell?sideNav(name):topBar(u);
   let html;
   if(OWNER_ONLY.includes(name)&&u.kind!=='owner') html=denied(u);
-  else html={weekly:viewWeekly,expired:viewExpired,'no-access':viewNoAccess,contents:viewContents,schools:viewSchools,school:viewSchool,leads:viewLeads,users:viewUsers}[name](u,arg);
+  else html={weekly:viewWeekly,expired:viewExpired,'no-access':viewNoAccess,contents:viewContents,schools:viewSchools,school:viewSchool,leads:viewLeads,users:viewUsers,logs:viewLogs,errors:viewErrors}[name](u,arg);
   $('#view').innerHTML=`<div class="s-inner">${html}</div>`;
   if($('#c-list')) drawContents();
   if($('#s-list')) drawSchools();
@@ -934,6 +944,8 @@ function sideNav(cur){
       ${a('schools','בתי ספר','school')}
       ${a('leads','פניות','inbox',n?`<span class="count" aria-label="${n} חדשות">${n}</span>`:'')}
       ${a('users','משתמשות','users')}
+      ${a('logs','יומן פעולות','log')}
+      <!-- "יומן שגיאות" לא בתפריט, בכוונה: רק בהקלדת הכתובת /admin/errors -->
       <hr>
       ${a('weekly','תצוגה מקדימה','preview')}
     </nav>
@@ -1192,6 +1204,32 @@ function deleteDialog(s){
     onOk:()=>{schools=schools.filter(x=>x!==s);location.hash='schools';toast(`${s.name} נמחק.`)}});
 }
 
+// ---------- owner: the two logs (demo rows) ----------
+const EV={login:['כניסה','ev-in'],out:['יציאה','ev-in'],add:['הוספה','ev-add'],upd:['שינוי','ev-upd'],del:['מחיקה','ev-del'],proj:['הקרנה','ev-mail'],admin:['פעולת ניהול','ev-other'],deny:['ניסיון כניסה בלי הרשאה','ev-del']};
+const range=()=>`<fieldset class="s-chips"><legend>תקופה</legend><button type="button">7 ימים</button><button type="button" aria-pressed="true">30 ימים</button><button type="button">90 ימים</button></fieldset>
+  <label class="s-field s-date" for="lg-from">מתאריך<input id="lg-from" type="date"></label><label class="s-field s-date" for="lg-to">עד תאריך<input id="lg-to" type="date"></label>`;
+function viewLogs(){
+  const rows=[['15/12/2026 19:23:20','login',OWNER,'כניסה למערכת'],['15/12/2026 19:25:02','upd',OWNER,'המנוי של בית יעקב רמות הוארך עד 31/08/2027'],['15/12/2026 10:04:11','proj','נציגה, בית יעקב רמות','הקרנה: בית יעקב רמות'],
+    ['14/12/2026 21:40:55','add','בלי כניסה','פנייה חדשה מהאתר: סמינר אורות'],['14/12/2026 20:12:09','admin',OWNER,'הוספת משתמשת: נציגת בית ספר'],['14/12/2026 08:01:37','deny','not.listed@gmail.com','ניסיון כניסה בלי הרשאה']];
+  return `<div class="s-head"><div><h1 class="s-h1">יומן פעולות</h1><p>מי עשתה מה, ומתי. רק את רואה את היומן הזה.</p></div></div>
+  <div class="s-tools"><label class="s-field" for="lg-type">סוג<select id="lg-type"><option>כל הסוגים</option>${Object.values(EV).map(e=>`<option>${e[0]}</option>`).join('')}</select></label>${range()}
+    <label class="s-field" for="lg-who">מי<input id="lg-who" type="search" placeholder="שם או מייל"></label></div>
+  <div class="glass-card"><table class="s-table s-log"><caption class="s-sr">הפעולות, מהחדשה לישנה</caption>
+    <thead><tr><th scope="col">מתי</th><th scope="col">סוג</th><th scope="col">מי</th><th scope="col">פרטים</th></tr></thead>
+    <tbody>${rows.map(([t,k,w,d])=>`<tr><td><bdi dir="ltr">${t}</bdi></td><td><span class="s-badge ${EV[k][1]}">${EV[k][0]}</span></td><td data-l="מי">${w.includes('@')?`<bdi dir="ltr">${esc(w)}</bdi>`:esc(w)}</td><td>${esc(d)}</td></tr>`).join('')}</tbody></table>
+    <nav class="s-pager" aria-label="עמודים של היומן"><span>מציג 1–6 מתוך 6 רשומות</span><button class="s-btn small" disabled>הקודם</button><span>עמוד 1 מתוך 1</span><button class="s-btn small" disabled>הבא</button></nav></div>`;
+}
+function viewErrors(){
+  const rows=[['15/12/2026 19:31:10','error','window_error','בדיקה מכוונת: שגיאה בדפדפן'],['15/12/2026 12:02:44','warning','schools_screen','Failed to fetch']];
+  return `<div class="s-head"><div><h1 class="s-h1">יומן שגיאות</h1><p>כל שגיאה בייצור, גם כזו שאף אחת לא ראתה. המסך הזה לא בתפריט, בכוונה.</p></div>
+    <button class="s-btn" type="button" onclick="toast('שואל קודם: למחוק את השגיאות שנרשמו לפני יותר מ־30 יום?')">ניקוי שורות ישנות</button></div>
+  <div class="s-tools">${range()}<label class="s-field" for="er-level">רמה<select id="er-level"><option>הכול</option><option>שגיאה</option><option>אזהרה</option></select></label>
+    <label class="s-field" for="er-src">מקור<input id="er-src" type="search" dir="ltr"></label><label class="s-field" for="er-q">חיפוש בהודעה<input id="er-q" type="search"></label></div>
+  <div class="glass-card"><table class="s-table s-log"><caption class="s-sr">השגיאות, מהחדשה לישנה</caption>
+    <thead><tr><th scope="col">מתי</th><th scope="col">רמה</th><th scope="col">מקור</th><th scope="col">הודעה</th><th scope="col"><span class="s-sr">מחיקה</span></th></tr></thead>
+    <tbody>${rows.map(([t,l,src,m])=>`<tr><td><bdi dir="ltr">${t}</bdi></td><td><span class="s-badge ${l==='error'?'ev-del':'ev-upd'}">${l==='error'?'שגיאה':'אזהרה'}</span></td><td data-l="מקור"><bdi dir="ltr">${src}</bdi></td><td><bdi>${esc(m)}</bdi></td><td><button class="s-btn small" type="button">מחיקה</button></td></tr>`).join('')}</tbody></table>
+    <nav class="s-pager" aria-label="עמודים של היומן"><span>מציג 1–2 מתוך 2 רשומות</span><button class="s-btn small" disabled>הקודם</button><span>עמוד 1 מתוך 1</span><button class="s-btn small" disabled>הבא</button></nav></div>`;
+}
 // ---------- owner: leads ----------
 function viewUsers(){
   const rows=[{email:OWNER,kind:'בעלת העסק',detail:'',on:true},...schools.flatMap(s=>s.emails.map((m,i)=>({email:m,kind:'נציגת בית ספר',detail:s.name,on:!(i===1)})))];

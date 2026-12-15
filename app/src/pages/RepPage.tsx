@@ -1,6 +1,7 @@
 // A school representative (screens-spec.html: weekly, expired, play). A top bar only, one screen.
 // The database gives her only this week's content (the coming Shabbat's parasha), and only while the subscription is valid,
 // so there is no "previous weeks" list: a representative can't take the whole year's content.
+import { friendlyErrorText } from '../lib/error-logging/friendly-error'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AccessibilityMenu, SkipLink } from '../components/AccessibilityMenu'
@@ -14,6 +15,7 @@ import { supabase } from '../lib/supabase'
 import type { Content, Parasha } from '../lib/types'
 import { Mail } from './LegalPage'
 import { Projection } from './Projection'
+import { logEvent } from '../lib/log-event'
 
 type Props = { email: string; school: string; valid: boolean; end: string }
 
@@ -39,7 +41,7 @@ export function RepPage({ email, school, valid, end }: Props) {
       </header>
       <main id="main" className="s-main" tabIndex={-1}>
         <div className="s-inner">
-          {valid ? <Weekly h1={h1} school={school} end={end} playing={playing} setPlaying={setPlaying} /> : <Expired h1={h1} school={school} end={end} />}
+          {valid ? <Weekly h1={h1} school={school} end={end} playing={playing} setPlaying={setPlaying} logPlays /> : <Expired h1={h1} school={school} end={end} />}
         </div>
       </main>
     </div>
@@ -61,8 +63,8 @@ export function Expired({ h1, school, end }: { h1?: H1; school: string; end: str
 }
 
 /** "התוכן של השבוע", with the projection. Also used by the owner's preview (school = "תצוגה מקדימה"). */
-export function Weekly({ h1, school, end, playing, setPlaying }: {
-  h1?: H1; school: string; end?: string; playing: boolean; setPlaying: (b: boolean) => void
+export function Weekly({ h1, school, end, playing, setPlaying, logPlays }: {
+  h1?: H1; school: string; end?: string; playing: boolean; setPlaying: (b: boolean) => void; logPlays?: boolean
 }) {
   const week = weekOf(today())
   const [names, setNames] = useState<Parasha[] | null>(null)
@@ -79,12 +81,16 @@ export function Weekly({ h1, school, end, playing, setPlaying }: {
       // the rules return only this week's active content; the filter here only keeps the screen honest
       supabase.from('contents').select('*').eq('is_active', true).in('parasha_id', week.ids.length ? week.ids : [0]),
     ])
-    if (p.error || c.error) return setError((p.error ?? c.error)!.message)
+    if (p.error || c.error) return setError(friendlyErrorText(p.error ?? c.error, { source: 'rep_weekly', action: 'load', what: 'את התוכן' }))
     setNames(p.data)
     setContent(c.data?.[0] ?? null)
   }, [week.ids.join(',')]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { load() }, [load])
+  // one row each time a representative opens the projection
+  useEffect(() => {
+    if (playing && logPlays && content) void logEvent('content_projected', { table: 'contents', record_id: content.id, what: `הקרנה: ${school}`, school })
+  }, [playing]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const name = names?.map((n) => n.name).join('־') ?? ''
   const pid = week.ids[0] ?? 0
@@ -101,7 +107,7 @@ export function Weekly({ h1, school, end, playing, setPlaying }: {
 
       {error ? (
         <div className="s-error" role="alert">
-          <p>לא הצלחתי לטעון את התוכן: {error}</p>
+          <p>{error}</p>
           <button className="s-btn" onClick={load}>לנסות שוב</button>
         </div>
       ) : content === undefined ? (

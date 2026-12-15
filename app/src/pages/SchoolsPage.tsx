@@ -1,9 +1,11 @@
 // בתי ספר (owner): the list with status and end date, search, and adding a school.
+import { friendlyErrorText } from '../lib/error-logging/friendly-error'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { useToast } from '../components/Toast'
 import { endsSoon, fmt, status } from '../lib/schools'
+import { logEvent } from '../lib/log-event'
 import { supabase } from '../lib/supabase'
 import type { School, SchoolInput } from '../lib/types'
 import { SchoolForm } from './SchoolForm'
@@ -21,7 +23,7 @@ export function SchoolsPage() {
   const load = useCallback(async () => {
     setError('')
     const { data, error } = await supabase.from('schools').select('*').order('end_date')
-    if (error) setError(error.message)
+    if (error) setError(friendlyErrorText(error, { source: 'schools_screen', action: 'load', what: 'את בתי הספר' }))
     else setSchools(data)
   }, [])
 
@@ -33,14 +35,16 @@ export function SchoolsPage() {
 
   async function add(data: SchoolInput, emails: string[]) {
     const { data: row, error } = await supabase.from('schools').insert(data).select().single()
-    if (error) return 'לא נשמר: ' + error.message
+    if (error) return friendlyErrorText(error, { source: 'schools_screen', action: 'save', what: 'את בית הספר' })
+    void logEvent('record_created', { table: 'schools', record_id: row.id, what: `בית ספר חדש: ${row.name}` })
     if (emails.length) {
       const { error: e2 } = await supabase.from('school_emails').insert(emails.map((email) => ({ school_id: row.id, email })))
       if (e2) {
-        toast(`${row.name} נוסף, אבל המיילים לא נשמרו: ${e2.message.includes('duplicate') ? 'אחד מהם כבר רשום' : e2.message}`)
+        toast(`${row.name} נוסף, אבל המיילים לא נשמרו: ${e2.message.includes('duplicate') ? 'אחד מהם כבר רשום' : friendlyErrorText(e2, { source: 'schools_screen', action: 'save', what: 'את המיילים' })}`)
         navigate(`/schools/${row.id}`)
         return
       }
+      void logEvent('record_created', { table: 'school_emails', record_id: row.id, what: `${emails.length} מיילים של נציגות ל${row.name}` })
     }
     toast(`${row.name} נוסף לרשימה.`)
     navigate(`/schools/${row.id}`)
