@@ -7,18 +7,20 @@ import { Icon } from '../components/Icon'
 import { FieldError, focusFirst, invalid } from '../components/FieldError'
 import { Poster } from '../components/Poster'
 import { useToast } from '../components/Toast'
-import { kindOf, matchParasha, replaceContent, restorePrevious, signedUrl } from '../lib/contents'
+import { cleanOldVersions, kindOf, matchParasha, oldVersions, replaceContent, restorePrevious, signedUrl } from '../lib/contents'
+import { gb, storageStatus } from '../lib/files'
 import { dayMonth, thisAndNext, type Week } from '../lib/parasha'
 import { fmt, today } from '../lib/schools'
 import { supabase } from '../lib/supabase'
 import { BOOKS, type Content, type Parasha } from '../lib/types'
-import { hasErrors, LIMITS, validateBulk, validateUpload, type Errors } from '../lib/validation'
+import { hasErrors, isMedia, LIMITS, tooBig, validateBulk, validateUpload, type Errors } from '../lib/validation'
 
 type Modal =
   | { type: 'upload'; parasha: Parasha }
   | { type: 'restore'; parasha: Parasha }
   | { type: 'bulk'; all: boolean }
   | { type: 'view'; parasha: Parasha; url: string; kind: 'video' | 'image' }
+  | { type: 'clean' }
   | null
 
 const date = (iso: string) => fmt(iso.slice(0, 10))
@@ -30,6 +32,7 @@ export function ContentsPage() {
   const [q, setQ] = useState('')
   const [book, setBook] = useState<string>('all')
   const [modal, setModal] = useState<Modal>(null)
+  const [space, setSpace] = useState<{ used: number; limit: number } | null>(null)
   const toast = useToast()
   const h1 = useRef<HTMLHeadingElement>(null)
   const [thisWeek, nextWeek] = useMemo(() => thisAndNext(today()), [])
@@ -43,6 +46,7 @@ export function ContentsPage() {
     if (p.error || c.error) return setError(friendlyErrorText(p.error ?? c.error, { source: 'contents_screen', action: 'load', what: 'את התכנים' }))
     setParashot(p.data)
     setContents(c.data)
+    storageStatus().then(setSpace).catch(() => setSpace(null)) // the bar is extra: the screen works without it
   }, [])
 
   useEffect(() => {
@@ -83,6 +87,29 @@ export function ContentsPage() {
   )
   if (!parashot) return <>{head}<p className="s-loading" role="status">טוענת את התכנים…</p></>
 
+  const old = oldVersions(contents)
+  const pct = space && space.limit ? Math.min(100, Math.round((space.used / space.limit) * 100)) : 0
+  const full = !!space && space.used >= space.limit * 0.98
+  const near = !!space && !full && pct >= 80
+  const storageCard = space && (
+    <div className={`glass-card s-storage ${full ? 'full' : near ? 'near' : ''}`} role={full || near ? 'alert' : undefined}>
+      <div className="top">
+        <b>מקום לקבצים</b>
+        <span>{gb(space.used)} מתוך {gb(space.limit)}GB ({pct}%)</span>
+      </div>
+      <div className="bar" role="progressbar" aria-label="מקום לקבצים" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}><i style={{ width: `${pct}%` }} /></div>
+      {(full || near) && (
+        <div className="msg">
+          <p>{full
+            ? <><b>המקום לקבצים נגמר, ולכן אי אפשר להעלות עוד.</b> כדי להעלות, צריך קודם לפנות מקום.</>
+            : <>המקום לקבצים עומד להיגמר. כשיגמר, לא יהיה אפשר להעלות עוד.</>}</p>
+          <p>אפשר למחוק גרסאות ישנות שהוחלפו, ולייצא סרטונים במשקל נמוך יותר. עוד מקום עולה בערך $0.0185 לג׳יגה בחודש, דרך SmartZip.</p>
+          {old.length > 0 && <button className="s-btn small" onClick={() => setModal({ type: 'clean' })}>ניקוי גרסאות ישנות ({old.length})</button>}
+        </div>
+      )}
+    </div>
+  )
+
   const missingNext = nextWeek.ids.length > 0 && !nextWeek.ids.some((id) => active.has(id))
   const names = (w: Week) => w.ids.map((id) => byId.get(id)?.name).join('־')
 
@@ -115,6 +142,7 @@ export function ContentsPage() {
   return (
     <>
       {head}
+      {storageCard}
       {missingNext && (
         <div className="s-banner"><Icon name="cal" /><span>לפרשת <b>{names(nextWeek)}</b>, בשבוע הבא, עוד אין תוכן.</span></div>
       )}
@@ -186,6 +214,13 @@ export function ContentsPage() {
         <BulkDialog all={modal.all} parashot={parashot} active={active} onClose={() => setModal(null)}
           onDone={async (msg) => { await load(); toast(msg) }} />
       )}
+      {modal?.type === 'clean' && (
+        <Dialog title="ניקוי גרסאות ישנות?" okText="מחיקה לצמיתות" onClose={() => setModal(null)}
+          onSubmit={async () => { const n = await cleanOldVersions(contents); await load(); toast(`${n} גרסאות ישנות נמחקו, והמקום התפנה.`) }}>
+          <p>יימחקו {old.length} גרסאות קודמות, שתוכן חדש כבר החליף. אחרי המחיקה אי אפשר לחזור אליהן.</p>
+          <p>התוכן הנוכחי של כל פרשה לא נמחק.</p>
+        </Dialog>
+      )}
       {modal?.type === 'view' && (
         <Dialog title={`פרשת ${modal.parasha.name}`} okText="סגירה" noCancel onClose={() => setModal(null)} onSubmit={() => {}}>
           {modal.kind === 'video'
@@ -199,6 +234,7 @@ export function ContentsPage() {
 
 function UploadDialog({ parasha, current, onClose, onDone }: { parasha: Parasha; current?: Content; onClose: () => void; onDone: () => Promise<void> }) {
   const [errs, setErrs] = useState<Errors<'file' | 'desc'>>({})
+  const [pct, setPct] = useState<number | null>(null)
   return (
     <Dialog title={`${current ? 'החלפת' : 'העלאת'} תוכן: פרשת ${parasha.name}`} okText="שמירה" onClose={onClose}
       onSubmit={async (f) => {
@@ -209,14 +245,15 @@ function UploadDialog({ parasha, current, onClose, onDone }: { parasha: Parasha;
         setErrs(e)
         if (hasErrors(e) || !file) { focusFirst(f, e); return false }
         const desc = typed || file.name.replace(/\.[^.]+$/, '').slice(0, LIMITS.desc)
-        await replaceContent(parasha.id, file, desc, current)
+        setPct(0)
+        try { await replaceContent(parasha.id, file, desc, current, setPct) } finally { setPct(null) }
         await onDone()
       }}>
       <label className="s-field" htmlFor="u-file">
         הקובץ
         <input id="u-file" name="file" type="file" accept="video/*,image/*" {...invalid('u-file', errs.file)} />
         <FieldError id="u-file" msg={errs.file} />
-        <small>סרטון או תמונה. הסוג נקבע לפי הקובץ.</small>
+        <small>סרטון (MP4, WEBM, MOV) או תמונה (JPG, PNG, WEBP), עד 1GB. הסוג נקבע לפי הקובץ.</small>
       </label>
       <label className="s-field" htmlFor="u-desc">
         תיאור קצר
@@ -224,6 +261,7 @@ function UploadDialog({ parasha, current, onClose, onDone }: { parasha: Parasha;
         <FieldError id="u-desc" msg={errs.desc} />
       </label>
       {current && <p>התוכן הנוכחי נשמר כגרסה קודמת, ואפשר לחזור אליו.</p>}
+      {pct !== null && <p role="status">מעלה… {pct}%</p>}
     </Dialog>
   )
 }
@@ -240,13 +278,14 @@ function BulkDialog({ all, parashot, active, onClose, onDone }: {
         const files = [...(input.files ?? [])]
         const scope = all ? parashot : parashot.filter((p) => p.book === (f.elements.namedItem('book') as HTMLSelectElement).value)
         const matched = files.map((file) => ({ file, p: matchParasha(file.name, scope) }))
-        const bad = matched.filter((m) => !m.p || !kindOf(m.file)).map((m) => m.file.name)
+        const bad = matched.filter((m) => !m.p || !kindOf(m.file) || !isMedia(m.file) || tooBig(m.file)).map((m) => m.file.name)
         const msg = validateBulk(files.length, bad, all).files ?? ''
         setErr(msg)
         if (msg) { input.focus(); return false }
         for (const [i, m] of matched.entries()) {
           setProgress(`מעלה ${i + 1} מתוך ${matched.length}: ${m.p!.name}`)
-          await replaceContent(m.p!.id, m.file, `תוכן חדש לפרשת ${m.p!.name}`, active.get(m.p!.id))
+          await replaceContent(m.p!.id, m.file, `תוכן חדש לפרשת ${m.p!.name}`, active.get(m.p!.id),
+            (pct) => setProgress(`מעלה ${i + 1} מתוך ${matched.length}: ${m.p!.name} (${pct}%)`))
         }
         await onDone(`${matched.length} פרשות קיבלו תוכן חדש.`)
       }}>

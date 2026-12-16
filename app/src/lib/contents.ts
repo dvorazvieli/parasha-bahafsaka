@@ -1,5 +1,7 @@
-// Uploading and replacing content. The file goes to the private bucket "contents";
-// the old content becomes inactive (not deleted), so it can come back.
+// Uploading and replacing content. New files go to Cloudflare R2 (lib/files.ts);
+// older ones stay in the private Supabase bucket "contents" and still play.
+// The old content becomes inactive (not deleted), so it can come back.
+import { deleteFile, fileUrl, isR2, R2_PREFIX, uploadFile } from './files'
 import { logEvent } from './log-event'
 import { supabase } from './supabase'
 import type { Content, Parasha } from './types'
@@ -29,26 +31,54 @@ export function kindOf(file: File): 'video' | 'image' | null {
   return null
 }
 
-/** Upload a file and make it the active content of the parasha. */
-export async function replaceContent(parashaId: number, file: File, description: string, current: Content | undefined) {
+/**
+ * Upload a file to R2 and make it the active content of the parasha.
+ * The new row starts inactive and empty; it becomes active only after the file is really in R2.
+ * Any failure leaves things as they were.
+ */
+export async function replaceContent(parashaId: number, file: File, description: string, current: Content | undefined, onProgress?: (pct: number) => void) {
   const kind = kindOf(file)
   if (!kind) throw new Error('only video or image') // the dialogs check this before calling
-  const ext = (file.name.match(/\.[a-z0-9]+$/i)?.[0] ?? '').toLowerCase()
-  const path = `${parashaId}/${Date.now()}${ext}`
-  const up = await supabase.storage.from(BUCKET).upload(path, file, { contentType: file.type })
-  if (up.error) throw up.error // the dialog turns it into a clear message, and logs it
   const duration = kind === 'video' ? await videoDuration(file) : ''
+
+  const ins = await supabase.from('contents').insert({ parasha_id: parashaId, kind, file_path: null, description, duration, is_active: false }).select('id').single()
+  if (ins.error) throw ins.error // the dialog turns it into a clear message, and logs it
+  const id = ins.data.id as number
+  const dropRow = () => supabase.from('contents').delete().eq('id', id)
+
+  let fileId: string
+  try { fileId = await uploadFile(id, file, onProgress) }
+  catch (e) { await dropRow(); throw e }
+
+  const set = await supabase.from('contents').update({ file_path: R2_PREFIX + fileId }).eq('id', id)
+  if (set.error) { await deleteFile(fileId).catch(() => {}); await dropRow(); throw set.error }
 
   if (current) {
     const off = await supabase.from('contents').update({ is_active: false }).eq('id', current.id)
-    if (off.error) throw off.error
+    if (off.error) throw off.error // the new one stays as an inactive version
   }
-  const ins = await supabase.from('contents').insert({ parasha_id: parashaId, kind, file_path: path, description, duration }).select('id').single()
-  if (ins.error) {
+  const on = await supabase.from('contents').update({ is_active: true }).eq('id', id)
+  if (on.error) {
     if (current) await supabase.from('contents').update({ is_active: true }).eq('id', current.id) // put the old one back
-    throw ins.error
+    throw on.error
   }
-  void logEvent('record_created', { table: 'contents', record_id: ins.data.id, what: `תוכן ${current ? 'הוחלף' : 'הועלה'} לפרשה ${parashaId}: ${description}`, parasha_id: parashaId })
+  void logEvent('record_created', { table: 'contents', record_id: id, what: `תוכן ${current ? 'הוחלף' : 'הועלה'} לפרשה ${parashaId}: ${description}`, parasha_id: parashaId })
+}
+
+/** Old versions (replaced, not active) whose file is in R2: these are what "ניקוי גרסאות ישנות" deletes. */
+export const oldVersions = (contents: Content[]) => contents.filter((c) => !c.is_active && isR2(c.file_path))
+
+/** Deletes the files of old versions from R2, and their rows. Active content is never touched. */
+export async function cleanOldVersions(contents: Content[]): Promise<number> {
+  let n = 0
+  for (const c of oldVersions(contents)) {
+    await deleteFile(c.file_path!.slice(R2_PREFIX.length))
+    const del = await supabase.from('contents').delete().eq('id', c.id).eq('is_active', false)
+    if (del.error) throw del.error
+    n++
+  }
+  if (n) void logEvent('record_deleted', { table: 'contents', what: `ניקוי גרסאות ישנות: ${n} קבצים נמחקו` })
+  return n
 }
 
 /** Bring back the most recent previous content. */
@@ -65,6 +95,7 @@ export async function restorePrevious(current: Content, previous: Content) {
 
 /** A short-lived link to watch a file (the bucket is private). */
 export async function signedUrl(path: string, seconds = 300): Promise<string> {
+  if (isR2(path)) return fileUrl(path.slice(R2_PREFIX.length), seconds)
   const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(path, seconds)
   if (error) throw error
   return data.signedUrl

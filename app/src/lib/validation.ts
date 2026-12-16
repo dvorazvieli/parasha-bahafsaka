@@ -98,13 +98,18 @@ export function validateUser(
   return e
 }
 
-const isMedia = (f: { type: string }) => f.type.startsWith('video/') || f.type.startsWith('image/')
+/** The same types and size as files-config.ts on the server (R2). */
+export const MEDIA_TYPES = ['video/mp4', 'video/webm', 'video/quicktime', 'image/jpeg', 'image/png', 'image/webp']
+export const MAX_FILE_BYTES = 1_000_000_000
+export const isMedia = (f: { type: string }) => MEDIA_TYPES.includes(f.type)
+export const tooBig = (f: { size?: number }) => (f.size ?? 0) > MAX_FILE_BYTES
 
 /** Upload or replace the content of one parasha. */
-export function validateUpload(v: { file?: { type: string } | null; desc: string }): Errors<'file' | 'desc'> {
+export function validateUpload(v: { file?: { type: string; size?: number } | null; desc: string }): Errors<'file' | 'desc'> {
   const e: Errors<'file' | 'desc'> = {}
   if (!v.file) e.file = 'יש לבחור קובץ.'
-  else if (!isMedia(v.file)) e.file = 'אפשר להעלות רק סרטון או תמונה.'
+  else if (!isMedia(v.file)) e.file = 'אפשר להעלות סרטון (MP4, WEBM, MOV) או תמונה (JPG, PNG, WEBP).'
+  else if (tooBig(v.file)) e.file = 'הקובץ גדול מ־1GB. כדאי לייצא את הסרטון באיכות נמוכה יותר.'
   if (v.desc.trim().length > LIMITS.desc) e.desc = `התיאור ארוך מדי (עד ${LIMITS.desc} תווים).`
   return e
 }
