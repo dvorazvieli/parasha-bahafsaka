@@ -361,6 +361,15 @@ h1.s-h1:focus{outline:none}
 .s-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;border-radius:14px;margin-bottom:22px;border:1px solid #ffb81c55;background:#ffb81c14;color:#ffe2a3}
 .s-banner b{color:#fff}
 .s-banner svg{width:22px;height:22px;flex:none}
+.s-storage{padding:14px 18px;margin-bottom:22px;display:grid;gap:10px}
+.s-storage .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.92rem}
+.s-storage .top span{color:var(--muted)}
+.s-storage .bar{height:8px;border-radius:99px;background:#ffffff14;overflow:hidden}
+.s-storage .bar i{display:block;height:100%;border-radius:inherit;background:#ffb81c}
+.s-storage .msg{display:grid;gap:8px;justify-items:start;font-size:.9rem;color:var(--muted)}
+.s-storage .msg p:first-child{color:#ffe2a3}
+:root[data-theme="light"] .s-storage .bar{background:#e3e7f3}
+:root[data-theme="light"] .s-storage .msg p:first-child{color:#7a4a00}
 
 /* weekly content (a school) */
 .s-week{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:clamp(18px,3vw,34px);padding:clamp(16px,2.4vw,26px);align-items:center}
@@ -1062,6 +1071,9 @@ function viewContents(){
       <button class="s-btn small ${c?'':'primary'}" data-act="upload" data-i="${i}">${ic('up')}${c?'החלפה':'העלאת תוכן'}</button></div></div>`};
   return `<div class="s-head"><div><h1 class="s-h1">תכנים</h1><p>${have} מתוך ${PARASHOT.length} פרשות עם תוכן. המערכת בוחרת לבד את התוכן של כל שבוע.</p></div>
     <div class="s-actions"><button class="s-btn" data-act="bulk-book">החלפת חומש שלם</button><button class="s-btn" data-act="bulk-all">החלפת כל התכנים</button></div></div>
+  <div class="glass-card s-storage near" role="alert"><div class="top"><b>מקום לקבצים</b><span>8.4 מתוך 10GB (84%)</span></div>
+    <div class="bar" role="progressbar" aria-label="מקום לקבצים" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84"><i style="width:84%"></i></div>
+    <div class="msg"><p>המקום לקבצים עומד להיגמר. כשיגמר, לא יהיה אפשר להעלות עוד.</p><p>אפשר למחוק גרסאות ישנות שהוחלפו, ולייצא סרטונים במשקל נמוך יותר. עוד מקום עולה בערך $0.0185 לג׳יגה בחודש, דרך SmartZip.</p><button class="s-btn small" type="button">ניקוי גרסאות ישנות (3)</button></div></div>
   ${contents[nx]?'':`<div class="s-banner">${ic('cal')}<span>לפרשת <b>${esc(PARASHOT[nx].name)}</b>, בשבוע הבא, עוד אין תוכן. כמה ימים לפני תגיע גם תזכורת במייל.</span></div>`}
   <div class="s-now">${card(THIS,'השבוע')}${card(nx,'השבוע הבא')}</div>
   <div class="s-tools">

@@ -131,6 +131,17 @@ h1.s-h1:focus{outline:none}
 .s-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;border-radius:14px;margin-bottom:22px;border:1px solid #ffb81c55;background:#ffb81c14;color:#ffe2a3}
 .s-banner b{color:#fff}
 .s-banner svg{width:22px;height:22px;flex:none}
+.s-storage{padding:14px 18px;margin-bottom:22px;display:grid;gap:10px}
+.s-storage .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.92rem}
+.s-storage .top span{color:var(--muted)}
+.s-storage .bar{height:8px;border-radius:99px;background:#ffffff14;overflow:hidden}
+.s-storage .bar i{display:block;height:100%;border-radius:inherit;background:var(--ok)}
+.s-storage.near .bar i{background:#ffb81c}
+.s-storage.full .bar i{background:#e3117a}
+.s-storage .msg{display:grid;gap:8px;justify-items:start;font-size:.9rem;color:var(--muted)}
+.s-storage .msg b{color:inherit}
+.s-storage.near .msg p:first-child{color:#ffe2a3}
+.s-storage.full .msg p:first-child{color:#ffb3d4}
 
 /* weekly content (a school) */
 .s-week{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:clamp(18px,3vw,34px);padding:clamp(16px,2.4vw,26px);align-items:center}
@@ -474,3 +485,6 @@ body{padding-bottom:var(--cookie-h,0px)}
 .s-logmore pre{margin:0;padding:14px;border-radius:12px;background:#00000033;font-size:.82rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto}
 .s-pager{display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap;padding:14px 18px 4px;color:var(--muted-2);font-size:.9rem}
 .s-pager>span:first-child{margin-inline-end:auto}
+:root[data-theme="light"] .s-storage .bar{background:#e3e7f3}
+:root[data-theme="light"] .s-storage.near .msg p:first-child{color:#7a4a00}
+:root[data-theme="light"] .s-storage.full .msg p:first-child{color:#9c0754}

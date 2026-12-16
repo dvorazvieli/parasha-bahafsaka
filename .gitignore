@@ -12,3 +12,4 @@ client_secret*.json
 client-secret*.json
 *.enc
 גיבויים/
+supabase/.temp/
